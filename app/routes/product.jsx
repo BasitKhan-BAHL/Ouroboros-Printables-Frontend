@@ -164,7 +164,14 @@ export default function Product() {
                         headers: { Authorization: `Bearer ${token}` }
                       });
                       
-                      if (!response.ok) throw new Error("Download failed");
+                      if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        if (response.status === 404 || errorData.message === "Product file not found.") {
+                          alert("No file exists for this product yet. Please contact support.");
+                          return;
+                        }
+                        throw new Error(errorData.message || "Download failed");
+                      }
                       
                       const blob = await response.blob();
                       const url = window.URL.createObjectURL(blob);
@@ -175,7 +182,7 @@ export default function Product() {
                       a.click();
                       window.URL.revokeObjectURL(url);
                     } catch (err) {
-                      alert("Failed to download file. Please try again.");
+                      alert("Failed to download file: " + err.message);
                     }
                   }}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-secondary-500 bg-white px-6 py-2.5 font-secondary font-medium text-secondary-600 hover:bg-secondary-50 transition-all shadow-sm"
