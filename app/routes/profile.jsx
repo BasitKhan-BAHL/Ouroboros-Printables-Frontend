@@ -131,9 +131,44 @@ function ProfileAvatar({ user }) {
 
 // ─── Order Row ────────────────────────────────────────────────────────────────
 function OrderRow({ order }) {
-  const { currency } = useSettings();
+  const { currency, deliveryMethods } = useSettings();
   const [open, setOpen] = useState(false);
+  const [downloading, setDownloading] = useState(null);
   const shortId = order._id?.toString().slice(-8).toUpperCase();
+
+  const handleDownload = async (productId, title, fileName) => {
+    try {
+      setDownloading(productId);
+      const token = window.localStorage.getItem("token");
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+      
+      const response = await fetch(`${apiUrl}/products/${productId}/download`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        if (response.status === 404 || errorData.message === "Product file not found.") {
+          alert("No file exists for this product yet. Please contact support.");
+          return;
+        }
+        throw new Error(errorData.message || "Download failed");
+      }
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName || `${title}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      alert("Failed to download file: " + err.message);
+    } finally {
+      setDownloading(null);
+    }
+  };
 
   return (
     <div className="rounded-xl border border-primary-100 bg-white overflow-hidden shadow-sm transition hover:border-primary-200">
@@ -177,7 +212,23 @@ function OrderRow({ order }) {
               ))}
             </tbody>
           </table>
-          <div className="flex justify-end">
+          <div className="flex flex-wrap items-center justify-end gap-3 mt-2">
+            {deliveryMethods?.directDownload !== false && order.items?.map(item => (
+              <button
+                key={item.productId}
+                type="button"
+                onClick={() => handleDownload(item.productId, item.title, item.fileName)}
+                disabled={downloading === item.productId}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-secondary-200 bg-white px-4 py-2 font-secondary text-xs font-medium text-secondary-700 shadow-sm hover:bg-secondary-50 transition disabled:opacity-50"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                {downloading === item.productId ? "Downloading..." : `Download ${item.title}`}
+              </button>
+            ))}
             <Link
               to={`/receipt?orderId=${order._id}`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-xs font-medium text-primary-900 shadow-sm hover:bg-primary-100 transition"
