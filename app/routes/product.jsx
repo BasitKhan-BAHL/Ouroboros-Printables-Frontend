@@ -40,7 +40,7 @@ function CartIcon() {
 }
 
 export default function Product() {
-  const { currency } = useSettings();
+  const { currency, deliveryMethods } = useSettings();
   const { categoryId, productId } = useParams();
   const [product, setProduct] = useState(null);
   const [category, setCategory] = useState(null);
@@ -90,7 +90,7 @@ export default function Product() {
       {loading ? (
         // Skeleton Loaders
         <div className="grid gap-12 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-xl bg-white p-12 shadow-sm border border-slate-100">
+          <div className="overflow-hidden rounded-xl bg-white p-6 sm:p-12 shadow-sm border border-slate-100">
             <div className="aspect-square rounded-lg bg-slate-200 animate-pulse"></div>
           </div>
           <div>
@@ -108,7 +108,7 @@ export default function Product() {
         </div>
       ) : (
         <div className="grid gap-12 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-xl bg-secondary-100 p-12 shadow-sm">
+          <div className="overflow-hidden rounded-xl bg-secondary-100 p-6 sm:p-12 shadow-sm">
             <div className="aspect-square overflow-hidden rounded-lg bg-primary-100">
                 <img
                   src={product?.image || category?.image || '/db-images/1.jpeg'}
@@ -121,7 +121,7 @@ export default function Product() {
           <div>
             <h1 className="font-primary text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-primary-900 leading-tight">{product.title}</h1>
             <p className="mt-2 font-primary text-lg md:text-xl lg:text-2xl font-medium text-primary-800">{formatPrice(product.price, currency)}</p>
-            <p className="mt-4 font-secondary text-base md:text-lg leading-relaxed text-primary-700">{product.description}</p>
+            <p className="mt-4 font-secondary text-sm md:text-base leading-relaxed text-primary-700">{product.description}</p>
             <div className="mt-6 rounded-lg bg-primary-100 px-4 py-3 font-secondary text-sm text-primary-700 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-primary-600">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -151,7 +151,7 @@ export default function Product() {
                 Add to Cart
               </button>
 
-              {(user?.purchasedProducts?.includes(product._id || product.id) || user?.isAdmin) && (
+              {(user?.purchasedProducts?.includes(product._id || product.id) || user?.isAdmin) && deliveryMethods?.directDownload !== false && (
                 <button
                   type="button"
                   onClick={async () => {

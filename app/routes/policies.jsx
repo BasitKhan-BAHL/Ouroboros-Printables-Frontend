@@ -140,8 +140,8 @@ export default function Policies() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8">
-      <h1 className="text-center font-primary text-3xl font-bold text-primary-900">Policies & Updates</h1>
-      <p className="mt-2 text-center font-secondary text-primary-600">
+      <h1 className="text-center font-primary text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-primary-900">Policies & Updates</h1>
+      <p className="mt-2 text-center font-secondary text-sm md:text-base text-primary-600">
         Important information about our policies and recent updates
       </p>
       <div className="mt-10 space-y-3">
@@ -155,13 +155,13 @@ export default function Policies() {
               <button
                 type="button"
                 onClick={() => setOpenId((current) => (current === item.id ? null : item.id))}
-                className="flex w-full items-center justify-between px-6 py-4 text-left font-secondary font-medium text-primary-900 hover:bg-primary-50"
+                className="flex w-full items-center justify-between px-4 sm:px-6 py-4 text-left font-secondary text-base md:text-lg font-semibold text-primary-900 hover:bg-primary-50 transition"
               >
                 <span>{item.title}</span>
                 <span className="text-primary-600">{isOpen ? <ChevronUp /> : <ChevronDown />}</span>
               </button>
               {isOpen && (
-                <div className="border-t border-primary-100 px-6 py-4">
+                <div className="border-t border-primary-100 px-4 sm:px-6 py-4 text-sm sm:text-base">
                   {item.content}
                 </div>
               )}

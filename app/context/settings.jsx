@@ -6,6 +6,7 @@ const SettingsContext = createContext();
 export function SettingsProvider({ children }) {
   const [settings, setSettings] = useState({
     currency: "€",
+    delivery_methods: { email: true, directDownload: true }
   });
   const [loading, setLoading] = useState(true);
 
@@ -35,6 +36,7 @@ export function SettingsProvider({ children }) {
       value={{ 
         settings, 
         currency: settings.currency || "€", 
+        deliveryMethods: settings.delivery_methods || { email: true, directDownload: true },
         loading, 
         refreshSettings: fetchSettings,
         updateLocalSettings

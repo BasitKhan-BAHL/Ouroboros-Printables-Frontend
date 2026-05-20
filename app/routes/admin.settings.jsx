@@ -14,6 +14,10 @@ export default function AdminSettings() {
     buttonText: "Shop Now",
     buttonLink: "/shop"
   });
+  const [deliveryMethods, setDeliveryMethods] = useState(settings.delivery_methods || { 
+    email: true, 
+    directDownload: true 
+  });
   const [isSaving, setIsSaving] = useState(false);
   const [message, setMessage] = useState({ text: "", type: "" });
 
@@ -32,9 +36,16 @@ export default function AdminSettings() {
     setMessage({ text: "", type: "" });
 
     try {
+      if (!deliveryMethods.email && !deliveryMethods.directDownload) {
+        setMessage({ text: "You must enable at least one delivery method (Email or Direct Download).", type: "error" });
+        setIsSaving(false);
+        return;
+      }
+
       const payload = {
         currency: selectedCurrency,
-        banner: bannerSettings
+        banner: bannerSettings,
+        delivery_methods: deliveryMethods
       };
       await updateSettings(payload);
       updateLocalSettings(payload);
@@ -160,6 +171,41 @@ export default function AdminSettings() {
                 className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                 placeholder="e.g. /shop or https://..."
               />
+            </div>
+          </div>
+
+          <hr className="border-primary-100" />
+
+          <div className="space-y-4">
+            <h3 className="font-primary text-lg font-bold text-primary-900">Product Delivery Methods</h3>
+            <p className="font-secondary text-sm text-primary-600">Choose how customers can receive their digital products after purchase. (At least one must be enabled)</p>
+
+            <div className="flex flex-col gap-4 rounded-lg bg-white p-5 border border-primary-100">
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={deliveryMethods.email}
+                  onChange={(e) => setDeliveryMethods({ ...deliveryMethods, email: e.target.checked })}
+                  className="h-5 w-5 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
+                />
+                <div>
+                  <span className="block font-secondary text-sm font-bold text-primary-900">Email Delivery</span>
+                  <span className="block font-secondary text-xs text-primary-500 mt-0.5">Automatically send a download link to the customer's email.</span>
+                </div>
+              </label>
+
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={deliveryMethods.directDownload}
+                  onChange={(e) => setDeliveryMethods({ ...deliveryMethods, directDownload: e.target.checked })}
+                  className="h-5 w-5 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
+                />
+                <div>
+                  <span className="block font-secondary text-sm font-bold text-primary-900">Direct Download (Website)</span>
+                  <span className="block font-secondary text-xs text-primary-500 mt-0.5">Show a 'Download' button on the product page if the user has purchased it.</span>
+                </div>
+              </label>
             </div>
           </div>
 

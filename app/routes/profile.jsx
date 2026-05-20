@@ -292,7 +292,7 @@ export default function Profile() {
       <div className="flex items-center gap-4 sm:gap-6">
         <ProfileAvatar user={user} />
         <div className="min-w-0">
-          <h1 className="font-primary text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-primary-900 truncate">Welcome, {user.name}</h1>
+          <h1 className="font-primary text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-primary-900 truncate">Welcome, {user.name}</h1>
           <p className="font-secondary text-sm md:text-base text-primary-600 truncate">{user.email}</p>
           {user.isVerified === false && (
             <span className="mt-1 inline-flex items-center rounded-full bg-amber-100 border border-amber-200 px-2.5 py-0.5 font-secondary text-xs text-amber-700">
@@ -304,7 +304,7 @@ export default function Profile() {
 
       {/* Subscription + Settings cards */}
       <div className="mt-10 grid gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-primary-200 bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
           <h2 className="font-primary text-lg md:text-xl font-bold tracking-tight text-primary-900">Active Subscription</h2>
           <div className="mt-4">
             <p className="font-secondary text-sm text-primary-500">Current License</p>
@@ -320,7 +320,7 @@ export default function Profile() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-primary-200 bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
           <h2 className="font-primary text-lg md:text-xl font-bold tracking-tight text-primary-900">Account Settings</h2>
           <div className="mt-4">
             <button
@@ -337,7 +337,7 @@ export default function Profile() {
       {/* ── Order History ── */}
       <div className="mt-12">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-primary text-xl md:text-2xl font-bold tracking-tight text-primary-900">Order History</h2>
+          <h2 className="font-primary text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-primary-900">Order History</h2>
           <Link to="/shop" className="font-secondary text-sm text-primary-600 hover:text-primary-900 transition underline underline-offset-2">
             Shop more →
           </Link>
