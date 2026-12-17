@@ -70,8 +70,9 @@ export async function createCategory(payload) {
     headers: getAuthHeaders(),
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error("Failed to create category");
-  return res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to create category");
+  return data;
 }
 
 export async function updateCategory(slug, payload) {
@@ -80,8 +81,9 @@ export async function updateCategory(slug, payload) {
     headers: getAuthHeaders(),
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error("Failed to update category");
-  return res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to update category");
+  return data;
 }
 
 export async function deleteCategory(slug) {
@@ -89,8 +91,9 @@ export async function deleteCategory(slug) {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
-  if (!res.ok) throw new Error("Failed to delete category");
-  return res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to delete category");
+  return data;
 }
 
 export async function createProduct(payload) {
@@ -99,8 +102,9 @@ export async function createProduct(payload) {
     headers: getAuthHeaders(),
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error("Failed to create product");
-  return res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to create product");
+  return data;
 }
 
 export async function updateProduct(id, payload) {
@@ -109,8 +113,9 @@ export async function updateProduct(id, payload) {
     headers: getAuthHeaders(),
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error("Failed to update product");
-  return res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to update product");
+  return data;
 }
 
 export async function deleteProduct(id) {
