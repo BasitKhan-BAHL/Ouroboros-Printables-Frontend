@@ -15,9 +15,31 @@ import { AuthProvider, useAuth } from "./context/auth";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { SettingsProvider } from "./context/settings";
+import { PUBLIC_PAGE_HEADERS } from "./utils/cacheHeaders";
 import "./app.css";
 
+// Every page inherits this unless its route sets its own: see cacheHeaders.js.
+export const headers = () => PUBLIC_PAGE_HEADERS;
+
+// The API is on another domain. Opening the connection while the page loads
+// saves the visitor a few hundred milliseconds on the first request.
+const API_ORIGIN = (() => {
+  try {
+    return new URL(import.meta.env.VITE_API_URL || "http://localhost:5000/api").origin;
+  } catch {
+    return null;
+  }
+})();
+
 export const links = () => [
+  // Two connections: one for API requests (sent without cookies) and one for
+  // images, which browsers load with cookies.
+  ...(API_ORIGIN
+    ? [
+        { rel: "preconnect", href: API_ORIGIN, crossOrigin: "anonymous" },
+        { rel: "preconnect", href: API_ORIGIN },
+      ]
+    : []),
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",

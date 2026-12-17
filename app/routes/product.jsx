@@ -53,15 +53,22 @@ export default function Product() {
     async function load() {
       try {
         setLoading(true);
-        // Refresh user data to get latest purchase history
-        if (user) {
-          try { await refreshUser(); } catch(e) {}
-        }
-        const prodData = await getProduct(productId);
+        // Refresh the user's purchase history in the background so it doesn't
+        // hold up the page; the buttons update when it arrives.
+        if (user) refreshUser().catch(() => {});
+        // The URL already names the category, so load both at the same time
+        // instead of one after the other.
+        const [prodData, catData] = await Promise.all([
+          getProduct(productId),
+          getCategory(categoryId).catch(() => null),
+        ]);
         if (prodData) {
           setProduct(prodData);
-          const catData = await getCategory(prodData.categoryId);
-          setCategory(catData);
+          setCategory(
+            catData && (catData._id || catData.slug) === prodData.categoryId
+              ? catData
+              : await getCategory(prodData.categoryId)
+          );
         }
       } catch (err) {
         console.error(err);

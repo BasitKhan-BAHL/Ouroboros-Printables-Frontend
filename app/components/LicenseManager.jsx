@@ -24,7 +24,7 @@ export default function LicenseManager() {
 
   const fetchLicenses = async () => {
     try {
-      const data = await getLicenses();
+      const data = await getLicenses({ fresh: true });
       setLicenses(data);
     } catch (err) {
       console.error(err);
@@ -65,7 +65,7 @@ export default function LicenseManager() {
     try {
       await deleteLicense(id);
       setMessage({ text: "License deleted successfully", type: "success" });
-      fetchLicenses();
+      setLicenses((prev) => prev.filter((license) => license._id !== id));
     } catch (err) {
       console.error(err);
       setMessage({ text: "Failed to delete license", type: "error" });
@@ -81,15 +81,17 @@ export default function LicenseManager() {
     };
 
     try {
+      // Update the list from the saved license instead of reloading it.
       if (editingLicense) {
-        await updateLicense(editingLicense._id, payload);
+        const saved = await updateLicense(editingLicense._id, payload);
+        setLicenses((prev) => prev.map((license) => (license._id === saved._id ? saved : license)));
         setMessage({ text: "License updated successfully", type: "success" });
       } else {
-        await createLicense(payload);
+        const saved = await createLicense(payload);
+        setLicenses((prev) => [...prev, saved]);
         setMessage({ text: "License created successfully", type: "success" });
       }
       setIsFormOpen(false);
-      fetchLicenses();
     } catch (err) {
       console.error(err);
       setMessage({ text: editingLicense ? "Failed to update license" : "Failed to create license", type: "error" });

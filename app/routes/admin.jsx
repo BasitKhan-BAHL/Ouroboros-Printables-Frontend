@@ -2,12 +2,19 @@ import { useState, useEffect } from "react";
 import { Outlet, useNavigate, NavLink, useLocation } from "react-router";
 import { useAuth } from "../context/auth";
 
+import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
+
+// Never cached by Vercel's CDN: see utils/cacheHeaders.js.
+export const headers = () => PRIVATE_PAGE_HEADERS;
+
 export function meta() {
   return [{ title: "Admin Portal – Ouroboros Printables" }];
 }
 
 export default function AdminLayout() {
-  const { user, login, logout, loading } = useAuth();
+  // The auth context calls it isInitializing. While the saved sign-in is being
+  // checked, show the loading screen rather than flashing the login form.
+  const { user, login, logout, isInitializing: loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 

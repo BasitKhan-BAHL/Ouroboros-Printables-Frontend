@@ -5,6 +5,11 @@ import { useCart } from "../context/cart";
 import { useSettings } from "../context/settings";
 import { formatPrice } from "../catalog";
 
+import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
+
+// Never cached by Vercel's CDN: see utils/cacheHeaders.js.
+export const headers = () => PRIVATE_PAGE_HEADERS;
+
 export function meta() {
   return [
     { title: "Your Profile – Ouroboros Printables" },
