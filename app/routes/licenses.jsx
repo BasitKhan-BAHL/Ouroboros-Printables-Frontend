@@ -142,14 +142,6 @@ export default function Licenses() {
     return () => window.removeEventListener("lemon-squeezy-success", handlePaymentSuccess);
   }, [selectedLicense, applyLocalLicense, refreshUser]);
 
-  const handleSimulateSuccess = async () => {
-    try {
-      setIsProcessing(true);
-      const { updateLicense } = useAuth(); // We need to get this from context inside the component
-      // Actually useAuth is already available in the component scope
-    } catch (err) {}
-  };
-
   const handleContinue = async () => {
     try {
       setIsProcessing(true);
@@ -261,34 +253,6 @@ export default function Licenses() {
                     <p className="text-primary-900 font-bold">Activating your license...</p>
                     <p className="text-sm text-primary-600">Please wait while we confirm your payment. This usually takes a few seconds.</p>
                     
-                    {import.meta.env.DEV && (
-                      <button
-                        onClick={async () => {
-                          try {
-                            const { useAuth } = await import("../context/auth");
-                            // We already have access to the auth context via the useAuth hook at the top
-                          } catch (e) {}
-                          
-                          // Manual bypass for local testing
-                          const token = window.localStorage.getItem("token");
-                          const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-                          await fetch(`${apiUrl}/users/me`, {
-                            method: "PATCH",
-                            headers: {
-                              "Content-Type": "application/json",
-                              Authorization: `Bearer ${token}`,
-                            },
-                            body: JSON.stringify({ license: selectedLicense }),
-                          });
-                          await refreshUser();
-                          setIsActivating(false);
-                          setSuccess(false);
-                        }}
-                        className="mt-4 rounded bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800 hover:bg-amber-200"
-                      >
-                        DEBUG: Simulate Webhook Success
-                      </button>
-                    )}
                   </div>
                 </div>
               )}

@@ -20,6 +20,12 @@ function Modal({ isOpen, onClose, title, children }) {
   );
 }
 
+// Must match MAX_PRODUCT_FILE_BYTES / MAX_PRODUCT_IMAGE_BYTES in
+// ouroboros-printables-backend/src/utils/files.js. Files are stored inside a
+// MongoDB document, which is capped at 16 MB.
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024;
+
 const fileToBase64 = (file) => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -111,7 +117,9 @@ export default function AdminProducts() {
     setPrice(prod.price);
     setCategoryId(prod.categoryId);
     setImage(prod.image || "");
-    setFileData(prod.fileData || "");
+    // The API never sends the stored file back. An empty fileData with a
+    // fileName means "keep the file that is already uploaded".
+    setFileData("");
     setFileName(prod.fileName || "");
     setFormError("");
     setIsModalOpen(true);
@@ -128,9 +136,11 @@ export default function AdminProducts() {
         price: parseFloat(price),
         categoryId,
         image,
-        fileData,
-        fileName
+        // null removes the stored file; an unchanged name keeps it
+        fileName: fileName || null,
       };
+      // Only send file contents when a new file was picked
+      if (fileData) payload.fileData = fileData;
 
       let result;
       if (editingProduct) {
@@ -357,7 +367,13 @@ export default function AdminProducts() {
                 type="file"
                 onChange={async (e) => {
                   const file = e.target.files[0];
+                  e.target.value = "";
                   if (file) {
+                    if (file.size > MAX_FILE_BYTES) {
+                      setFormError(`"${file.name}" is too large. Product files can be up to 10 MB.`);
+                      return;
+                    }
+                    setFormError("");
                     try {
                       const base64 = await fileToBase64(file);
                       setFileData(base64);
@@ -398,7 +414,7 @@ export default function AdminProducts() {
                       </svg>
                     </div>
                     <p className="text-sm font-medium text-primary-900">Click or drag to upload digital product</p>
-                    <p className="text-xs text-primary-400">PDF, ZIP, etc. (Max 50MB)</p>
+                    <p className="text-xs text-primary-400">PDF, ZIP, etc. (Max 10 MB)</p>
                   </>
                 )}
               </div>
@@ -434,7 +450,7 @@ export default function AdminProducts() {
                     </svg>
                   </div>
                   <p className="text-sm font-medium text-primary-900">Click to upload custom preview image</p>
-                  <p className="text-xs text-primary-400 italic">Optional: Falls back to category image if empty</p>
+                  <p className="text-xs text-primary-400 italic">Optional (max 1.5 MB): falls back to category image if empty</p>
                 </div>
               )}
               <input
@@ -442,7 +458,13 @@ export default function AdminProducts() {
                 accept="image/*"
                 onChange={async (e) => {
                   const file = e.target.files[0];
+                  e.target.value = "";
                   if (file) {
+                    if (file.size > MAX_IMAGE_BYTES) {
+                      setFormError(`"${file.name}" is too large. Preview images can be up to 1.5 MB.`);
+                      return;
+                    }
+                    setFormError("");
                     try {
                       const base64 = await fileToBase64(file);
                       setImage(base64);

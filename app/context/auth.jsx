@@ -121,22 +121,6 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const updateLicense = async (license) => {
-    const token = getToken();
-    const res = await fetch(`${API_BASE}/users/me`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ license }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Failed to update license");
-    setUser(data.user);
-    return data.user.license;
-  };
-
   // Called after Google OAuth callback — receives token from ?token= URL param
   const loginWithToken = async (token) => {
     if (typeof window !== "undefined") {
@@ -191,7 +175,6 @@ export function AuthProvider({ children }) {
       verifyOtp,
       resendOtp,
       logout,
-      updateLicense,
       loginWithToken,
       completeProfile,
       refreshUser,
