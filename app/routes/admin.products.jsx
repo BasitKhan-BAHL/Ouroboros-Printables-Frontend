@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { getProducts, getCategories, createProduct, updateProduct, deleteProduct, formatPrice } from "../catalog";
 import { useSettings } from "../context/settings";
 import { compressImage, dataUrlBytes, formatBytes, MAX_IMAGE_BYTES } from "../utils/images";
@@ -63,9 +63,12 @@ export default function AdminProducts() {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("");
 
+  // Products and categories are loaded once, in parallel. Saves and deletes
+  // update the list from the API's response instead of reloading it, and the
+  // category filter and search work in the browser, so they're instant.
   const fetchCategoriesData = async () => {
     try {
-      const data = await getCategories();
+      const data = await getCategories({ fresh: true });
       setCategories(data);
     } catch (err) {
       console.error("Failed to fetch categories", err);
@@ -73,12 +76,8 @@ export default function AdminProducts() {
   };
 
   const fetchProductsData = async () => {
-    setLoading(true);
     try {
-      const data = await getProducts({
-        categoryId: activeCategory,
-        search: searchTerm
-      });
+      const data = await getProducts({ fresh: true });
       setProducts(data);
     } catch (err) {
       console.error("Failed to fetch products", err);
@@ -88,15 +87,20 @@ export default function AdminProducts() {
 
   useEffect(() => {
     fetchCategoriesData();
+    fetchProductsData();
   }, []);
 
-  useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      fetchProductsData();
-    }, 400);
+  const visibleProducts = useMemo(() => {
+    const term = searchTerm.trim().toLowerCase();
+    return products.filter(
+      (prod) =>
+        (!activeCategory || prod.categoryId === activeCategory) &&
+        (!term ||
+          [prod.title, prod.description].some((field) => String(field || "").toLowerCase().includes(term)))
+    );
+  }, [products, searchTerm, activeCategory]);
 
-    return () => clearTimeout(delayDebounceFn);
-  }, [searchTerm, activeCategory]);
+  const byTitle = (a, b) => String(a.title).localeCompare(String(b.title));
 
   const openAddModal = () => {
     setEditingProduct(null);
@@ -153,25 +157,18 @@ export default function AdminProducts() {
       // Only send file contents when a new file was picked
       if (fileData) payload.fileData = fileData;
 
-      let result;
+      // The API returns the saved product (with its image as a URL), so the
+      // list is updated from that instead of being reloaded.
       if (editingProduct) {
-        result = await updateProduct(editingProduct._id || editingProduct.id, payload);
-        // Optimistic local update
-        setProducts(prev => prev.map(p => 
-          (p._id || p.id) === (editingProduct._id || editingProduct.id) 
-            ? { ...p, ...payload } 
-            : p
-        ));
+        const { product } = await updateProduct(editingProduct._id || editingProduct.id, payload);
+        setProducts((prev) =>
+          prev.map((p) => ((p._id || p.id) === product._id ? product : p)).sort(byTitle)
+        );
       } else {
-        result = await createProduct(payload);
-        // Prepend new product to list for instant feedback
-        if (result && (result._id || result.id)) {
-          setProducts(prev => [result, ...prev]);
-        }
+        const { product } = await createProduct(payload);
+        setProducts((prev) => [...prev, product].sort(byTitle));
       }
       setIsModalOpen(false);
-      // Optional: Silent refresh to ensure everything is perfectly in sync
-      fetchProductsData();
     } catch (err) {
       setFormError(err.message || "An error occurred");
     }
@@ -247,7 +244,7 @@ export default function AdminProducts() {
         </button>
       </div>
 
-      {loading && products.length === 0 ? (
+      {loading ? (
         <div className="text-primary-600 font-secondary">Loading products...</div>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-primary-200 bg-white shadow-sm">
@@ -261,7 +258,7 @@ export default function AdminProducts() {
               </tr>
             </thead>
             <tbody className="divide-y divide-primary-100">
-              {products.map((prod) => {
+              {visibleProducts.map((prod) => {
                 const prodId = prod._id || prod.id;
                 return (
                   <tr key={prodId} className="hover:bg-primary-50/50">
@@ -309,7 +306,7 @@ export default function AdminProducts() {
                   </tr>
                 );
               })}
-              {products.length === 0 && (
+              {visibleProducts.length === 0 && (
                 <tr>
                   <td colSpan="4" className="px-6 py-8 text-center text-primary-500">No products found.</td>
                 </tr>

@@ -5,6 +5,11 @@ import { useAuth } from "../context/auth";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 
+import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
+
+// Never cached by Vercel's CDN: see utils/cacheHeaders.js.
+export const headers = () => PRIVATE_PAGE_HEADERS;
+
 export function meta() {
   return [
     { title: "Checkout – Ouroboros Printables" },

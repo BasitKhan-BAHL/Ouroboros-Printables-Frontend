@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
-import { getCategories } from "../catalog";
+import { getCategories, getProductCount } from "../catalog";
 import { useSettings } from "../context/settings";
 import { formatPrice } from "../catalog";
 
@@ -336,12 +336,8 @@ export default function Home() {
   useEffect(() => {
     const fetchCount = async () => {
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-        const res = await fetch(`${apiUrl}/products/count`);
-        const data = await res.json();
-        if (res.ok && data.count) {
-          setProductCount(data.count.toString());
-        }
+        const count = await getProductCount();
+        if (count) setProductCount(count.toString());
       } catch (err) {
         console.error("Failed to fetch product count", err);
       }

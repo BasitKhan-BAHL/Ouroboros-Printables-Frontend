@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { getCategories, createCategory, updateCategory, deleteCategory } from "../catalog";
 import { compressImage, dataUrlBytes, formatBytes, IMAGE_TARGET_BYTES, MAX_IMAGE_BYTES } from "../utils/images";
 
@@ -41,10 +41,11 @@ export default function AdminCategories() {
   // Filter State
   const [searchTerm, setSearchTerm] = useState("");
 
+  // Loaded once. Saves and deletes update this list from the API's response
+  // instead of reloading everything, and search filters it in the browser.
   const fetchCategories = async () => {
-    setLoading(true);
     try {
-      const data = await getCategories({ search: searchTerm });
+      const data = await getCategories({ fresh: true });
       setCategories(data);
     } catch (err) {
       console.error(err);
@@ -53,12 +54,18 @@ export default function AdminCategories() {
   };
 
   useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      fetchCategories();
-    }, 400);
+    fetchCategories();
+  }, []);
 
-    return () => clearTimeout(delayDebounceFn);
-  }, [searchTerm]);
+  const visibleCategories = useMemo(() => {
+    const term = searchTerm.trim().toLowerCase();
+    if (!term) return categories;
+    return categories.filter((cat) =>
+      [cat.title, cat.description, cat._id || cat.slug].some((field) =>
+        String(field || "").toLowerCase().includes(term)
+      )
+    );
+  }, [categories, searchTerm]);
 
   const openAddModal = () => {
     setEditingCategory(null);
@@ -103,19 +110,22 @@ export default function AdminCategories() {
       }
 
       if (editingCategory) {
-        await updateCategory(editingCategory._id || editingCategory.slug, {
+        const { category } = await updateCategory(editingCategory._id || editingCategory.slug, {
           title, description, image: finalImage
         });
+        setCategories((prev) =>
+          prev.map((cat) => ((cat._id || cat.slug) === category._id ? category : cat))
+        );
       } else {
-        await createCategory({
+        const { category } = await createCategory({
           _id: slug.trim() || undefined, 
           title, 
           description, 
           image: finalImage
         });
+        setCategories((prev) => [...prev, category].sort((a, b) => a.title.localeCompare(b.title)));
       }
       setIsModalOpen(false);
-      await fetchCategories();
     } catch (err) {
       setFormError(err.message || "An error occurred");
     }
@@ -126,7 +136,7 @@ export default function AdminCategories() {
     if (!window.confirm("Are you sure you want to delete this category?")) return;
     try {
       await deleteCategory(catSlug);
-      await fetchCategories();
+      setCategories((prev) => prev.filter((cat) => (cat._id || cat.slug) !== catSlug));
     } catch (err) {
       alert(err.message || "Failed to delete");
     }
@@ -176,7 +186,7 @@ export default function AdminCategories() {
             </tr>
           </thead>
           <tbody className="divide-y divide-primary-100">
-            {categories.map((cat) => {
+            {visibleCategories.map((cat) => {
               const catSlug = cat._id || cat.slug;
               return (
                 <tr key={catSlug} className="hover:bg-primary-50/50">
@@ -195,7 +205,7 @@ export default function AdminCategories() {
                 </tr>
               );
             })}
-            {categories.length === 0 && (
+            {visibleCategories.length === 0 && (
               <tr>
                 <td colSpan="4" className="px-6 py-8 text-center text-primary-500">No categories found.</td>
               </tr>
