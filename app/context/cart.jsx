@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, useMemo, useReducer } from "react";
+import { createContext, useContext, useEffect, useState, useMemo, useReducer, useRef } from "react";
 import { formatPrice, getProduct, getCategories } from "../catalog";
 import { useSettings } from "./settings";
 
@@ -111,8 +111,18 @@ export function CartProvider({ children }) {
     loadMissingProducts();
   }, [state.items, productsCache]);
 
-  // Optionally load categories to display images efficiently
+  // Category images are only a fallback for cart items whose product has no
+  // image of its own. Fetching every category on every page cost each visitor
+  // all the category images, so only fetch them when the cart needs one.
+  const needsCategoryImages = state.items.some(({ productId }) => {
+    const product = productsCache[productId];
+    return product && !product.image;
+  });
+  const categoriesRequested = useRef(false);
+
   useEffect(() => {
+    if (!needsCategoryImages || categoriesRequested.current) return;
+    categoriesRequested.current = true;
     async function loadCategories() {
       try {
         const cats = await getCategories();
@@ -123,10 +133,11 @@ export function CartProvider({ children }) {
         setCategoriesCache(map);
       } catch (err) {
         console.error("Failed to load categories for cart imagery:", err);
+        categoriesRequested.current = false;
       }
     }
     loadCategories();
-  }, []);
+  }, [needsCategoryImages]);
 
   const value = useMemo(() => {
     const detailedItems = state.items

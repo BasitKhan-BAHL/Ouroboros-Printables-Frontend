@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getProducts, getCategories, createProduct, updateProduct, deleteProduct, formatPrice } from "../catalog";
 import { useSettings } from "../context/settings";
+import { compressImage, dataUrlBytes, formatBytes, MAX_IMAGE_BYTES } from "../utils/images";
 
 function Modal({ isOpen, onClose, title, children }) {
   if (!isOpen) return null;
@@ -20,11 +21,11 @@ function Modal({ isOpen, onClose, title, children }) {
   );
 }
 
-// Must match MAX_PRODUCT_FILE_BYTES / MAX_PRODUCT_IMAGE_BYTES in
+// Must match MAX_PRODUCT_FILE_BYTES in
 // ouroboros-printables-backend/src/utils/files.js. Files are stored inside a
-// MongoDB document, which is capped at 16 MB.
+// MongoDB document, which is capped at 16 MB. Preview images are shrunk in the
+// browser instead (see utils/images.js).
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
-const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024;
 
 const fileToBase64 = (file) => {
   return new Promise((resolve, reject) => {
@@ -130,12 +131,22 @@ export default function AdminProducts() {
     setFormError("");
     setIsSubmitting(true);
     try {
+      // Also shrinks a large image saved before compression existed.
+      const finalImage = image ? await compressImage(image) : image;
+      if (finalImage?.startsWith("data:") && dataUrlBytes(finalImage) > MAX_IMAGE_BYTES) {
+        setFormError(
+          `The preview image is still ${formatBytes(dataUrlBytes(finalImage))} after compression. ` +
+            `Please use one under ${formatBytes(MAX_IMAGE_BYTES)}.`
+        );
+        setIsSubmitting(false);
+        return;
+      }
       const payload = {
         title,
         description,
         price: parseFloat(price),
         categoryId,
-        image,
+        image: finalImage,
         // null removes the stored file; an unchanged name keeps it
         fileName: fileName || null,
       };
@@ -450,7 +461,7 @@ export default function AdminProducts() {
                     </svg>
                   </div>
                   <p className="text-sm font-medium text-primary-900">Click to upload custom preview image</p>
-                  <p className="text-xs text-primary-400 italic">Optional (max 1.5 MB): falls back to category image if empty</p>
+                  <p className="text-xs text-primary-400 italic">Optional, resized and compressed automatically. Falls back to the category image if empty</p>
                 </div>
               )}
               <input
@@ -460,16 +471,11 @@ export default function AdminProducts() {
                   const file = e.target.files[0];
                   e.target.value = "";
                   if (file) {
-                    if (file.size > MAX_IMAGE_BYTES) {
-                      setFormError(`"${file.name}" is too large. Preview images can be up to 1.5 MB.`);
-                      return;
-                    }
                     setFormError("");
                     try {
-                      const base64 = await fileToBase64(file);
-                      setImage(base64);
+                      setImage(await compressImage(file));
                     } catch (err) {
-                      console.error("Failed to convert file", err);
+                      setFormError(err.message || "Couldn't read that image.");
                     }
                   }
                 }}

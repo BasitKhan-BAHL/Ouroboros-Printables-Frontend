@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { getCategories, createCategory, updateCategory, deleteCategory } from "../catalog";
+import { compressImage, dataUrlBytes, formatBytes, IMAGE_TARGET_BYTES, MAX_IMAGE_BYTES } from "../utils/images";
 
 function Modal({ isOpen, onClose, title, children }) {
   if (!isOpen) return null;
@@ -19,15 +20,6 @@ function Modal({ isOpen, onClose, title, children }) {
   );
 }
 
-const fileToBase64 = (file) => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = (error) => reject(error);
-  });
-};
-
 export default function AdminCategories() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -44,6 +36,7 @@ export default function AdminCategories() {
   
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isProcessingImage, setIsProcessingImage] = useState(false);
 
   // Filter State
   const [searchTerm, setSearchTerm] = useState("");
@@ -98,16 +91,27 @@ export default function AdminCategories() {
         return;
       }
 
+      // Also shrinks a large image saved before compression existed.
+      const finalImage = await compressImage(image);
+      if (finalImage.startsWith("data:") && dataUrlBytes(finalImage) > MAX_IMAGE_BYTES) {
+        setFormError(
+          `This image is still ${formatBytes(dataUrlBytes(finalImage))} after compression. ` +
+            `Please use one under ${formatBytes(MAX_IMAGE_BYTES)}.`
+        );
+        setIsSubmitting(false);
+        return;
+      }
+
       if (editingCategory) {
         await updateCategory(editingCategory._id || editingCategory.slug, {
-          title, description, image
+          title, description, image: finalImage
         });
       } else {
         await createCategory({
           _id: slug.trim() || undefined, 
           title, 
           description, 
-          image
+          image: finalImage
         });
       }
       setIsModalOpen(false);
@@ -267,7 +271,7 @@ export default function AdminCategories() {
                     </svg>
                   </div>
                   <p className="text-sm font-medium text-primary-900">Click to upload category image</p>
-                  <p className="text-xs text-primary-400">JPG, PNG (4:3 recommended)</p>
+                  <p className="text-xs text-primary-400">JPG, PNG or WebP (4:3 recommended), resized and compressed automatically</p>
                 </div>
               )}
               <input
@@ -275,25 +279,33 @@ export default function AdminCategories() {
                 accept="image/*"
                 onChange={async (e) => {
                   const file = e.target.files[0];
-                  if (file) {
-                    try {
-                      const base64 = await fileToBase64(file);
-                      setImage(base64);
-                    } catch (err) {
-                      console.error("Failed to convert file", err);
-                    }
+                  e.target.value = "";
+                  if (!file) return;
+                  setFormError("");
+                  setIsProcessingImage(true);
+                  try {
+                    setImage(await compressImage(file));
+                  } catch (err) {
+                    setFormError(err.message || "Couldn't read that image.");
                   }
+                  setIsProcessingImage(false);
                 }}
                 className="absolute inset-0 z-10 cursor-pointer opacity-0"
               />
             </div>
+            {image?.startsWith("data:") && (
+              <p className="mt-1 text-xs text-primary-500">
+                {formatBytes(dataUrlBytes(image))}
+                {dataUrlBytes(image) > IMAGE_TARGET_BYTES && " · will be compressed when you save"}
+              </p>
+            )}
           </div>
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || isProcessingImage}
             className="mt-4 rounded-lg bg-primary-900 py-3 font-secondary font-medium text-white hover:bg-primary-800 disabled:opacity-70"
           >
-            {isSubmitting ? "Saving..." : editingCategory ? "Save Changes" : "Create Category"}
+            {isProcessingImage ? "Optimising image..." : isSubmitting ? "Saving..." : editingCategory ? "Save Changes" : "Create Category"}
           </button>
         </form>
       </Modal>
