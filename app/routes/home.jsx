@@ -121,7 +121,7 @@ function ValuePropositionVisual() {
 function TradeVisual() {
   const { currency } = useSettings();
   return (
-    <div className="mx-auto mt-12 lg:mt-0 w-full max-w-4xl">
+    <div className="mx-auto mt-12 xl:mt-0 w-full max-w-4xl">
       {/* Top Title Box */}
       <div className="mb-6 flex justify-center">
         <div className="rounded-xl border-2 border-[#071326] bg-white px-8 py-3 shadow-sm">
@@ -364,7 +364,8 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="bg-slate-50 mx-auto flex min-h-[85vh] max-w-[90rem] flex-col justify-center px-6 py-20 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center text-center lg:text-left">
+        {/* Side by side from xl: below 1280px the illustration needs the full width. */}
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-8 items-center text-center xl:text-left">
           {/* Hero Content */}
           <div className="flex flex-col">
             <h1 className="font-primary text-4xl font-bold tracking-tight text-primary-900 sm:text-6xl">
@@ -373,10 +374,10 @@ export default function Home() {
             <p className="mt-4 font-secondary text-xl sm:text-2xl italic font-semibold text-slate-800">
               One stop shop for printers
             </p>
-            <p className="mx-auto lg:mx-0 mt-6 max-w-xl font-secondary text-md sm:text-lg text-primary-600">
+            <p className="mx-auto xl:mx-0 mt-6 max-w-xl font-secondary text-base sm:text-lg text-primary-600">
               Instant delivery. Quality guaranteed. Literature, education, stationary, and unique digital assets to help you succeed.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <div className="mt-8 flex flex-wrap items-center justify-center xl:justify-start gap-4">
               <Link
                 to="/shop"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary-900 px-6 py-3 font-secondary font-medium text-white transition hover:bg-primary-800"
@@ -407,7 +408,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-primary text-xl sm:text-3xl font-bold text-primary-900">Shop by Category</h2>
-              <p className="mt-1 font-secondary text-primary-600 text-md sm:text-lg">Find exactly what you need</p>
+              <p className="mt-1 font-secondary text-primary-600 text-base sm:text-lg">Find exactly what you need</p>
             </div>
             <Link to="/shop" className="inline-flex items-center gap-1 font-secondary font-medium text-secondary-600 hover:text-secondary-700">
               View all
@@ -478,7 +479,7 @@ export default function Home() {
                 <h3 className="mt-6 font-primary text-xl font-bold text-primary-900">
                   {feature.title}
                 </h3>
-                <p className="mt-2 font-secondary text-primary-600 leading-relaxed text-md sm:text-lg">
+                <p className="mt-2 font-secondary text-primary-600 leading-relaxed text-base sm:text-lg">
                   {feature.description}
                 </p>
               </div>
@@ -530,7 +531,7 @@ export default function Home() {
       <section className="border-t border-primary-200 bg-white py-32">
         <div className="mx-auto max-w-[90rem] px-6 text-center sm:px-8">
           <h2 className="font-primary text-xl sm:text-3xl font-bold text-primary-900">Instant Digital Delivery</h2>
-          <p className="mx-auto mt-3 max-w-2xl font-secondary text-primary-600 text-md sm:text-lg">
+          <p className="mx-auto mt-3 max-w-2xl font-secondary text-primary-600 text-base sm:text-lg">
             All products are delivered instantly after purchase. Download your files or access your content immediately via email or your account.
           </p>
           <div className="mx-auto mt-12 grid max-w-2xl gap-8 sm:grid-cols-2">

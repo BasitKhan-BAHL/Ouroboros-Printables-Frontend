@@ -10,6 +10,43 @@ export function meta() {
   ];
 }
 
+// Shown in place of the product grid: an icon in a soft circle, a short
+// message and a way on, matching the empty cart.
+function CategoryMessage({ title, children }) {
+  return (
+    <div className="mt-10 flex flex-col items-center rounded-2xl border border-dashed border-primary-200 bg-white/60 px-6 py-16 text-center">
+      <div className="rounded-full bg-primary-100 p-4 text-primary-500">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 22v-9" />
+          <path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" />
+          <path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13" />
+          <path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z" />
+        </svg>
+      </div>
+      <h2 className="mt-5 font-primary text-lg font-semibold tracking-tight text-primary-900">{title}</h2>
+      <p className="mt-1.5 max-w-sm font-secondary text-sm text-primary-600">{children}</p>
+      <Link
+        to="/shop"
+        className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-primary-900 px-5 py-2.5 font-secondary text-sm font-medium text-white transition hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
+      >
+        Browse all categories
+        <span aria-hidden="true">&rarr;</span>
+      </Link>
+    </div>
+  );
+}
+
 export default function Category() {
   const { currency } = useSettings();
   const { categoryId } = useParams();
@@ -37,8 +74,16 @@ export default function Category() {
   }, [categoryId]);
 
   if (!loading && !category) {
-    return <div className="mx-auto max-w-[90rem] px-6 py-8 sm:px-8 text-center text-red-600">Category not found</div>;
+    return (
+      <div className="mx-auto max-w-[90rem] px-6 py-8 sm:px-8">
+        <CategoryMessage title="Category not found">
+          This category may have been renamed or removed.
+        </CategoryMessage>
+      </div>
+    );
   }
+
+  const isEmpty = !loading && products.length === 0;
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-8 sm:px-8">
@@ -53,41 +98,47 @@ export default function Category() {
       <p className="mt-1 font-secondary text-primary-600">
         {category?.description || '...'}
       </p>
-      <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {loading ? (
-          // Skeleton Loaders
-          Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="overflow-hidden rounded-xl bg-white shadow-md border border-slate-100">
-              <div className="aspect-square bg-slate-200 animate-pulse"></div>
-              <div className="p-6">
-                <div className="h-5 w-3/4 rounded bg-slate-200 animate-pulse"></div>
-                <div className="mt-2 h-4 w-1/3 rounded bg-slate-200 animate-pulse"></div>
+      {isEmpty ? (
+        <CategoryMessage title={`No products in ${category.title} yet`}>
+          Check back soon, or explore the other categories in the meantime.
+        </CategoryMessage>
+      ) : (
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {loading ? (
+            // Skeleton Loaders
+            Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="overflow-hidden rounded-xl bg-white shadow-md border border-slate-100">
+                <div className="aspect-square bg-slate-200 animate-pulse"></div>
+                <div className="p-6">
+                  <div className="h-5 w-3/4 rounded bg-slate-200 animate-pulse"></div>
+                  <div className="mt-2 h-4 w-1/3 rounded bg-slate-200 animate-pulse"></div>
+                </div>
               </div>
-            </div>
-          ))
-        ) : (
-          products.map((product) => (
-            <Link
-              key={product._id || product.id}
-              to={`/shop/category/${categoryId}/${product._id || product.id}`}
-              className="overflow-hidden rounded-xl bg-white shadow-md transition hover:shadow-lg"
-            >
-              <div className="aspect-square overflow-hidden rounded-lg bg-primary-100">
-                <img
-                  src={product.image || category.image}
-                  alt={product.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="p-6">
-                <h2 className="font-primary font-semibold text-primary-900">{product.title}</h2>
-                <p className="mt-1 font-secondary text-primary-700">{formatPrice(product.price, currency)}</p>
-              </div>
-            </Link>
-          ))
-        )}
-      </div>
+            ))
+          ) : (
+            products.map((product) => (
+              <Link
+                key={product._id || product.id}
+                to={`/shop/category/${categoryId}/${product._id || product.id}`}
+                className="overflow-hidden rounded-xl bg-white shadow-md transition hover:shadow-lg"
+              >
+                <div className="aspect-square overflow-hidden rounded-lg bg-primary-100">
+                  <img
+                    src={product.image || category.image}
+                    alt={product.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h2 className="font-primary font-semibold text-primary-900">{product.title}</h2>
+                  <p className="mt-1 font-secondary text-primary-700">{formatPrice(product.price, currency)}</p>
+                </div>
+              </Link>
+            ))
+          )}
+        </div>
+      )}
     </div>
   );
 }
