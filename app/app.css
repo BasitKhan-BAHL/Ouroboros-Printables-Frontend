@@ -106,48 +106,45 @@
   --text-hero-label--line-height: 1.5;
 
   /* ── Home page sections ──
-     Shop by Category, Why Us? and Instant Digital Delivery: about 1.2 times
-     the size used on other pages (desktop / phone). Category names use
-     text-title-card.
-       text-home-why      38 / 32px   "Why us?" heading
-       text-home-stat     38 / 32px   numbers
-       text-home-heading  32 / 26px   section headings
-       text-home-feature  24 / 20px   "Why us?" card titles
-       text-home-body     17 / 16px   all other text */
-  --text-home-why: 2.375rem;
+     Shop by Category, Why Us? and Instant Digital Delivery. The same on every
+     screen size. Category card descriptions use text-base (14px).
+       text-home-why       34px   "Why us?" heading
+       text-home-stat      34px   numbers
+       text-home-heading   30px   section headings
+       text-home-feature   20px   "Why us?" card titles
+       text-home-category  16px   category names
+       text-home-body      16px   all other text */
+  --text-home-why: 2.125rem;
   --text-home-why--line-height: calc(1em + 0.375rem);
   --text-home-why--letter-spacing: -0.025em;
   --text-home-why--font-weight: 900;
-  --text-home-stat: 2.375rem;
+  --text-home-stat: 2.125rem;
   --text-home-stat--line-height: calc(1em + 0.375rem);
   --text-home-stat--letter-spacing: -0.025em;
   --text-home-stat--font-weight: 700;
-  --text-home-heading: 2rem;
+  --text-home-heading: 1.875rem;
   --text-home-heading--line-height: calc(1em + 0.375rem);
   --text-home-heading--letter-spacing: -0.02em;
   --text-home-heading--font-weight: 700;
-  --text-home-feature: 1.5rem;
+  --text-home-feature: 1.25rem;
   --text-home-feature--line-height: calc(1em + 0.375rem);
   --text-home-feature--letter-spacing: -0.015em;
   --text-home-feature--font-weight: 700;
-  --text-home-body: 1.0625rem;
+  --text-home-category: 1rem;
+  --text-home-category--line-height: calc(1em + 0.375rem);
+  --text-home-category--font-weight: 700;
+  --text-home-body: 1rem;
   --text-home-body--line-height: calc(1em + 0.375rem);
 }
 
-/* Phones: every title from section up is one 6px step smaller, and so are the
-   home page headings. The hero intro is smaller too; the other hero sizes scale
-   by themselves. */
+/* Phones: every title from section up is one 6px step smaller. The hero intro
+   is smaller too; the other hero sizes scale by themselves. */
 @media (width < 40rem) {
   :root {
     --text-title-section: 1.25rem;
     --text-title-page: 1.625rem;
     --text-hero-body: 0.9375rem;
     --text-hero-body--line-height: 1.6;
-    --text-home-why: 2rem;
-    --text-home-stat: 2rem;
-    --text-home-heading: 1.625rem;
-    --text-home-feature: 1.25rem;
-    --text-home-body: 1rem;
   }
 }
 

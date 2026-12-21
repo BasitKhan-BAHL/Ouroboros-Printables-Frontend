@@ -442,9 +442,9 @@ export default function Home() {
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <h3 className="mt-4 font-primary text-title-card text-primary-900">{cat.title}</h3>
-                  <p className="mt-text font-secondary text-home-body text-primary-600">{cat.description}</p>
-                  <span className="mt-text inline-flex items-center gap-1 font-secondary text-home-body font-medium text-secondary-600">
+                  <h3 className="mt-4 font-primary text-home-category text-primary-900">{cat.title}</h3>
+                  <p className="mt-text font-secondary text-base text-primary-600">{cat.description}</p>
+                  <span className="mt-text inline-flex items-center gap-1 font-secondary text-base font-medium text-secondary-600">
                     Browse collection
                     <ArrowRight />
                   </span>
@@ -518,8 +518,8 @@ export default function Home() {
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <h3 className="mt-4 font-primary text-title-card text-primary-900">{product.title}</h3>
-                  <p className="mt-text font-secondary text-home-body text-primary-700">{formatPrice(product.price, currency)}</p>
+                  <h3 className="mt-4 font-primary text-home-category text-primary-900">{product.title}</h3>
+                  <p className="mt-text font-secondary text-base text-primary-700">{formatPrice(product.price, currency)}</p>
                 </Link>
               )
             })}
