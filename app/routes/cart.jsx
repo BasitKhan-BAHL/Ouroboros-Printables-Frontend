@@ -57,7 +57,7 @@ export default function Cart() {
         Continue Shopping
       </Link>
       <h1 className="font-primary text-title-page text-primary-900">Your Cart ({totalQuantity})</h1>
-      <div className="mt-8 grid gap-8 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
             {items.map((item) => (
@@ -71,8 +71,8 @@ export default function Cart() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col min-w-0">
-                    <div className="flex justify-between items-start gap-1">
-                      <h2 className="font-primary text-title-item text-primary-900 min-w-0 flex-1">{item.product.title}</h2>
+                    <div className="flex flex-wrap justify-between items-start gap-1">
+                      <h2 className="font-primary text-title-item text-primary-900 min-w-min flex-1">{item.product.title}</h2>
                       <div className="text-right font-secondary text-price text-primary-900 sm:hidden">
                         {item.lineTotalFormatted}
                       </div>

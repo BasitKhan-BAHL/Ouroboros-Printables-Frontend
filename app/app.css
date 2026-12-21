@@ -1,15 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fonts – Lato everywhere, except the navbar, the footer and the home page
-     hero, which use font-inter. font-primary marks titles and font-secondary
-     running text; both are Lato. Google Fonts has Lato in 400 and 700 only
-     (plus 900), so font-semibold shows as bold and 500 as regular. */
-  --font-primary: "Lato", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-secondary: var(--font-primary);
+  /* Fonts – Inter everywhere. font-primary marks titles and font-secondary
+     running text. The navbar, the footer and the home page hero use font-inter
+     directly, so changing the font of the pages doesn't touch them. */
   --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-primary: var(--font-inter);
+  --font-secondary: var(--font-primary);
 
   /* Primary = neutral/dark (text, headings, black buttons, borders) */
   --color-primary-50: #fafafa;
@@ -82,7 +80,7 @@
   --text-price--font-weight: 700;
   --text-price-main: 1.75rem;
   --text-price-main--line-height: 1.2;
-  --text-price-main--letter-spacing: -0.01em;
+  --text-price-main--letter-spacing: -0.02em;
   --text-price-main--font-weight: 700;
 
   --text-title-item: 1rem;
@@ -90,14 +88,15 @@
   --text-title-item--font-weight: 600;
   --text-title-card: 1.25rem;
   --text-title-card--line-height: calc(1em + 0.375rem);
+  --text-title-card--letter-spacing: -0.015em;
   --text-title-card--font-weight: 700;
   --text-title-section: 1.5rem;
   --text-title-section--line-height: calc(1em + 0.375rem);
-  --text-title-section--letter-spacing: -0.01em;
+  --text-title-section--letter-spacing: -0.02em;
   --text-title-section--font-weight: 700;
   --text-title-page: 2rem;
   --text-title-page--line-height: 1.2;
-  --text-title-page--letter-spacing: -0.01em;
+  --text-title-page--letter-spacing: -0.02em;
   --text-title-page--font-weight: 700;
 
   /* ── Navbar and footer ──
@@ -144,15 +143,15 @@
        text-home-stat      34px   numbers */
   --text-home-heading: 1.875rem;
   --text-home-heading--line-height: calc(1em + 0.375rem);
-  --text-home-heading--letter-spacing: -0.01em;
+  --text-home-heading--letter-spacing: -0.02em;
   --text-home-heading--font-weight: 700;
   --text-home-why: 2rem;
   --text-home-why--line-height: calc(1em + 0.375rem);
-  --text-home-why--letter-spacing: -0.01em;
+  --text-home-why--letter-spacing: -0.025em;
   --text-home-why--font-weight: 700;
   --text-home-stat: 2.125rem;
   --text-home-stat--line-height: calc(1em + 0.375rem);
-  --text-home-stat--letter-spacing: -0.01em;
+  --text-home-stat--letter-spacing: -0.025em;
   --text-home-stat--font-weight: 700;
 }
 
