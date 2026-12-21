@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fonts – use font-primary / font-secondary globally */
+  /* Fonts – Inter everywhere. font-primary marks titles and font-secondary
+     running text; both are Inter, so the site looks the same on every device. */
   --font-primary: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-secondary: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-    "Segoe UI", sans-serif;
+  --font-secondary: var(--font-primary);
 
   /* Primary = neutral/dark (text, headings, black buttons, borders) */
   --color-primary-50: #fafafa;
