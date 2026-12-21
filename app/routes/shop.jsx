@@ -39,7 +39,7 @@ export default function Shop() {
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
       <div className="mb-10">
         <h1 className="font-primary text-title-page text-primary-900">All Categories</h1>
-        <p className="mt-2 font-secondary text-primary-600">Browse our collection of premium digital products</p>
+        <p className="mt-text font-secondary text-primary-600">Browse our collection of premium digital products</p>
       </div>
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {loading ? (
@@ -48,8 +48,8 @@ export default function Shop() {
             <div key={i} className="overflow-hidden rounded-xl bg-white p-6 shadow-md border border-slate-100">
               <div className="aspect-[4/3] rounded-lg bg-slate-200 animate-pulse"></div>
               <div className="mt-4 h-5 w-3/4 rounded bg-slate-200 animate-pulse"></div>
-              <div className="mt-2 h-4 w-full rounded bg-slate-200 animate-pulse"></div>
-              <div className="mt-1 h-4 w-2/3 rounded bg-slate-200 animate-pulse"></div>
+              <div className="mt-text h-4 w-full rounded bg-slate-200 animate-pulse"></div>
+              <div className="mt-text h-4 w-2/3 rounded bg-slate-200 animate-pulse"></div>
               <div className="mt-4 h-4 w-1/3 rounded bg-slate-200 animate-pulse"></div>
             </div>
           ))
@@ -69,8 +69,8 @@ export default function Shop() {
                 />
               </div>
               <h2 className="mt-4 font-primary text-title-item text-primary-900">{cat.title}</h2>
-              <p className="mt-1 font-secondary text-sm text-primary-600">{cat.description}</p>
-              <span className="mt-3 inline-flex items-center gap-1 font-secondary text-sm font-medium text-secondary-600">
+              <p className="mt-text font-secondary text-base text-primary-600">{cat.description}</p>
+              <span className="mt-text inline-flex items-center gap-1 font-secondary text-base font-medium text-secondary-600">
                 Browse collection
                 <ArrowRight />
               </span>

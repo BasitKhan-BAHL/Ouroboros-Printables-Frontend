@@ -167,7 +167,7 @@ export default function AdminCategories() {
 
         <button
           onClick={openAddModal}
-          className="rounded-lg bg-primary-900 px-4 py-2 font-secondary text-sm font-medium text-white hover:bg-primary-800"
+          className="rounded-lg bg-primary-900 px-4 py-2 font-secondary text-base font-medium text-white hover:bg-primary-800"
         >
           + Add Category
         </button>
@@ -177,7 +177,7 @@ export default function AdminCategories() {
         <div className="text-primary-600 font-secondary">Loading categories...</div>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-primary-200 bg-white shadow-sm">
-        <table className="block w-full text-left font-secondary text-sm text-primary-900 md:table">
+        <table className="block w-full text-left font-secondary text-base text-primary-900 md:table">
           <thead className="hidden bg-primary-50 md:table-header-group">
             <tr>
               <th className="px-4 py-3 font-semibold whitespace-nowrap text-primary-900 xl:px-6 xl:py-4">Image</th>
@@ -196,7 +196,7 @@ export default function AdminCategories() {
                   </td>
                   <td className="min-w-0 flex-1 basis-[calc(100%-4rem)] md:px-4 md:py-3 xl:px-6 xl:py-4">
                     <p className="font-semibold">{cat.title}</p>
-                    <p className="text-xs text-primary-500 truncate md:max-w-[250px]">{cat.description}</p>
+                    <p className="mt-text text-base text-primary-500 truncate md:max-w-[250px]">{cat.description}</p>
                   </td>
                   <td className="text-primary-600 md:px-4 md:py-3 xl:px-6 xl:py-4">{catSlug}</td>
                   <td className="-mr-2 ml-auto text-right whitespace-nowrap md:px-4 md:py-3 xl:px-6 xl:py-4">
@@ -218,10 +218,10 @@ export default function AdminCategories() {
 
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title={editingCategory ? "Edit Category" : "Add Category"}>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 font-secondary">
-          {formError && <div className="rounded bg-red-50 p-3 text-sm text-red-600 border border-red-200">{formError}</div>}
+          {formError && <div className="rounded bg-red-50 p-3 text-base text-red-600 border border-red-200">{formError}</div>}
           
           <div>
-            <label className="mb-1 block text-sm font-medium text-primary-900">Unique Slug ID (Optional)</label>
+            <label className="mb-text block text-base font-medium text-primary-900">Unique Slug ID (Optional)</label>
             <input
               type="text"
               disabled={!!editingCategory}
@@ -231,11 +231,11 @@ export default function AdminCategories() {
               className="w-full rounded-lg border border-primary-200 px-3 py-2 text-primary-900 focus:outline-none focus:border-primary-400 disabled:opacity-50"
             />
             {!editingCategory && (
-              <p className="mt-1 text-xs text-primary-500 italic">Leave blank to use a web-friendly version of your title.</p>
+              <p className="mt-text text-base text-primary-500 italic">Leave blank to use a web-friendly version of your title.</p>
             )}
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-primary-900">Display Title</label>
+            <label className="mb-text block text-base font-medium text-primary-900">Display Title</label>
             <input
               type="text"
               required
@@ -245,7 +245,7 @@ export default function AdminCategories() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-primary-900">Description Tagline</label>
+            <label className="mb-text block text-base font-medium text-primary-900">Description Tagline</label>
             <textarea
               required
               value={description}
@@ -254,7 +254,7 @@ export default function AdminCategories() {
             />
           </div>
           <div>
-            <label className="mb-2 block text-sm font-medium text-primary-900">Category Image</label>
+            <label className="mb-text block text-base font-medium text-primary-900">Category Image</label>
             <div className="group relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-primary-200 bg-slate-50 transition-all hover:border-primary-400">
               {image ? (
                 <>
@@ -281,8 +281,8 @@ export default function AdminCategories() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                   </div>
-                  <p className="text-sm font-medium text-primary-900">Click to upload category image</p>
-                  <p className="text-xs text-primary-400">JPG, PNG or WebP (4:3 recommended), resized and compressed automatically</p>
+                  <p className="text-base font-medium text-primary-900">Click to upload category image</p>
+                  <p className="text-base text-primary-400">JPG, PNG or WebP (4:3 recommended), resized and compressed automatically</p>
                 </div>
               )}
               <input
@@ -305,7 +305,7 @@ export default function AdminCategories() {
               />
             </div>
             {image?.startsWith("data:") && (
-              <p className="mt-1 text-xs text-primary-500">
+              <p className="mt-text text-base text-primary-500">
                 {formatBytes(dataUrlBytes(image))}
                 {dataUrlBytes(image) > IMAGE_TARGET_BYTES && " · will be compressed when you save"}
               </p>

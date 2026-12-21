@@ -46,11 +46,11 @@ function ValuePropositionVisual() {
       <div className="grid grid-cols-1 sm:grid-cols-2">
         {/* We Get */}
         <div className="flex flex-col items-center justify-start bg-slate-50/50 p-6 sm:p-8 lg:p-10 xl:p-12">
-          <h3 className="font-primary text-xl sm:text-2xl lg:text-3xl font-black italic tracking-wider text-[#0e2245]">
+          <h3 className="font-primary text-title-page italic tracking-wider text-[#0e2245]">
             WE GET:
           </h3>
           <div className="mt-10 sm:mt-16 flex items-center justify-center">
-            <span className="font-primary text-6xl sm:text-[70px] lg:text-[60px] xl:text-[80px] leading-none font-black text-[#f1ab44] drop-shadow-sm">
+            <span className="font-primary text-title-hero text-[#f1ab44] drop-shadow-sm">
               {currency}
             </span>
           </div>
@@ -63,7 +63,7 @@ function ValuePropositionVisual() {
           {/* Horizontal Divider for Mobile */}
           <div className="sm:hidden absolute top-0 left-6 right-6 h-[1px] bg-slate-200" />
 
-          <h3 className="font-primary text-xl sm:text-2xl lg:text-3xl font-black italic tracking-wider text-[#0e2245]">
+          <h3 className="font-primary text-title-page italic tracking-wider text-[#0e2245]">
             YOU GET:
           </h3>
 
@@ -72,7 +72,7 @@ function ValuePropositionVisual() {
             <div className="relative flex h-16 w-12 sm:h-20 sm:w-16 lg:h-16 lg:w-12 xl:h-20 xl:w-16 flex-col items-center rounded-lg bg-[#ec2424] shadow-lg">
               <div className="absolute right-0 top-0 h-5 w-5 sm:h-6 sm:w-6 lg:h-5 lg:w-5 xl:h-6 xl:w-6 rounded-tr-lg rounded-bl-lg bg-white/30" />
               <div className="mt-2.5 sm:mt-3 rounded-sm bg-white px-1 sm:px-1.5 py-0.5">
-                <span className="font-primary text-[8px] sm:text-[10px] font-black text-[#ec2424] tracking-widest">PDF</span>
+                <span className="font-primary text-base font-black text-[#ec2424] tracking-widest">PDF</span>
               </div>
               <svg className="mt-1 h-5 w-5 sm:h-6 sm:w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
@@ -99,14 +99,14 @@ function ValuePropositionVisual() {
                     <div className="absolute left-1.5 top-0 h-full w-[1.5px] bg-white/30" />
                     <div className="absolute -bottom-1 right-1.5 h-3 w-1.5 sm:h-3.5 sm:w-2 bg-[#8fcbd1] shadow-sm transform rotate-3" />
                   </div>
-                  <span className="mt-1.5 sm:mt-2 font-primary text-base sm:text-lg lg:text-base xl:text-lg font-black text-[#f1ab44] drop-shadow-sm">{currency}</span>
+                  <span className="mt-1.5 sm:mt-2 font-primary text-base font-black text-[#f1ab44] drop-shadow-sm">{currency}</span>
                 </div>
               ))}
             </div>
 
             {/* Infinity */}
             <div className="mt-4 sm:mt-6 lg:mt-5 xl:mt-6 flex items-center justify-center gap-1 sm:gap-2 text-[#071326]">
-              <span className="font-primary text-xl sm:text-3xl lg:text-2xl xl:text-3xl font-black italic drop-shadow-sm">x</span>
+              <span className="font-primary text-title-section italic drop-shadow-sm">x</span>
               <svg className="h-10 w-12 sm:h-12 sm:w-16 lg:h-10 lg:w-14 xl:h-12 xl:w-16 drop-shadow-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 1 0 0-8c-2 0-4 1.33-6 4Z" />
               </svg>
@@ -133,9 +133,9 @@ function TradeVisual() {
 
       <div className="relative flex flex-col lg:flex-row items-stretch justify-center gap-4 lg:gap-0">
         {/* Left Container: WHAT YOU GET */}
-        <div className="flex-1 rounded-3xl border-2 border-[#071326] bg-white p-6 sm:p-8 shadow-xl">
+        <div className="flex-1 rounded-3xl border-2 border-[#071326] bg-white p-6 sm:p-8 lg:px-5 shadow-xl">
           <div className="mb-5 flex justify-center">
-            <span className="rounded-lg bg-[#071326] px-4 py-1.5 font-primary text-sm font-bold tracking-widest text-white">
+            <span className="rounded-lg bg-[#071326] px-4 py-1.5 font-primary text-base font-bold tracking-widest text-white">
               WHAT YOU GET
             </span>
           </div>
@@ -145,9 +145,9 @@ function TradeVisual() {
             <div className="flex flex-col items-center gap-2">
               <div className="relative flex h-16 w-12 flex-col items-center rounded-lg border-2 border-[#071326] bg-white shadow-sm ring-offset-2">
                 <div className="absolute right-0 top-0 h-4 w-4 border-b-2 border-l-2 border-[#071326] bg-slate-50" />
-                <div className="mt-6 h-1 w-8 bg-[#071326]/10" />
+                <div className="mt-5 h-1 w-8 bg-[#071326]/10" />
                 <div className="mt-1 h-1 w-8 bg-[#071326]/10" />
-                <div className="mt-4 flex w-full justify-center bg-[#071326] py-1 text-[8px] font-black text-white">PDF</div>
+                <div className="mt-auto flex w-full justify-center bg-[#071326] text-base font-black text-white">PDF</div>
               </div>
             </div>
 
@@ -185,7 +185,7 @@ function TradeVisual() {
               <div className="relative flex h-14 w-16 flex-col sm:w-20 items-center justify-center rounded-lg border-2 border-[#071326] bg-green-50 shadow-sm transition-transform hover:scale-110">
                 <div className="absolute -top-1 left-1 h-full w-full rounded-lg border-2 border-[#071326] bg-white" />
                 <div className="z-10 flex h-6 w-10 items-center justify-center rounded-full border-2 border-green-600 bg-green-100 font-black text-green-700">
-                  <span className="text-xs">{currency}</span>
+                  <span className="text-base">{currency}</span>
                 </div>
               </div>
             </div>
@@ -199,18 +199,18 @@ function TradeVisual() {
         {/* Trade Divider */}
         <div className="z-20 flex flex-col items-center justify-center lg:-mx-4">
           <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#071326] bg-white p-3 shadow-lg lg:rotate-0">
-            <span className="text-[10px] font-black uppercase text-[#071326]">THE</span>
+            <span className="text-base font-black uppercase text-[#071326]">THE</span>
             <svg className="h-8 w-8 text-[#071326]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
               <path d="M13 5l7 7-7 7M5 5l7 7-7 7" />
             </svg>
-            <span className="text-[10px] font-black uppercase text-[#071326]">TRADE</span>
+            <span className="text-base font-black uppercase text-[#071326]">TRADE</span>
           </div>
         </div>
 
         {/* Right Container: WHAT WE GET */}
-        <div className="lg:w-1/3 rounded-3xl border-2 border-[#071326] bg-white p-6 sm:p-8 shadow-xl">
+        <div className="lg:w-2/5 rounded-3xl border-2 border-[#071326] bg-white p-6 sm:p-8 lg:px-5 shadow-xl">
            <div className="mb-5 flex justify-center">
-            <span className="rounded-lg bg-[#071326] px-4 py-1.5 font-primary text-sm font-bold tracking-widest text-white">
+            <span className="rounded-lg bg-[#071326] px-4 py-1.5 font-primary text-base font-bold tracking-widest text-white">
               WHAT WE GET
             </span>
           </div>
@@ -221,14 +221,14 @@ function TradeVisual() {
                 {/* Hand (Simplified) */}
                 <div className="absolute -top-8 flex flex-col items-center animate-bounce duration-1000">
                    <div className="h-6 w-4 rounded-full border-2 border-[#071326] bg-orange-100" />
-                   <div className="mt-2 h-6 w-6 rounded-full border-2 border-amber-500 bg-amber-100 flex items-center justify-center text-amber-600 font-black text-xs">
+                   <div className="mt-2 h-7 w-7 rounded-full border-2 border-amber-500 bg-amber-100 flex items-center justify-center text-amber-600 font-black text-base">
                     {currency}1
                    </div>
                 </div>
                 {/* Collection Box */}
-                <div className="mt-4 relative h-16 w-24 rounded-lg border-2 border-[#071326] bg-slate-50 shadow-inner">
+                <div className="mt-4 relative h-16 w-32 rounded-lg border-2 border-[#071326] bg-slate-50 shadow-inner">
                    <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-[#071326]" />
-                   <div className="mt-4 text-center text-[10px] font-bold text-slate-400 opacity-30">OUROBOROS</div>
+                   <div className="mt-3 text-center text-base font-bold text-slate-400 opacity-30">OUROBOROS</div>
                 </div>
              </div>
           </div>
@@ -365,16 +365,16 @@ export default function Home() {
       {/* Hero */}
       <section className="bg-slate-50 mx-auto flex min-h-[85vh] max-w-[90rem] flex-col justify-center px-6 py-20 sm:px-8">
         {/* Side by side from xl: below 1280px the illustration needs the full width. */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-8 items-center text-center xl:text-left">
+        <div className="grid grid-cols-1 xl:grid-cols-[2fr_3fr] gap-12 xl:gap-8 items-center text-center xl:text-left">
           {/* Hero Content */}
           <div className="flex flex-col">
             <h1 className="font-primary text-title-hero text-primary-900">
               Premium Digital < br /> Products
             </h1>
-            <p className="mt-4 font-secondary text-title-section italic font-semibold text-slate-800">
+            <p className="mt-text font-secondary text-title-card italic font-semibold text-slate-800">
               One stop shop for printers
             </p>
-            <p className="mx-auto xl:mx-0 mt-6 max-w-xl font-secondary text-base sm:text-lg text-primary-600">
+            <p className="mx-auto xl:mx-0 mt-4 max-w-xl font-secondary text-primary-600">
               Instant delivery. Quality guaranteed. Literature, education, stationary, and unique digital assets to help you succeed.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center xl:justify-start gap-3 sm:gap-4">
@@ -408,7 +408,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-primary text-title-section text-primary-900">Shop by Category</h2>
-              <p className="mt-1 font-secondary text-primary-600">Find exactly what you need</p>
+              <p className="mt-text font-secondary text-primary-600">Find exactly what you need</p>
             </div>
             <Link to="/shop" className="inline-flex items-center gap-1 font-secondary font-medium text-secondary-600 hover:text-secondary-700">
               View all
@@ -422,8 +422,8 @@ export default function Home() {
                 <div key={i} className="overflow-hidden rounded-xl bg-white p-6 shadow-md border border-slate-100">
                   <div className="aspect-[4/3] rounded-lg bg-slate-200 animate-pulse"></div>
                   <div className="mt-4 h-5 w-3/4 rounded bg-slate-200 animate-pulse"></div>
-                  <div className="mt-2 h-4 w-full rounded bg-slate-200 animate-pulse"></div>
-                  <div className="mt-1 h-4 w-2/3 rounded bg-slate-200 animate-pulse"></div>
+                  <div className="mt-text h-4 w-full rounded bg-slate-200 animate-pulse"></div>
+                  <div className="mt-text h-4 w-2/3 rounded bg-slate-200 animate-pulse"></div>
                   <div className="mt-4 h-4 w-1/3 rounded bg-slate-200 animate-pulse"></div>
                 </div>
               ))
@@ -443,8 +443,8 @@ export default function Home() {
                     />
                   </div>
                   <h3 className="mt-4 font-primary text-title-item text-primary-900">{cat.title}</h3>
-                  <p className="mt-1 font-secondary text-sm text-primary-600">{cat.description}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 font-secondary text-sm font-medium text-secondary-600">
+                  <p className="mt-text font-secondary text-base text-primary-600">{cat.description}</p>
+                  <span className="mt-text inline-flex items-center gap-1 font-secondary text-base font-medium text-secondary-600">
                     Browse collection
                     <ArrowRight />
                   </span>
@@ -462,7 +462,7 @@ export default function Home() {
             <h2 className="font-primary text-title-feature italic text-[#071326] drop-shadow-sm">
               WHY US?
             </h2>
-            <p className="mt-4 mx-auto max-w-2xl font-secondary text-primary-600">
+            <p className="mt-text mx-auto max-w-2xl font-secondary text-primary-600">
               As a printer, your priority is a high quality, original content that you can buy at an affordable price, own indefinitely, and sell its physical copy commercially. Ouroboros is the right platform for you.
             </p>
           </div>
@@ -479,7 +479,7 @@ export default function Home() {
                 <h3 className="mt-6 font-primary text-title-card text-primary-900">
                   {feature.title}
                 </h3>
-                <p className="mt-2 font-secondary text-primary-600 leading-relaxed">
+                <p className="mt-text font-secondary text-primary-600">
                   {feature.description}
                 </p>
               </div>
@@ -494,7 +494,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-primary text-title-section text-primary-900">Featured Products</h2>
-              <p className="mt-1 font-secondary text-primary-600">Our most popular digital goods</p>
+              <p className="mt-text font-secondary text-primary-600">Our most popular digital goods</p>
             </div>
             <Link to="/shop" className="inline-flex items-center gap-1 font-secondary font-medium text-secondary-600 hover:text-secondary-700">
               View all products
@@ -519,7 +519,7 @@ export default function Home() {
                     />
                   </div>
                   <h3 className="mt-4 font-primary text-title-item text-primary-900">{product.title}</h3>
-                  <p className="mt-1 font-secondary text-primary-700">{formatPrice(product.price, currency)}</p>
+                  <p className="mt-text font-secondary text-primary-700">{formatPrice(product.price, currency)}</p>
                 </Link>
               )
             })}
@@ -531,17 +531,17 @@ export default function Home() {
       <section className="border-t border-primary-200 bg-white py-32">
         <div className="mx-auto max-w-[90rem] px-6 text-center sm:px-8">
           <h2 className="font-primary text-title-section text-primary-900">Instant Digital Delivery</h2>
-          <p className="mx-auto mt-3 max-w-2xl font-secondary text-primary-600">
+          <p className="mx-auto mt-text max-w-2xl font-secondary text-primary-600">
             All products are delivered instantly after purchase. Download your files or access your content immediately via email or your account.
           </p>
           <div className="mx-auto mt-12 grid max-w-2xl gap-8 sm:grid-cols-2">
             <div>
               <p className="font-primary text-title-section text-primary-900">{productCount}</p>
-              <p className="mt-1 font-secondary text-primary-600">Digital Products</p>
+              <p className="mt-text font-secondary text-primary-600">Digital Products</p>
             </div>
             <div>
               <p className="font-primary text-title-section text-primary-900">24/7</p>
-              <p className="mt-1 font-secondary text-primary-600">Instant Delivery</p>
+              <p className="mt-text font-secondary text-primary-600">Instant Delivery</p>
             </div>
           </div>
         </div>

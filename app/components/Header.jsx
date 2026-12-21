@@ -137,7 +137,7 @@ export function Header() {
             <NavLink to="/cart" className="relative text-primary-900 hover:text-primary-700 transition" aria-label="Cart">
               <CartIcon />
               {totalQuantity > 0 && (
-                <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-xs font-semibold text-white">
+                <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-base leading-none font-semibold text-white">
                   {totalQuantity}
                 </span>
               )}
@@ -150,7 +150,7 @@ export function Header() {
           <NavLink to="/cart" className="relative -m-2.5 p-2.5 text-primary-900" aria-label="Cart" onClick={closeMobileMenu}>
             <CartIcon />
             {totalQuantity > 0 && (
-              <span className="absolute right-0.5 top-0.5 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-xs font-semibold text-white">
+              <span className="absolute right-0.5 top-0.5 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-base leading-none font-semibold text-white">
                 {totalQuantity}
               </span>
             )}

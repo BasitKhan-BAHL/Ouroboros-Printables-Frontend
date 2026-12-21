@@ -33,7 +33,7 @@ function StatusBadge({ status }) {
   };
 
   return (
-    <span className={`inline-flex items-center rounded-full border px-3 py-1 font-secondary text-xs font-semibold capitalize ${map[status] || map.pending}`}>
+    <span className={`inline-flex items-center rounded-full border px-3 py-1 font-secondary text-base font-semibold capitalize ${map[status] || map.pending}`}>
       {status}
     </span>
   );
@@ -130,7 +130,7 @@ export default function Receipt() {
     return (
       <div className="mx-auto max-w-xl px-6 py-20 text-center">
         <p className="font-secondary text-red-600">{error || "Order not found."}</p>
-        <Link to="/profile" className="mt-6 inline-block rounded-lg bg-primary-900 px-6 py-2.5 font-secondary text-sm text-white hover:bg-primary-800">
+        <Link to="/profile" className="mt-6 inline-block rounded-lg bg-primary-900 px-6 py-2.5 font-secondary text-base text-white hover:bg-primary-800">
           Back to Profile
         </Link>
       </div>
@@ -206,14 +206,14 @@ export default function Receipt() {
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         {/* ── Top actions (hidden when printing) ── */}
         <div className="no-print mb-6 flex items-center justify-between">
-          <Link to="/profile" className="inline-flex items-center gap-1 py-1 font-secondary text-sm text-primary-600 hover:text-primary-900 transition">
+          <Link to="/profile" className="inline-flex items-center gap-1 py-1 font-secondary text-base text-primary-600 hover:text-primary-900 transition">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
             Order History
           </Link>
           <button
             id="btn-download-receipt"
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-sm font-medium text-primary-900 shadow-sm transition hover:bg-primary-50 hover:shadow-md active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-base font-medium text-primary-900 shadow-sm transition hover:bg-primary-50 hover:shadow-md active:scale-[0.98]"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
@@ -226,8 +226,8 @@ export default function Receipt() {
         <div ref={printRef} className="receipt-card overflow-hidden rounded-2xl border border-primary-200 bg-white shadow-lg">
           {/* Header */}
           <div className="bg-primary-900 px-5 py-8 text-center sm:px-8">
-            <p className="font-secondary text-xs uppercase tracking-[3px] text-primary-400">Ouroboros Printables</p>
-            <h1 className="mt-2 font-primary text-title-page text-white">Order Confirmed</h1>
+            <p className="font-secondary text-base uppercase tracking-[3px] text-primary-400">Ouroboros Printables</p>
+            <h1 className="mt-text font-primary text-title-page text-white">Order Confirmed</h1>
             <div className="mx-auto mt-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/20">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -238,16 +238,16 @@ export default function Receipt() {
           {/* Meta Info */}
           <div className="grid grid-cols-2 gap-4 border-b border-primary-100 bg-primary-50 px-5 py-5 sm:grid-cols-3 sm:px-8">
             <div>
-              <p className="font-secondary text-xs uppercase tracking-wide text-primary-400">Order #</p>
-              <p className="mt-0.5 font-secondary font-semibold text-primary-900">{shortId}</p>
+              <p className="font-secondary text-base uppercase tracking-wide text-primary-400">Order #</p>
+              <p className="mt-text font-secondary font-semibold text-primary-900">{shortId}</p>
             </div>
             <div>
-              <p className="font-secondary text-xs uppercase tracking-wide text-primary-400">Date</p>
-              <p className="mt-0.5 font-secondary font-semibold text-primary-900">{formatDate(order.createdAt)}</p>
+              <p className="font-secondary text-base uppercase tracking-wide text-primary-400">Date</p>
+              <p className="mt-text font-secondary font-semibold text-primary-900">{formatDate(order.createdAt)}</p>
             </div>
             <div>
-              <p className="mt-0.5 uppercase tracking-wide text-primary-400 font-secondary text-xs">Status</p>
-              <div className="mt-0.5 flex flex-col items-start gap-2">
+              <p className="font-secondary text-base uppercase tracking-wide text-primary-400">Status</p>
+              <div className="mt-text flex flex-col items-start gap-2">
                 <StatusBadge status={order.paymentStatus} />
                 {import.meta.env.DEV && order.paymentStatus === "pending" && (
                   <button
@@ -259,7 +259,7 @@ export default function Receipt() {
                       // Actually, let's just show how it would look.
                       setOrder(prev => ({ ...prev, paymentStatus: "paid" }));
                     }}
-                    className="text-xs font-bold text-amber-600 underline"
+                    className="text-base font-bold text-amber-600 underline"
                   >
                     DEV: Mock Paid
                   </button>
@@ -267,8 +267,8 @@ export default function Receipt() {
               </div>
             </div>
             <div className="col-span-2 min-w-0 sm:col-span-3">
-              <p className="font-secondary text-xs uppercase tracking-wide text-primary-400">Email</p>
-              <p className="mt-0.5 wrap-anywhere font-secondary font-semibold text-primary-900">{order.customerEmail}</p>
+              <p className="font-secondary text-base uppercase tracking-wide text-primary-400">Email</p>
+              <p className="mt-text wrap-anywhere font-secondary font-semibold text-primary-900">{order.customerEmail}</p>
             </div>
           </div>
 
@@ -278,25 +278,25 @@ export default function Receipt() {
             <table className="w-full">
               <thead>
                 <tr className="border-b-2 border-primary-900">
-                  <th className="pb-2 text-left font-secondary text-xs uppercase tracking-wide text-primary-500">Product</th>
-                  <th className="pb-2 text-center font-secondary text-xs uppercase tracking-wide text-primary-500">Qty</th>
-                  <th className="hidden pb-2 pl-3 text-right font-secondary text-xs uppercase tracking-wide text-primary-500 sm:table-cell print:table-cell">Unit Price</th>
-                  <th className="pb-2 text-right font-secondary text-xs uppercase tracking-wide text-primary-500">Total</th>
+                  <th className="pb-2 text-left font-secondary text-base uppercase tracking-wide text-primary-500">Product</th>
+                  <th className="pb-2 text-center font-secondary text-base uppercase tracking-wide text-primary-500">Qty</th>
+                  <th className="hidden whitespace-nowrap pb-2 pl-3 text-right font-secondary text-base uppercase tracking-wide text-primary-500 sm:table-cell print:table-cell">Unit Price</th>
+                  <th className="pb-2 text-right font-secondary text-base uppercase tracking-wide text-primary-500">Total</th>
                 </tr>
               </thead>
               <tbody>
                 {order.items.map((item, i) => (
                   <tr key={i} className="border-b border-primary-100">
-                    <td className="py-3 pr-2 font-secondary text-sm text-primary-900">
+                    <td className="py-3 pr-2 font-secondary text-base text-primary-900">
                       {item.title}
                       {/* Phones have no room for the unit price column. */}
-                      <span className="mt-0.5 block text-xs text-primary-500 sm:hidden print:hidden">
+                      <span className="mt-text block text-base text-primary-500 sm:hidden print:hidden">
                         {formatPrice(item.price, currency)} each
                       </span>
                     </td>
-                    <td className="py-3 text-center font-secondary text-sm text-primary-700">{item.quantity}</td>
-                    <td className="hidden py-3 pl-3 text-right font-secondary text-sm text-primary-700 sm:table-cell print:table-cell">{formatPrice(item.price, currency)}</td>
-                    <td className="py-3 pl-3 text-right font-secondary text-sm font-semibold text-primary-900">
+                    <td className="py-3 text-center font-secondary text-base text-primary-700">{item.quantity}</td>
+                    <td className="hidden py-3 pl-3 text-right font-secondary text-base text-primary-700 sm:table-cell print:table-cell">{formatPrice(item.price, currency)}</td>
+                    <td className="py-3 pl-3 text-right font-secondary text-base font-semibold text-primary-900">
                       {formatPrice(item.price * item.quantity, currency)}
                     </td>
                   </tr>
@@ -315,16 +315,16 @@ export default function Receipt() {
 
           {/* Footer */}
           <div className="border-t border-primary-100 px-5 py-5 text-center sm:px-8">
-            <p className="font-secondary text-sm text-primary-600">
+            <p className="font-secondary text-base text-primary-600">
               Thank you for your purchase,{" "}
               <strong className="text-primary-900">{order.customerName}</strong>!
               Your downloads have been sent to <strong className="wrap-anywhere">{order.customerEmail}</strong>.
             </p>
             <div className="no-print mt-4 flex flex-wrap justify-center gap-3">
-              <Link to="/shop" className="rounded-lg bg-primary-900 px-5 py-2 font-secondary text-sm font-medium text-white hover:bg-primary-800 transition">
+              <Link to="/shop" className="rounded-lg bg-primary-900 px-5 py-2 font-secondary text-base font-medium text-white hover:bg-primary-800 transition">
                 Continue Shopping
               </Link>
-              <Link to="/profile" className="rounded-lg border border-primary-200 px-5 py-2 font-secondary text-sm font-medium text-primary-900 hover:bg-primary-50 transition">
+              <Link to="/profile" className="rounded-lg border border-primary-200 px-5 py-2 font-secondary text-base font-medium text-primary-900 hover:bg-primary-50 transition">
                 My Orders
               </Link>
             </div>
