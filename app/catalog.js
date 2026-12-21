@@ -1,3 +1,5 @@
+import { getAdminToken } from "./context/adminAuth";
+
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 // ─── Shared cache for public catalogue data ──────────────────────────────────
@@ -174,7 +176,7 @@ export function formatPrice(value, symbol = "€") {
 // ─── ADMIN API HELPERS ────────────────────────────────────────────────────────
 
 function getAuthHeaders() {
-  const token = typeof window !== "undefined" ? window.localStorage.getItem("token") : null;
+  const token = getAdminToken();
   return {
     "Content-Type": "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),

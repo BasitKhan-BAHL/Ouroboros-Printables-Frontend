@@ -158,7 +158,7 @@ export default function Product() {
                 Add to Cart
               </button>
 
-              {(user?.purchasedProducts?.includes(product._id || product.id) || user?.isAdmin) && deliveryMethods?.directDownload !== false && (
+              {user?.purchasedProducts?.includes(product._id || product.id) && deliveryMethods?.directDownload !== false && (
                 <button
                   type="button"
                   onClick={async () => {

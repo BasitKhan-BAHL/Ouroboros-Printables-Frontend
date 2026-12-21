@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Outlet, useNavigate, NavLink, useLocation } from "react-router";
-import { useAuth } from "../context/auth";
+import { useAdminSession } from "../context/adminAuth";
 
 import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
 
@@ -19,9 +19,9 @@ const ADMIN_LINKS = [
 ];
 
 export default function AdminLayout() {
-  // The auth context calls it isInitializing. While the saved sign-in is being
-  // checked, show the loading screen rather than flashing the login form.
-  const { user, login, logout, isInitializing: loading } = useAuth();
+  // While the saved sign-in is being checked, show the loading screen rather
+  // than flashing the login form.
+  const { admin, login, logout, isInitializing: loading } = useAdminSession();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -32,10 +32,10 @@ export default function AdminLayout() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   useEffect(() => {
-    if (!loading && user?.isAdmin && (location.pathname === "/admin" || location.pathname === "/admin/")) {
+    if (!loading && admin && (location.pathname === "/admin" || location.pathname === "/admin/")) {
       navigate("/admin", { replace: true });
     }
-  }, [user, loading, navigate, location.pathname]);
+  }, [admin, loading, navigate, location.pathname]);
 
   const handleAdminLogin = async (e) => {
     e.preventDefault();
@@ -65,7 +65,7 @@ export default function AdminLayout() {
   }
 
   // Render Login Screen if not authenticated as Admin
-  if (!user || !user.isAdmin) {
+  if (!admin) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-start bg-primary-50 px-6 pt-24 pb-12">
         <div className="w-full max-w-md">
@@ -143,7 +143,7 @@ export default function AdminLayout() {
           </div>
           <div className="flex items-center gap-3 self-start rounded-full bg-white border sm:self-auto border-primary-200 px-4 py-2 shadow-sm">
             <div className="h-2 w-2 rounded-full bg-green-500"></div>
-            <span className="font-secondary text-detail font-semibold text-primary-700">Admin: {user.name}</span>
+            <span className="font-secondary text-detail font-semibold text-primary-700">Admin: {admin.name}</span>
           </div>
         </div>
 
