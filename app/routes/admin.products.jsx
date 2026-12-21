@@ -239,7 +239,7 @@ export default function AdminProducts() {
 
         <button
           onClick={openAddModal}
-          className="rounded-lg bg-primary-900 px-4 py-2 font-secondary text-sm font-medium text-white hover:bg-primary-800"
+          className="rounded-lg bg-primary-900 px-4 py-2 font-secondary text-base font-medium text-white hover:bg-primary-800"
         >
           + Add Product
         </button>
@@ -249,7 +249,7 @@ export default function AdminProducts() {
         <div className="text-primary-600 font-secondary">Loading products...</div>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-primary-200 bg-white shadow-sm">
-          <table className="block w-full text-left font-secondary text-sm text-primary-900 md:table">
+          <table className="block w-full text-left font-secondary text-base text-primary-900 md:table">
             <thead className="hidden bg-primary-50 md:table-header-group">
               <tr>
                 <th className="px-4 py-3 font-semibold whitespace-nowrap text-primary-900 xl:px-6 xl:py-4">Product</th>
@@ -262,7 +262,7 @@ export default function AdminProducts() {
               {visibleProducts.map((prod) => {
                 const prodId = prod._id || prod.id;
                 return (
-                  <tr key={prodId} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 hover:bg-primary-50/50 md:table-row">
+                  <tr key={prodId} className="flex flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3 hover:bg-primary-50/50 md:table-row">
                     <td className="w-full md:w-auto md:px-4 md:py-3 xl:px-6 xl:py-4">
                       <div className="flex items-center gap-3">
                         <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-primary-50 border border-primary-200 shadow-sm">
@@ -278,19 +278,19 @@ export default function AdminProducts() {
                         </div>
                         <div className="flex min-w-0 flex-col">
                           <p className="font-semibold text-primary-900">{prod.title}</p>
-                          <p className="text-primary-500 text-xs truncate md:max-w-[200px]">{prod.description}</p>
+                          <p className="mt-text text-primary-500 text-base truncate md:max-w-[200px]">{prod.description}</p>
                         </div>
                       </div>
                     </td>
                     <td className="text-primary-600 md:px-4 md:py-3 xl:px-6 xl:py-4">
-                      <span className="inline-block rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-semibold text-primary-700">
+                      <span className="inline-block text-base font-semibold text-primary-700 md:rounded-full md:bg-primary-100 md:px-2.5 md:py-0.5">
                         {getCategoryName(prod.categoryId)}
                       </span>
                     </td>
                     <td className="font-medium md:px-4 md:py-3 xl:px-6 xl:py-4">{formatPrice(prod.price, currency)}</td>
                     <td className="-mr-2 ml-auto text-right whitespace-nowrap md:px-4 md:py-3 xl:px-6 xl:py-4">
                       {deletingIds.has(prodId) ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-400 animate-pulse uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1.5 text-base font-bold text-red-400 animate-pulse uppercase tracking-wider">
                           <svg className="animate-spin h-3 w-3" viewBox="0 0 24 24">
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -319,10 +319,10 @@ export default function AdminProducts() {
 
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title={editingProduct ? "Edit Product" : "Add Product"}>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 font-secondary">
-          {formError && <div className="rounded bg-red-50 p-3 text-sm text-red-600 border border-red-200">{formError}</div>}
+          {formError && <div className="rounded bg-red-50 p-3 text-base text-red-600 border border-red-200">{formError}</div>}
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-primary-900">Product Title</label>
+            <label className="mb-text block text-base font-medium text-primary-900">Product Title</label>
             <input
               type="text"
               required
@@ -332,7 +332,7 @@ export default function AdminProducts() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-primary-900">Description</label>
+            <label className="mb-text block text-base font-medium text-primary-900">Description</label>
             <textarea
               required
               value={description}
@@ -342,7 +342,7 @@ export default function AdminProducts() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="mb-1 block text-sm font-medium text-primary-900">Price ({currency})</label>
+              <label className="mb-text block text-base font-medium text-primary-900">Price ({currency})</label>
               <input
                 type="number"
                 step="0.01"
@@ -354,7 +354,7 @@ export default function AdminProducts() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-primary-900">Category</label>
+              <label className="mb-text block text-base font-medium text-primary-900">Category</label>
               <select
                 required
                 value={categoryId}
@@ -370,7 +370,7 @@ export default function AdminProducts() {
           </div>
 
           <div>
-            <label className="my-2 block text-sm font-medium text-primary-900">Digital Product File</label>
+            <label className="mb-text mt-2 block text-base font-medium text-primary-900">Digital Product File</label>
             <div className={`relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed transition-all ${fileName ? 'border-secondary-300 bg-secondary-50/30' : 'border-primary-200 hover:border-primary-400 bg-slate-50'}`}>
               <input
                 type="file"
@@ -402,7 +402,7 @@ export default function AdminProducts() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
                     </div>
-                    <p className="text-sm font-bold text-primary-900">{fileName}</p>
+                    <p className="text-base font-bold text-primary-900">{fileName}</p>
                     <button
                       type="button"
                       onClick={(e) => {
@@ -410,7 +410,7 @@ export default function AdminProducts() {
                         setFileData("");
                         setFileName("");
                       }}
-                      className="mt-2 text-xs font-bold text-red-500 hover:text-red-700 underline z-20"
+                      className="mt-2 text-base font-bold text-red-500 hover:text-red-700 underline z-20"
                     >
                       Remove File
                     </button>
@@ -422,8 +422,8 @@ export default function AdminProducts() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                       </svg>
                     </div>
-                    <p className="text-sm font-medium text-primary-900">Click or drag to upload digital product</p>
-                    <p className="text-xs text-primary-400">PDF, ZIP, etc. (Max 10 MB)</p>
+                    <p className="text-base font-medium text-primary-900">Click or drag to upload digital product</p>
+                    <p className="text-base text-primary-400">PDF, ZIP, etc. (Max 10 MB)</p>
                   </>
                 )}
               </div>
@@ -431,7 +431,7 @@ export default function AdminProducts() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-primary-900">Product Preview Image</label>
+            <label className="mb-text block text-base font-medium text-primary-900">Product Preview Image</label>
             <div className="group relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-primary-200 bg-slate-50 transition-all hover:border-primary-400">
               {image ? (
                 <>
@@ -458,8 +458,8 @@ export default function AdminProducts() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                   </div>
-                  <p className="text-sm font-medium text-primary-900">Click to upload custom preview image</p>
-                  <p className="text-xs text-primary-400 italic">Optional, resized and compressed automatically. Falls back to the category image if empty</p>
+                  <p className="text-base font-medium text-primary-900">Click to upload custom preview image</p>
+                  <p className="text-base text-primary-400 italic">Optional, resized and compressed automatically. Falls back to the category image if empty</p>
                 </div>
               )}
               <input

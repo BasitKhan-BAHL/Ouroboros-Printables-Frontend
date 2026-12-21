@@ -37,7 +37,7 @@ export default function Cart() {
           </svg>
         </div>
         <h1 className="mt-8 font-primary text-title-page text-primary-900">Your cart is empty</h1>
-        <p className="mt-2 font-secondary text-primary-600">Browse our collection and add some products to your cart.</p>
+        <p className="mt-text font-secondary text-primary-600">Browse our collection and add some products to your cart.</p>
         <Link
           to="/shop"
           className="mt-8 inline-block rounded-lg bg-primary-900 px-8 py-3 font-secondary font-medium text-white hover:bg-primary-800"
@@ -50,7 +50,7 @@ export default function Cart() {
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
-      <Link to="/shop" className="mb-5 inline-flex items-center gap-1 py-1 font-secondary text-sm text-primary-600 hover:text-primary-900 transition">
+      <Link to="/shop" className="mb-5 inline-flex items-center gap-1 py-1 font-secondary text-base text-primary-600 hover:text-primary-900 transition">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
@@ -73,15 +73,15 @@ export default function Cart() {
                   <div className="flex flex-1 flex-col min-w-0">
                     <div className="flex justify-between items-start gap-1">
                       <h2 className="font-primary text-title-item text-primary-900 min-w-0 flex-1">{item.product.title}</h2>
-                      <div className="text-right font-secondary text-sm font-medium text-primary-900 sm:hidden">
+                      <div className="text-right font-secondary text-base font-medium text-primary-900 sm:hidden">
                         {item.lineTotalFormatted}
                       </div>
                     </div>
-                    <p className="font-secondary text-sm text-primary-600">{formatPrice(item.product.price, currency)}</p>
+                    <p className="mt-text font-secondary text-base text-primary-600">{formatPrice(item.product.price, currency)}</p>
                     <div className="mt-auto pt-4 flex items-center justify-between">
                       <div className="flex items-center gap-1 sm:gap-2">
                         <button type="button" aria-label="Decrease quantity" className="flex h-10 w-10 items-center justify-center rounded-md border border-primary-200 bg-white font-secondary text-primary-900 shadow-sm active:bg-primary-50" onClick={() => decrement(item.productId)}>−</button>
-                        <input type="text" readOnly aria-label="Quantity" value={item.quantity} className="h-10 w-10 sm:w-12 rounded-md border border-primary-200 bg-primary-50 text-center font-secondary text-sm text-primary-900" />
+                        <input type="text" readOnly aria-label="Quantity" value={item.quantity} className="h-10 w-10 sm:w-12 rounded-md border border-primary-200 bg-primary-50 text-center font-secondary text-base text-primary-900" />
                         <button type="button" aria-label="Increase quantity" className="flex h-10 w-10 items-center justify-center rounded-md border border-primary-200 bg-white font-secondary text-primary-900 shadow-sm active:bg-primary-50" onClick={() => increment(item.productId)}>+</button>
                       </div>
                       <button type="button" className="shrink-0 p-2 text-primary-400 hover:text-red-500 sm:hidden transition" aria-label="Remove item" onClick={() => removeItem(item.productId)}>
@@ -105,7 +105,7 @@ export default function Cart() {
         <div>
           <div className="rounded-xl border border-primary-200 bg-white p-6 shadow-sm">
             <h2 className="font-primary text-title-card text-primary-900">Order Summary</h2>
-            <div className="mt-4 space-y-2 font-secondary text-primary-900">
+            <div className="mt-4 space-y-text font-secondary text-primary-900">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span>{subtotalFormatted}</span>
@@ -145,7 +145,7 @@ export default function Cart() {
                 Proceed to Checkout
               </Link>
             )}
-            <p className="mt-3 text-center font-secondary text-xs text-primary-600">Secure checkout with instant digital delivery</p>
+            <p className="mt-text text-center font-secondary text-base text-primary-600">Secure checkout with instant digital delivery</p>
           </div>
         </div>
       </div>

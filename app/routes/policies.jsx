@@ -27,7 +27,7 @@ const policies = [
     content: (
       <div className="space-y-4 font-secondary text-primary-800">
         <p className="font-semibold text-primary-900">Get started by creating an account and purchasing a license. Our model supports your business growth:</p>
-        <ul className="list-disc pl-5 space-y-2">
+        <ul className="list-disc pl-5 space-y-text">
           <li>All products are sold as digital PDF files.</li>
           <li>Commercial use is permitted for physical (hardcopy) products only.</li>
           <li>You are free to print and sell the designs under your own brand.</li>
@@ -46,16 +46,16 @@ const policies = [
     content: (
       <div className="space-y-6 font-secondary text-primary-800">
         <div>
-          <h4 className="font-primary text-title-item text-primary-900 mb-2">1. Commercial Use License</h4>
-          <ul className="list-disc pl-5 space-y-1">
+          <h4 className="font-primary text-title-item text-primary-900 mb-text">1. Commercial Use License</h4>
+          <ul className="list-disc pl-5 space-y-text">
             <li>Permits printing and selling physical items to end customers (retail).</li>
             <li>You may add your own business name or logo to the printed product.</li>
             <li>Pricing starts from €10.99 (subject to change).</li>
           </ul>
         </div>
         <div>
-          <h4 className="font-primary text-title-item text-primary-900 mb-2">2. Extended Commercial Use License</h4>
-          <ul className="list-disc pl-5 space-y-1">
+          <h4 className="font-primary text-title-item text-primary-900 mb-text">2. Extended Commercial Use License</h4>
+          <ul className="list-disc pl-5 space-y-text">
             <li>Permits selling physical items to both business and non-business customers.</li>
             <li>You may add your own business name or logo to the printed product.</li>
             <li>Pricing starts from €20.99 (subject to change).</li>
@@ -63,7 +63,7 @@ const policies = [
         </div>
         <div className="border-t border-primary-100 pt-4">
           <p><span className="font-bold">License Duration:</span> All licenses are valid for one (1) month from purchase. Continued use requires renewal.</p>
-          <p className="mt-2 italic">Licenses are non-transferable and all rights not expressly granted remain reserved by Ouroboros.</p>
+          <p className="mt-text italic">Licenses are non-transferable and all rights not expressly granted remain reserved by Ouroboros.</p>
         </div>
       </div>
     ),
@@ -88,11 +88,11 @@ const policies = [
     content: (
       <div className="space-y-4 font-secondary text-primary-800">
         <div>
-          <h4 className="font-primary text-title-item text-primary-900 mb-1">About Lemon Squeezy</h4>
+          <h4 className="font-primary text-title-item text-primary-900 mb-text">About Lemon Squeezy</h4>
           <p>Lemon Squeezy acts as our authorized reseller and payment processor. They handle secure transactions, tax collection, and compliance.</p>
         </div>
         <div>
-          <h4 className="font-primary text-title-item text-primary-900 mb-1">Refunds</h4>
+          <h4 className="font-primary text-title-item text-primary-900 mb-text">Refunds</h4>
           <p>Due to the nature of digital products, all sales are generally final. Refunds may be granted only if a file contains a persistent technical fault that cannot be resolved by our support team.</p>
         </div>
         <p className="italic">Files are available for download immediately after successful payment.</p>
@@ -107,13 +107,13 @@ const policies = [
       <div className="space-y-4 font-secondary text-primary-800">
         <p>Digital files remain the property of Ouroboros. You are granted a limited, non-exclusive, non-transferable monthly license.</p>
         <h4 className="font-primary text-title-item text-primary-900">Prohibited Actions:</h4>
-        <ul className="list-disc pl-5 space-y-1">
+        <ul className="list-disc pl-5 space-y-text">
           <li>Reselling, sharing, or sublicensing the digital file.</li>
           <li>Uploading to marketplaces or cloud storage.</li>
           <li>Removing copyright notices or watermarks.</li>
           <li>Allowing others to extract the digital file from your product.</li>
         </ul>
-        <p className="bg-red-50 p-2 text-sm text-red-700 border border-red-100 rounded">Violations may result in immediate revocation of rights and legal action.</p>
+        <p className="bg-red-50 p-2 text-base text-red-700 border border-red-100 rounded">Violations may result in immediate revocation of rights and legal action.</p>
       </div>
     ),
   },
@@ -141,7 +141,7 @@ export default function Policies() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8">
       <h1 className="text-center font-primary text-title-page text-primary-900">Policies & Updates</h1>
-      <p className="mt-2 text-center font-secondary text-primary-600">
+      <p className="mt-text text-center font-secondary text-primary-600">
         Important information about our policies and recent updates
       </p>
       <div className="mt-10 space-y-3">
@@ -169,8 +169,8 @@ export default function Policies() {
           );
         })}
       </div>
-      <p className="mt-8 text-center font-secondary text-sm text-primary-500">Last updated: December 2024</p>
-      <p className="mt-2 text-center font-secondary text-sm text-primary-600">
+      <p className="mt-8 text-center font-secondary text-base text-primary-500">Last updated: December 2024</p>
+      <p className="mt-text text-center font-secondary text-base text-primary-600">
         Questions? Contact us at{" "}
         <a href="mailto:support@ouroborosprintables.com" className="underline hover:text-primary-900">support@ouroborosprintables.com</a>
       </p>

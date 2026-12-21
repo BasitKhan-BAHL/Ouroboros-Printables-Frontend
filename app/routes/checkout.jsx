@@ -47,14 +47,14 @@ function LicenseCard({ license }) {
   return (
     <div className={`mt-3 rounded-lg border p-4 ${cardClass}`}>
       <div className="flex items-center justify-between">
-        <p className="font-secondary text-xs font-semibold uppercase tracking-wide opacity-80">
+        <p className="font-secondary text-base font-semibold uppercase tracking-wide opacity-80">
           Current License
         </p>
-        <span className="rounded-full bg-white/70 px-2.5 py-1 font-secondary text-xs font-bold capitalize">
+        <span className="rounded-full bg-white/70 px-2.5 py-1 font-secondary text-base font-bold capitalize">
           {tier}
         </span>
       </div>
-      <p className="mt-2 font-secondary text-sm">
+      <p className="mt-text font-secondary text-base">
         {tier === "free"
           ? "Upgrade to a paid license to continue checkout."
           : "Your license is active and eligible for checkout."}
@@ -178,7 +178,7 @@ export default function Checkout() {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 text-center sm:px-8">
         <h1 className="font-primary text-title-page text-primary-900">Your cart is empty</h1>
-        <p className="mt-2 font-secondary text-primary-600">
+        <p className="mt-text font-secondary text-primary-600">
           Add some products to your cart before checking out.
         </p>
         <Link
@@ -193,7 +193,7 @@ export default function Checkout() {
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
-      <Link to="/cart" className="mb-5 inline-flex items-center gap-1 py-1 font-secondary text-sm text-primary-600 hover:text-primary-900 transition">
+      <Link to="/cart" className="mb-5 inline-flex items-center gap-1 py-1 font-secondary text-base text-primary-600 hover:text-primary-900 transition">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
@@ -209,28 +209,28 @@ export default function Checkout() {
             <LicenseCard license={user?.license} />
             <div className="mt-4 space-y-4">
               <div>
-                <label htmlFor="checkout-email" className="block font-secondary text-sm font-medium text-primary-900">Email Address</label>
+                <label htmlFor="checkout-email" className="block font-secondary text-base font-medium text-primary-900">Email Address</label>
                 <input
                   id="checkout-email"
                   type="email"
                   readOnly
                   value={user?.email || ""}
-                  className="mt-1 w-full rounded-lg border border-primary-200 bg-primary-100 px-4 py-2 font-secondary text-primary-900 cursor-not-allowed focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-primary-100 px-4 py-2 font-secondary text-primary-900 cursor-not-allowed focus:outline-none"
                 />
-                <p className="mt-1 font-secondary text-xs text-primary-500">Your receipt will be sent here</p>
+                <p className="mt-text font-secondary text-base text-primary-500">Your receipt will be sent here</p>
               </div>
               <div>
-                <label htmlFor="checkout-name" className="block font-secondary text-sm font-medium text-primary-900">Full Name</label>
+                <label htmlFor="checkout-name" className="block font-secondary text-base font-medium text-primary-900">Full Name</label>
                 <input
                   id="checkout-name"
                   type="text"
                   readOnly
                   value={user?.name || ""}
-                  className="mt-1 w-full rounded-lg border border-primary-200 bg-primary-100 px-4 py-2 font-secondary text-primary-900 cursor-not-allowed focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-primary-100 px-4 py-2 font-secondary text-primary-900 cursor-not-allowed focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="checkout-phone" className="block font-secondary text-sm font-medium text-primary-900 mb-1">Phone Number (Optional)</label>
+                <label htmlFor="checkout-phone" className="block font-secondary text-base font-medium text-primary-900 mb-text">Phone Number (Optional)</label>
                 <PhoneInput
                   id="checkout-phone"
                   international
@@ -250,12 +250,12 @@ export default function Checkout() {
             <h2 className="font-primary text-title-card text-primary-900">Payment</h2>
 
             {error && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600 border border-red-200 font-medium">
+              <div className="mt-4 rounded-lg bg-red-50 p-3 text-base text-red-600 border border-red-200 font-medium">
                 {error}
               </div>
             )}
 
-            <div className="mt-4 rounded-lg border border-secondary-200 bg-secondary-50 p-4 font-secondary text-sm text-secondary-700 text-center">
+            <div className="mt-4 rounded-lg border border-secondary-200 bg-secondary-50 p-4 font-secondary text-base text-secondary-700 text-center">
               {lemonLoaded
                 ? "Secure payment powered by LemonSqueezy."
                 : "Payment will be processed securely. Click Pay to continue."}
@@ -279,7 +279,7 @@ export default function Checkout() {
               {isProcessing ? "Processing..." : `Pay ${totalFormatted}`}
             </button>
             {!hasPaidLicense && (
-              <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 font-secondary text-sm text-amber-800">
+              <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 font-secondary text-base text-amber-800">
                 A paid license is required before product checkout.
                 <button
                   type="button"
@@ -310,13 +310,13 @@ export default function Checkout() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="font-primary text-title-item text-primary-900">{item.product.title}</p>
-                    <p className="font-secondary text-sm text-primary-500">Qty: {item.quantity}</p>
+                    <p className="mt-text font-secondary text-base text-primary-500">Qty: {item.quantity}</p>
                   </div>
                   <p className="font-secondary font-medium text-primary-900">{item.lineTotalFormatted}</p>
                 </div>
               ))}
             </div>
-            <div className="space-y-2 border-b border-primary-100 py-4 font-secondary text-primary-900">
+            <div className="space-y-text border-b border-primary-100 py-4 font-secondary text-primary-900">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span>{subtotalFormatted}</span>
@@ -330,7 +330,7 @@ export default function Checkout() {
               <span>Total</span>
               <span>{totalFormatted}</span>
             </div>
-            <p className="flex items-center gap-2 font-secondary text-xs text-primary-500">
+            <p className="flex items-center gap-2 font-secondary text-base text-primary-500">
               <LockIcon />
               Secure checkout powered by LemonSqueezy
             </p>

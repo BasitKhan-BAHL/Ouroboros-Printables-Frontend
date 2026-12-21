@@ -77,19 +77,19 @@ export default function AdminLayout() {
               </svg>
             </div>
             <h1 className="font-primary text-title-page text-primary-900">Admin Login</h1>
-            <p className="mt-2 font-secondary text-primary-600">Secure access to catalog management</p>
+            <p className="mt-text font-secondary text-primary-600">Secure access to catalog management</p>
           </div>
 
           <div className="rounded-2xl border border-primary-200 bg-white p-6 shadow-xl sm:p-8">
             <form onSubmit={handleAdminLogin} className="space-y-6">
               {loginError && (
-                <div className="rounded-lg bg-red-50 border border-red-200 p-4 text-center text-sm font-medium text-red-600">
+                <div className="rounded-lg bg-red-50 border border-red-200 p-4 text-center text-base font-medium text-red-600">
                   {loginError}
                 </div>
               )}
 
               <div>
-                <label className="block font-secondary text-sm font-medium text-primary-900 mb-2">Username</label>
+                <label className="block font-secondary text-base font-medium text-primary-900 mb-text">Username</label>
                 <input
                   type="text"
                   required
@@ -101,7 +101,7 @@ export default function AdminLayout() {
               </div>
 
               <div>
-                <label className="block font-secondary text-sm font-medium text-primary-900 mb-2">Password</label>
+                <label className="block font-secondary text-base font-medium text-primary-900 mb-text">Password</label>
                 <input
                   type="password"
                   required
@@ -124,7 +124,7 @@ export default function AdminLayout() {
 
           <button
             onClick={() => navigate("/")}
-            className="mt-5 w-full py-1.5 text-center font-secondary text-sm text-primary-500 hover:text-primary-900 underline"
+            className="mt-5 w-full py-1.5 text-center font-secondary text-base text-primary-500 hover:text-primary-900 underline"
           >
             Back to Website
           </button>
@@ -139,11 +139,11 @@ export default function AdminLayout() {
         <div className="mb-6 flex flex-col gap-4 border-b border-primary-200 pb-6 sm:flex-row sm:items-center sm:justify-between lg:mb-10 lg:pb-8">
           <div>
             <h1 className="font-primary text-title-page text-primary-900">Admin Dashboard</h1>
-            <p className="mt-2 font-secondary text-primary-600">Product and category management console</p>
+            <p className="mt-text font-secondary text-primary-600">Product and category management console</p>
           </div>
           <div className="flex items-center gap-3 self-start rounded-full bg-white border sm:self-auto border-primary-200 px-4 py-2 shadow-sm">
             <div className="h-2 w-2 rounded-full bg-green-500"></div>
-            <span className="font-secondary text-sm font-medium text-primary-700">Admin: {user.name}</span>
+            <span className="font-secondary text-base font-medium text-primary-700">Admin: {user.name}</span>
           </div>
         </div>
 

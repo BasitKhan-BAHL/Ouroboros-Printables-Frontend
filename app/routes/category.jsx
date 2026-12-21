@@ -35,10 +35,10 @@ function CategoryMessage({ title, children }) {
         </svg>
       </div>
       <h2 className="mt-5 font-primary text-title-card text-primary-900">{title}</h2>
-      <p className="mt-1.5 max-w-sm font-secondary text-sm text-primary-600">{children}</p>
+      <p className="mt-text max-w-sm font-secondary text-base text-primary-600">{children}</p>
       <Link
         to="/shop"
-        className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-primary-900 px-5 py-2.5 font-secondary text-sm font-medium text-white transition hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
+        className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-primary-900 px-5 py-2.5 font-secondary text-base font-medium text-white transition hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
       >
         Browse all categories
         <span aria-hidden="true">&rarr;</span>
@@ -87,7 +87,7 @@ export default function Category() {
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-8 sm:px-8">
-      <nav className="mb-8 font-secondary text-sm text-primary-500">
+      <nav className="mb-8 font-secondary text-base text-primary-500">
         <Link to="/" className="inline-block py-1 hover:text-primary-700">Home</Link>
         <span className="mx-2">&gt;</span>
         <Link to="/shop" className="inline-block py-1 hover:text-primary-700">Categories</Link>
@@ -95,7 +95,7 @@ export default function Category() {
         <span className="text-primary-700">{category?.title || 'Loading...'}</span>
       </nav>
       <h1 className="font-primary text-title-page text-primary-900">{category?.title || '...'}</h1>
-      <p className="mt-1 font-secondary text-primary-600">
+      <p className="mt-text font-secondary text-primary-600">
         {category?.description || '...'}
       </p>
       {isEmpty ? (
@@ -111,7 +111,7 @@ export default function Category() {
                 <div className="aspect-square bg-slate-200 animate-pulse"></div>
                 <div className="p-6">
                   <div className="h-5 w-3/4 rounded bg-slate-200 animate-pulse"></div>
-                  <div className="mt-2 h-4 w-1/3 rounded bg-slate-200 animate-pulse"></div>
+                  <div className="mt-text h-4 w-1/3 rounded bg-slate-200 animate-pulse"></div>
                 </div>
               </div>
             ))
@@ -132,7 +132,7 @@ export default function Category() {
                 </div>
                 <div className="p-6">
                   <h2 className="font-primary text-title-item text-primary-900">{product.title}</h2>
-                  <p className="mt-1 font-secondary text-primary-700">{formatPrice(product.price, currency)}</p>
+                  <p className="mt-text font-secondary text-primary-700">{formatPrice(product.price, currency)}</p>
                 </div>
               </Link>
             ))

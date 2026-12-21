@@ -147,7 +147,7 @@ function OtpScreen({ email, onSuccess, onBack }) {
         <MailIcon />
       </div>
       <h1 className="mt-6 font-primary text-title-page text-primary-900">Check your email</h1>
-      <p className="mt-2 text-center font-secondary text-primary-600">
+      <p className="mt-text text-center font-secondary text-primary-600">
         We sent a 6-digit code to <strong className="text-primary-900 wrap-anywhere">{email}</strong>.
         <br />Enter it below to verify your account.
       </p>
@@ -175,14 +175,14 @@ function OtpScreen({ email, onSuccess, onBack }) {
 
         {/* Error */}
         {error && (
-          <div className="mt-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 font-secondary text-sm text-red-600 text-center">
+          <div className="mt-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 font-secondary text-base text-red-600 text-center">
             {error}
           </div>
         )}
 
         {/* Resend success */}
         {resendMsg && !error && (
-          <div className="mt-4 rounded-lg bg-green-50 border border-green-200 px-4 py-3 font-secondary text-sm text-green-700 text-center">
+          <div className="mt-4 rounded-lg bg-green-50 border border-green-200 px-4 py-3 font-secondary text-base text-green-700 text-center">
             {resendMsg}
           </div>
         )}
@@ -201,7 +201,7 @@ function OtpScreen({ email, onSuccess, onBack }) {
         {/* Resend + Back */}
         <div className="mt-5 flex flex-col items-center gap-2 text-center">
           {countdown > 0 ? (
-            <p className="font-secondary text-sm text-primary-500">
+            <p className="font-secondary text-base text-primary-500">
               Resend code in <span className="font-semibold text-primary-700">{countdown}s</span>
             </p>
           ) : (
@@ -209,7 +209,7 @@ function OtpScreen({ email, onSuccess, onBack }) {
               type="button"
               onClick={handleResend}
               disabled={resendLoading}
-              className="font-secondary text-sm font-medium text-primary-700 hover:text-primary-900 underline underline-offset-2 disabled:opacity-60"
+              className="font-secondary text-base font-medium text-primary-700 hover:text-primary-900 underline underline-offset-2 disabled:opacity-60"
             >
               {resendLoading ? "Sending…" : "Resend code"}
             </button>
@@ -217,7 +217,7 @@ function OtpScreen({ email, onSuccess, onBack }) {
           <button
             type="button"
             onClick={onBack}
-            className="font-secondary text-sm text-primary-500 hover:text-primary-800 transition"
+            className="font-secondary text-base text-primary-500 hover:text-primary-800 transition"
           >
             ← Back to sign up
           </button>
@@ -261,13 +261,13 @@ function CompleteProfileScreen({ onComplete }) {
         <UserIcon />
       </div>
       <h1 className="mt-6 font-primary text-title-page text-primary-900 text-center">Complete Your Profile</h1>
-      <p className="mt-2 text-center font-secondary text-primary-600">
+      <p className="mt-text text-center font-secondary text-primary-600">
         Please provide your business and contact details to proceed.
       </p>
 
       <div className="mt-8 w-full rounded-xl border border-primary-200 bg-white p-6 sm:p-8 shadow-sm">
         {error && (
-          <div className="mb-6 rounded-lg bg-red-50 border border-red-200 px-4 py-3 font-secondary text-sm text-red-600">
+          <div className="mb-6 rounded-lg bg-red-50 border border-red-200 px-4 py-3 font-secondary text-base text-red-600">
             {error}
           </div>
         )}
@@ -275,55 +275,55 @@ function CompleteProfileScreen({ onComplete }) {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="block font-secondary text-sm font-medium text-primary-900">Business Name</label>
+              <label className="block font-secondary text-base font-medium text-primary-900">Business Name</label>
               <input
                 type="text"
                 required
                 value={formData.businessName}
                 onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
                 placeholder="Ouroboros Inc."
-                className="mt-1.5 w-full rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-primary-900 outline-none transition focus:border-primary-900 focus:ring-2 focus:ring-primary-100"
+                className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-primary-900 outline-none transition focus:border-primary-900 focus:ring-2 focus:ring-primary-100"
               />
             </div>
             <div>
-              <label className="block font-secondary text-sm font-medium text-primary-900">Nature of Business</label>
+              <label className="block font-secondary text-base font-medium text-primary-900">Nature of Business</label>
               <input
                 type="text"
                 required
                 value={formData.businessNature}
                 onChange={(e) => setFormData({ ...formData, businessNature: e.target.value })}
                 placeholder="E-commerce, Tech, etc."
-                className="mt-1.5 w-full rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-primary-900 outline-none transition focus:border-primary-900 focus:ring-2 focus:ring-primary-100"
+                className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-primary-900 outline-none transition focus:border-primary-900 focus:ring-2 focus:ring-primary-100"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-secondary text-sm font-medium text-primary-900">Social Link (Insta/Web/FB/TikTok)</label>
+            <label className="block font-secondary text-base font-medium text-primary-900">Social Link (Insta/Web/FB/TikTok)</label>
             <input
               type="text"
               required
               value={formData.businessSocial}
               onChange={(e) => setFormData({ ...formData, businessSocial: e.target.value })}
               placeholder="https://instagram.com/yourbusiness"
-              className="mt-1.5 w-full rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-primary-900 outline-none transition focus:border-primary-900 focus:ring-2 focus:ring-primary-100"
+              className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-primary-900 outline-none transition focus:border-primary-900 focus:ring-2 focus:ring-primary-100"
             />
           </div>
 
           <div>
-            <label className="block font-secondary text-sm font-medium text-primary-900">Location of Operation</label>
+            <label className="block font-secondary text-base font-medium text-primary-900">Location of Operation</label>
             <input
               type="text"
               required
               value={formData.businessLocation}
               onChange={(e) => setFormData({ ...formData, businessLocation: e.target.value })}
               placeholder="New York, USA (or Remote)"
-              className="mt-1.5 w-full rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-primary-900 outline-none transition focus:border-primary-900 focus:ring-2 focus:ring-primary-100"
+              className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-primary-900 outline-none transition focus:border-primary-900 focus:ring-2 focus:ring-primary-100"
             />
           </div>
 
           <div>
-            <label className="block font-secondary text-sm font-medium text-primary-900">Phone Number</label>
+            <label className="block font-secondary text-base font-medium text-primary-900">Phone Number</label>
             <PhoneInput
               international
               defaultCountry="US"
@@ -331,7 +331,7 @@ function CompleteProfileScreen({ onComplete }) {
               value={formData.phone}
               onChange={(val) => setFormData({ ...formData, phone: val || "" })}
               placeholder="+1 (555) 000-0000"
-              className="mt-1.5 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus-within:border-primary-900 focus-within:ring-2 focus-within:ring-primary-100 [&_.PhoneInputInput]:border-none [&_.PhoneInputInput]:pl-2 [&_.PhoneInputInput]:focus:outline-none [&_.PhoneInputInput]:focus:ring-0"
+              className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus-within:border-primary-900 focus-within:ring-2 focus-within:ring-primary-100 [&_.PhoneInputInput]:border-none [&_.PhoneInputInput]:pl-2 [&_.PhoneInputInput]:focus:outline-none [&_.PhoneInputInput]:focus:ring-0"
             />
           </div>
 
@@ -346,11 +346,11 @@ function CompleteProfileScreen({ onComplete }) {
         </form>
 
         <div className="mt-6 flex flex-col items-center border-t border-primary-100 pt-6">
-          <p className="font-secondary text-sm text-primary-500">Not your account? Or want to sign in later?</p>
+          <p className="font-secondary text-base text-primary-500">Not your account? Or want to sign in later?</p>
           <button
             type="button"
             onClick={logout}
-            className="mt-2 font-secondary text-sm font-bold text-primary-900 hover:text-primary-700 underline underline-offset-4"
+            className="mt-2 font-secondary text-base font-bold text-primary-900 hover:text-primary-700 underline underline-offset-4"
           >
             Sign out and exit
           </button>
@@ -497,7 +497,7 @@ export default function Account() {
         <UserIcon />
       </div>
       <h1 className="mt-6 font-primary text-title-page text-primary-900">Your Account</h1>
-      <p className="mt-2 text-center font-secondary text-primary-600">
+      <p className="mt-text text-center font-secondary text-primary-600">
         Sign in or create an account to manage licenses and subscriptions
       </p>
 
@@ -508,7 +508,7 @@ export default function Account() {
           type="button"
           disabled={googleLoading}
           onClick={handleGoogleSignIn}
-          className="flex w-full items-center justify-center gap-3 rounded-xl border border-primary-200 bg-white px-4 py-3 font-secondary text-sm font-medium text-primary-900 shadow-sm transition hover:bg-primary-50 hover:shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+          className="flex w-full items-center justify-center gap-3 rounded-xl border border-primary-200 bg-white px-4 py-3 font-secondary text-base font-medium text-primary-900 shadow-sm transition hover:bg-primary-50 hover:shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {googleLoading ? <Spinner /> : <GoogleIcon />}
           {googleLoading ? "Redirecting..." : "Continue with Google"}
@@ -518,7 +518,7 @@ export default function Account() {
       {/* Divider */}
       <div className="mt-6 flex w-full items-center gap-4">
         <div className="flex-1 border-t border-primary-200" />
-        <span className="font-secondary text-xs text-primary-400">or continue with email</span>
+        <span className="font-secondary text-base text-primary-400">or continue with email</span>
         <div className="flex-1 border-t border-primary-200" />
       </div>
 
@@ -527,7 +527,7 @@ export default function Account() {
         <div className="flex border-b border-primary-200 bg-primary-50">
           <button
             id="tab-signin"
-            className={`flex-1 py-3 text-center font-secondary text-sm font-medium transition ${activeTab === "signin"
+            className={`flex-1 py-3 text-center font-secondary text-base font-medium transition ${activeTab === "signin"
               ? "bg-white text-primary-900 shadow-[inset_0_2px_0_0_#18181b]"
               : "text-primary-600 hover:text-primary-900"
               }`}
@@ -537,7 +537,7 @@ export default function Account() {
           </button>
           <button
             id="tab-create"
-            className={`flex-1 py-3 text-center font-secondary text-sm font-medium transition ${activeTab === "create"
+            className={`flex-1 py-3 text-center font-secondary text-base font-medium transition ${activeTab === "create"
               ? "bg-white text-primary-900 shadow-[inset_0_2px_0_0_#18181b]"
               : "text-primary-600 hover:text-primary-900"
               }`}
@@ -549,7 +549,7 @@ export default function Account() {
 
         <div className="p-6 sm:p-8">
           {error && (
-            <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 font-secondary text-sm text-red-600 border border-red-200">
+            <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 font-secondary text-base text-red-600 border border-red-200">
               {error}
             </div>
           )}
@@ -557,7 +557,7 @@ export default function Account() {
           {activeTab === "signin" ? (
             <form id="form-signin" onSubmit={handleSignIn} className="space-y-4">
               <div>
-                <label className="block font-secondary text-sm font-medium text-primary-900">Email</label>
+                <label className="block font-secondary text-base font-medium text-primary-900">Email</label>
                 <input
                   id="input-signin-email"
                   type="email"
@@ -565,11 +565,11 @@ export default function Account() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block font-secondary text-sm font-medium text-primary-900">Password</label>
+                <label className="block font-secondary text-base font-medium text-primary-900">Password</label>
                 <input
                   id="input-signin-password"
                   type="password"
@@ -577,7 +577,7 @@ export default function Account() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
                 />
               </div>
               <button
@@ -594,7 +594,7 @@ export default function Account() {
             <form id="form-create" onSubmit={handleCreateAccount} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-secondary text-sm font-medium text-primary-900">Email</label>
+                  <label className="block font-secondary text-base font-medium text-primary-900">Email</label>
                   <input
                     id="input-create-email"
                     type="email"
@@ -602,11 +602,11 @@ export default function Account() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-secondary text-sm font-medium text-primary-900">Password</label>
+                  <label className="block font-secondary text-base font-medium text-primary-900">Password</label>
                   <input
                     id="input-create-password"
                     type="password"
@@ -615,14 +615,14 @@ export default function Account() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-secondary text-sm font-medium text-primary-900">Buyer Name</label>
+                  <label className="block font-secondary text-base font-medium text-primary-900">Buyer Name</label>
                   <input
                     id="input-create-name"
                     type="text"
@@ -630,11 +630,11 @@ export default function Account() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Jane Doe"
-                    className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-secondary text-sm font-medium text-primary-900">Phone Number</label>
+                  <label className="block font-secondary text-base font-medium text-primary-900">Phone Number</label>
                   <PhoneInput
                     international
                     defaultCountry="US"
@@ -642,61 +642,61 @@ export default function Account() {
                     value={phone}
                     onChange={setPhone}
                     placeholder="+1 (555) 000-0000"
-                    className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus-within:border-primary-400 focus-within:outline-none [&_.PhoneInputInput]:border-none [&_.PhoneInputInput]:pl-2 [&_.PhoneInputInput]:focus:outline-none [&_.PhoneInputInput]:focus:ring-0"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus-within:border-primary-400 focus-within:outline-none [&_.PhoneInputInput]:border-none [&_.PhoneInputInput]:pl-2 [&_.PhoneInputInput]:focus:outline-none [&_.PhoneInputInput]:focus:ring-0"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-secondary text-sm font-medium text-primary-900">Business Name</label>
+                  <label className="block font-secondary text-base font-medium text-primary-900">Business Name</label>
                   <input
                     type="text"
                     required
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder="Ouroboros Inc."
-                    className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-secondary text-sm font-medium text-primary-900">Nature of Business</label>
+                  <label className="block font-secondary text-base font-medium text-primary-900">Nature of Business</label>
                   <input
                     type="text"
                     required
                     value={businessNature}
                     onChange={(e) => setBusinessNature(e.target.value)}
                     placeholder="E-commerce, etc."
-                    className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-secondary text-sm font-medium text-primary-900">Business Location</label>
+                <label className="block font-secondary text-base font-medium text-primary-900">Business Location</label>
                 <input
                   type="text"
                   required
                   value={businessLocation}
                   onChange={(e) => setBusinessLocation(e.target.value)}
                   placeholder="City, Country"
-                  className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-secondary text-sm font-medium text-primary-900">Social Link (Instagram / Website / Facebook / TikTok)</label>
+                <label className="block font-secondary text-base font-medium text-primary-900">Social Link (Instagram / Website / Facebook / TikTok)</label>
                 <input
                   type="text"
                   required
                   value={businessSocial}
                   onChange={(e) => setBusinessSocial(e.target.value)}
                   placeholder="https://instagram.com/..."
-                  className="mt-1 w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
                 />
               </div>
 
-              <p className="font-secondary text-xs text-primary-500">
+              <p className="font-secondary text-base text-primary-500">
                 A 6-digit verification code will be sent to your email.
               </p>
               <button

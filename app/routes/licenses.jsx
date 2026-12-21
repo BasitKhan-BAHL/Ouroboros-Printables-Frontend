@@ -201,10 +201,10 @@ export default function Licenses() {
     <div className="mx-auto max-w-5xl px-6 py-16 sm:px-8">
       <div className="text-center">
         <h1 className="font-primary text-title-page text-primary-900">Your Account</h1>
-        <p className="mt-2 font-secondary text-primary-600">Manage your licenses</p>
+        <p className="mt-text font-secondary text-primary-600">Manage your licenses</p>
       </div>
       {user?.license && (
-        <p className="mt-4 text-center font-secondary text-sm text-primary-700">
+        <p className="mt-4 text-center font-secondary text-base text-primary-700">
           Current license: <span className="font-semibold capitalize">{user.license === "free" ? "Free" : `${user.license} License`}</span>
         </p>
       )}
@@ -228,7 +228,7 @@ export default function Licenses() {
                   </div>
                 </div>
                 <div className="mt-6 h-8 w-1/3 rounded bg-slate-200 animate-pulse" />
-                <div className="mt-6 space-y-3 flex-1">
+                <div className="mt-6 space-y-text flex-1">
                   {Array.from({ length: 5 }).map((_, j) => (
                     <div key={j} className="flex items-center gap-2">
                       <div className="h-4 w-4 rounded bg-slate-200 animate-pulse" />
@@ -242,7 +242,7 @@ export default function Licenses() {
           ) : (
             <>
               {error && (
-                <div className="col-span-full rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-secondary text-sm text-red-700">
+                <div className="col-span-full rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-secondary text-base text-red-700">
                   {error}
                 </div>
               )}
@@ -251,7 +251,7 @@ export default function Licenses() {
                   <div className="flex flex-col items-center gap-3">
                     <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary-200 border-t-primary-900" />
                     <p className="text-primary-900 font-bold">Activating your license...</p>
-                    <p className="text-sm text-primary-600">Please wait while we confirm your payment. This usually takes a few seconds.</p>
+                    <p className="text-base text-primary-600">Please wait while we confirm your payment. This usually takes a few seconds.</p>
                     
                   </div>
                 </div>
@@ -272,16 +272,16 @@ export default function Licenses() {
                       </div>
                       <div>
                         <h3 className="font-primary text-title-card text-primary-900">{license.title}</h3>
-                        <p className="font-secondary text-sm text-primary-600">{license.description}</p>
+                        <p className="mt-text font-secondary text-base text-primary-600">{license.description}</p>
                       </div>
                     </div>
 
                     <div className="mt-6 flex items-baseline gap-1">
                       <span className="font-primary text-title-section text-primary-900">{formatPrice(license.price, currency)}</span>
-                      {license.period && <span className="font-secondary text-sm text-primary-600">{license.period}</span>}
+                      {license.period && <span className="font-secondary text-base text-primary-600">{license.period}</span>}
                     </div>
 
-                    <ul className="mb-8 mt-6 flex-1 space-y-3 font-secondary text-sm text-primary-700">
+                    <ul className="mb-8 mt-6 flex-1 space-y-text font-secondary text-base text-primary-700">
                       {license.features.map((feature, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <CheckIcon />
@@ -292,7 +292,7 @@ export default function Licenses() {
 
                     <button
                       type="button"
-                      className={`mt-auto w-full rounded-lg py-2.5 font-secondary text-sm font-medium transition ${
+                      className={`mt-auto w-full rounded-lg py-2.5 font-secondary text-base font-medium transition ${
                         isSelected
                           ? "bg-primary-900 text-white"
                           : "border border-primary-200 bg-white text-primary-900 hover:bg-primary-50"

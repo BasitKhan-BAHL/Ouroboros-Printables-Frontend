@@ -85,7 +85,7 @@ export default function Product() {
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
-      <nav className="mb-8 font-secondary text-sm text-primary-500">
+      <nav className="mb-8 font-secondary text-base text-primary-500">
         <Link to="/" className="inline-block py-1 hover:text-primary-700">Home</Link>
         <span className="mx-2">&gt;</span>
         <Link to="/shop" className="inline-block py-1 hover:text-primary-700">Categories</Link>
@@ -104,7 +104,7 @@ export default function Product() {
             <div className="h-10 w-3/4 rounded bg-slate-200 animate-pulse"></div>
             <div className="mt-4 h-6 w-1/4 rounded bg-slate-200 animate-pulse"></div>
             <div className="mt-6 h-4 w-full rounded bg-slate-200 animate-pulse"></div>
-            <div className="mt-2 h-4 w-5/6 rounded bg-slate-200 animate-pulse"></div>
+            <div className="mt-text h-4 w-5/6 rounded bg-slate-200 animate-pulse"></div>
             <div className="mt-6 h-12 w-full rounded-lg bg-slate-200 animate-pulse"></div>
             <div className="mt-6 h-12 w-40 rounded-lg bg-slate-200 animate-pulse"></div>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -127,9 +127,9 @@ export default function Product() {
           </div>
           <div>
             <h1 className="font-primary text-title-page text-primary-900">{product.title}</h1>
-            <p className="mt-2 font-primary text-title-section font-medium text-primary-800">{formatPrice(product.price, currency)}</p>
-            <p className="mt-4 font-secondary leading-relaxed text-primary-700">{product.description}</p>
-            <div className="mt-6 rounded-lg bg-primary-100 px-4 py-3 font-secondary text-sm text-primary-700 flex items-center gap-2">
+            <p className="mt-text font-primary text-title-section font-medium text-primary-800">{formatPrice(product.price, currency)}</p>
+            <p className="mt-4 font-secondary text-primary-700">{product.description}</p>
+            <div className="mt-6 rounded-lg bg-primary-100 px-4 py-3 font-secondary text-base text-primary-700 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-primary-600">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14 2 14 8 20 8" />
@@ -210,7 +210,7 @@ export default function Product() {
                 </div>
                 <div>
                   <p className="font-secondary font-medium text-primary-900">Instant Delivery</p>
-                  <p className="font-secondary text-sm text-primary-600">Download immediately</p>
+                  <p className="font-secondary text-base text-primary-600">Download immediately</p>
                 </div>
               </div>
               <div className="flex gap-3">
@@ -219,7 +219,7 @@ export default function Product() {
                 </div>
                 <div>
                   <p className="font-secondary font-medium text-primary-900">Secure Payment</p>
-                  <p className="font-secondary text-sm text-primary-600">Protected Checkout</p>
+                  <p className="font-secondary text-base text-primary-600">Protected Checkout</p>
                 </div>
               </div>
             </div>

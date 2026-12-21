@@ -66,7 +66,7 @@ function StatusBadge({ status }) {
     refunded: "bg-gray-100 text-gray-600 border-gray-200",
   };
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-secondary text-xs font-semibold capitalize ${map[status] || map.processing}`}>
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-secondary text-base font-semibold capitalize ${map[status] || map.processing}`}>
       {status === "pending" ? "processing" : status}
     </span>
   );
@@ -185,10 +185,10 @@ function OrderRow({ order }) {
       >
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 flex-wrap">
-            <span className="font-secondary text-sm font-semibold text-primary-900">#{shortId}</span>
+            <span className="font-secondary text-base font-semibold text-primary-900">#{shortId}</span>
             <StatusBadge status={order.orderStatus} />
           </div>
-          <p className="mt-0.5 font-secondary text-xs text-primary-500">{formatDate(order.createdAt)}</p>
+          <p className="mt-text font-secondary text-base text-primary-500">{formatDate(order.createdAt)}</p>
         </div>
         <div className="flex items-center gap-4 shrink-0">
           <span className="font-primary font-bold text-primary-900">{formatPrice(order.total, currency)}</span>
@@ -202,17 +202,17 @@ function OrderRow({ order }) {
           <table className="w-full mb-4">
             <thead>
               <tr className="border-b border-primary-200">
-                <th className="pb-2 pr-3 text-left font-secondary text-xs uppercase tracking-wide text-primary-400">Item</th>
-                <th className="pb-2 text-center font-secondary text-xs uppercase tracking-wide text-primary-400">Qty</th>
-                <th className="pb-2 text-right font-secondary text-xs uppercase tracking-wide text-primary-400">Price</th>
+                <th className="pb-2 pr-3 text-left font-secondary text-base uppercase tracking-wide text-primary-400">Item</th>
+                <th className="pb-2 text-center font-secondary text-base uppercase tracking-wide text-primary-400">Qty</th>
+                <th className="pb-2 text-right font-secondary text-base uppercase tracking-wide text-primary-400">Price</th>
               </tr>
             </thead>
             <tbody>
               {order.items?.map((item, i) => (
                 <tr key={i} className="border-b border-primary-100 last:border-0">
-                  <td className="py-2 pr-3 font-secondary text-sm text-primary-900">{item.title}</td>
-                  <td className="py-2 text-center font-secondary text-sm text-primary-600">{item.quantity}</td>
-                  <td className="py-2 pl-3 text-right font-secondary text-sm text-primary-600">{formatPrice(item.price * item.quantity, currency)}</td>
+                  <td className="py-2 pr-3 font-secondary text-base text-primary-900">{item.title}</td>
+                  <td className="py-2 text-center font-secondary text-base text-primary-600">{item.quantity}</td>
+                  <td className="py-2 pl-3 text-right font-secondary text-base text-primary-600">{formatPrice(item.price * item.quantity, currency)}</td>
                 </tr>
               ))}
             </tbody>
@@ -224,7 +224,7 @@ function OrderRow({ order }) {
                 type="button"
                 onClick={() => handleDownload(item.productId, item.title, item.fileName)}
                 disabled={downloading === item.productId}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-secondary-200 bg-white px-4 py-2 text-left font-secondary text-xs font-medium text-secondary-700 shadow-sm hover:bg-secondary-50 transition disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-secondary-200 bg-white px-4 py-2 text-left font-secondary text-base font-medium text-secondary-700 shadow-sm hover:bg-secondary-50 transition disabled:opacity-50"
               >
                 <svg className="shrink-0" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4" />
@@ -236,7 +236,7 @@ function OrderRow({ order }) {
             ))}
             <Link
               to={`/receipt?orderId=${order._id}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-xs font-medium text-primary-900 shadow-sm hover:bg-primary-100 transition"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-base font-medium text-primary-900 shadow-sm hover:bg-primary-100 transition"
             >
               <ReceiptIcon />
               View / Download Receipt
@@ -287,7 +287,7 @@ function OrderHistory() {
 
   if (error) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-secondary text-sm text-red-600">
+      <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-secondary text-base text-red-600">
         {error}
       </div>
     );
@@ -302,8 +302,8 @@ function OrderHistory() {
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
           </svg>
         </div>
-        <p className="mt-4 font-secondary text-sm text-primary-500">No orders yet.</p>
-        <Link to="/shop" className="mt-4 inline-block rounded-lg bg-primary-900 px-5 py-2 font-secondary text-sm font-medium text-white hover:bg-primary-800 transition">
+        <p className="mt-4 font-secondary text-base text-primary-500">No orders yet.</p>
+        <Link to="/shop" className="mt-4 inline-block rounded-lg bg-primary-900 px-5 py-2 font-secondary text-base font-medium text-white hover:bg-primary-800 transition">
           Start Shopping
         </Link>
       </div>
@@ -349,9 +349,9 @@ export default function Profile() {
         <ProfileAvatar user={user} />
         <div className="min-w-0">
           <h1 className="font-primary text-title-page text-primary-900 wrap-anywhere">Welcome, {user.name}</h1>
-          <p className="font-secondary text-primary-600 wrap-anywhere">{user.email}</p>
+          <p className="mt-text font-secondary text-primary-600 wrap-anywhere">{user.email}</p>
           {user.isVerified === false && (
-            <span className="mt-1 inline-flex items-center rounded-full bg-amber-100 border border-amber-200 px-2.5 py-0.5 font-secondary text-xs text-amber-700">
+            <span className="mt-1 inline-flex items-center rounded-full bg-amber-100 border border-amber-200 px-2.5 py-0.5 font-secondary text-base text-amber-700">
               Email not verified
             </span>
           )}
@@ -363,12 +363,12 @@ export default function Profile() {
         <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
           <h2 className="font-primary text-title-card text-primary-900">Active Subscription</h2>
           <div className="mt-4">
-            <p className="font-secondary text-sm text-primary-500">Current License</p>
-            <p className="font-primary font-medium text-primary-900 capitalize">{user.license === "free" ? "Free" : `${user.license} License`}</p>
+            <p className="font-secondary text-base text-primary-500">Current License</p>
+            <p className="mt-text font-primary font-medium text-primary-900 capitalize">{user.license === "free" ? "Free" : `${user.license} License`}</p>
             <div className="mt-6">
               <Link
                 to="/licenses?redirect=/profile"
-                className="inline-block rounded-lg bg-primary-900 px-4 py-2 font-secondary text-sm font-medium text-white transition hover:bg-primary-800"
+                className="inline-block rounded-lg bg-primary-900 px-4 py-2 font-secondary text-base font-medium text-white transition hover:bg-primary-800"
               >
                 Update License
               </Link>
@@ -394,7 +394,7 @@ export default function Profile() {
       <div className="mt-12">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="font-primary text-title-section text-primary-900">Order History</h2>
-          <Link to="/shop" className="py-1 font-secondary text-sm text-primary-600 hover:text-primary-900 transition underline underline-offset-2">
+          <Link to="/shop" className="py-1 font-secondary text-base text-primary-600 hover:text-primary-900 transition underline underline-offset-2">
             Shop more →
           </Link>
         </div>
