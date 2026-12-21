@@ -363,7 +363,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="font-inter text-nav bg-slate-50 mx-auto flex min-h-[85vh] max-w-[90rem] flex-col justify-center px-6 py-20 sm:px-8">
+      <section className="font-inter text-hero-base bg-slate-50 mx-auto flex min-h-[85vh] max-w-[90rem] flex-col justify-center px-6 py-20 sm:px-8">
         {/* Side by side from xl: below 1280px the illustration needs the full width. */}
         <div className="grid grid-cols-1 xl:grid-cols-[2fr_3fr] gap-12 xl:gap-8 items-center text-center xl:text-left">
           {/* Hero Content */}

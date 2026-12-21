@@ -46,7 +46,7 @@ const policies = [
     content: (
       <div className="space-y-6 font-secondary text-primary-800">
         <div>
-          <h4 className="font-primary text-title-item text-primary-900 mb-text">1. Commercial Use License</h4>
+          <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">1. Commercial Use License</h4>
           <ul className="list-disc pl-5 space-y-text">
             <li>Permits printing and selling physical items to end customers (retail).</li>
             <li>You may add your own business name or logo to the printed product.</li>
@@ -54,7 +54,7 @@ const policies = [
           </ul>
         </div>
         <div>
-          <h4 className="font-primary text-title-item text-primary-900 mb-text">2. Extended Commercial Use License</h4>
+          <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">2. Extended Commercial Use License</h4>
           <ul className="list-disc pl-5 space-y-text">
             <li>Permits selling physical items to both business and non-business customers.</li>
             <li>You may add your own business name or logo to the printed product.</li>
@@ -88,11 +88,11 @@ const policies = [
     content: (
       <div className="space-y-4 font-secondary text-primary-800">
         <div>
-          <h4 className="font-primary text-title-item text-primary-900 mb-text">About Lemon Squeezy</h4>
+          <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">About Lemon Squeezy</h4>
           <p>Lemon Squeezy acts as our authorized reseller and payment processor. They handle secure transactions, tax collection, and compliance.</p>
         </div>
         <div>
-          <h4 className="font-primary text-title-item text-primary-900 mb-text">Refunds</h4>
+          <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">Refunds</h4>
           <p>Due to the nature of digital products, all sales are generally final. Refunds may be granted only if a file contains a persistent technical fault that cannot be resolved by our support team.</p>
         </div>
         <p className="italic">Files are available for download immediately after successful payment.</p>
@@ -106,7 +106,7 @@ const policies = [
     content: (
       <div className="space-y-4 font-secondary text-primary-800">
         <p>Digital files remain the property of Ouroboros. You are granted a limited, non-exclusive, non-transferable monthly license.</p>
-        <h4 className="font-primary text-title-item text-primary-900">Prohibited Actions:</h4>
+        <h4 className="font-primary text-title-item font-medium text-primary-900">Prohibited Actions:</h4>
         <ul className="list-disc pl-5 space-y-text">
           <li>Reselling, sharing, or sublicensing the digital file.</li>
           <li>Uploading to marketplaces or cloud storage.</li>
@@ -140,7 +140,7 @@ export default function Policies() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8">
-      <h1 className="text-center font-primary text-title-page text-primary-900">Policies & Updates</h1>
+      <h1 className="text-center font-primary text-policy-title text-primary-900">Policies & Updates</h1>
       <p className="mt-text text-center font-secondary text-primary-600">
         Important information about our policies and recent updates
       </p>
@@ -155,7 +155,7 @@ export default function Policies() {
               <button
                 type="button"
                 onClick={() => setOpenId((current) => (current === item.id ? null : item.id))}
-                className="flex w-full items-center justify-between px-4 sm:px-6 py-4 text-left font-primary text-title-card text-primary-900 hover:bg-primary-50 transition"
+                className="flex w-full items-center justify-between px-4 sm:px-6 py-4 text-left font-primary text-policy-heading text-primary-900 hover:bg-primary-50 transition"
               >
                 <span>{item.title}</span>
                 <span className="text-primary-600">{isOpen ? <ChevronUp /> : <ChevronDown />}</span>

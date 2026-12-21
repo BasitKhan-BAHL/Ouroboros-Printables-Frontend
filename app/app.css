@@ -2,8 +2,8 @@
 
 @theme {
   /* Fonts – Inter everywhere. font-primary marks titles and font-secondary
-     running text. The navbar, the footer and the home page hero use font-inter
-     directly, so changing the font of the pages doesn't touch them. */
+     running text. The home page hero uses font-inter directly, so changing the
+     font of the pages doesn't touch it. */
   --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-primary: var(--font-inter);
@@ -48,16 +48,17 @@
      Tailwind's own sizes are switched off, so text can only use the ones below.
      Each role has one size, line height and weight.
 
-       text-base           16px   body text, form fields, main buttons
+       text-base           16px   body text, form fields, main buttons, navbar links
        text-detail         14px   specs, tables, field labels, hints, messages,
-                                  breadcrumbs, small buttons
+                                  breadcrumbs, small buttons, footer text
        text-label          13px   category names and captions
-       text-badge          12px   status badges (add uppercase)
+       text-badge          12px   status badges (add uppercase), cart count
 
        text-price          18px   price on a card or order line
        text-price-main     28px   price on the product and license pages (24 on phones)
 
-       text-title-item     16px   product and category names on cards
+       text-title-item     16px   product and category names on cards,
+                                  footer headings
        text-title-card     20px   panels, pop-ups, totals
        text-title-section  24px   main sections, admin tabs
        text-title-page     32px   the h1 of every page (28 on phones) */
@@ -99,10 +100,18 @@
   --text-title-page--letter-spacing: -0.02em;
   --text-title-page--font-weight: 700;
 
-  /* ── Navbar and footer ──
-     Kept apart from the scale above, so it can change without touching them. */
-  --text-nav: 0.875rem;
-  --text-nav--line-height: calc(1em + 0.375rem);
+  /* ── Policies page ──
+     Quieter headings than the other pages, as the page is long text.
+       text-policy-title    28px   page title (24 on phones)
+       text-policy-heading  18px   the titles that open and close */
+  --text-policy-title: 1.75rem;
+  --text-policy-title--line-height: 1.2;
+  --text-policy-title--letter-spacing: -0.02em;
+  --text-policy-title--font-weight: 600;
+  --text-policy-heading: 1.125rem;
+  --text-policy-heading--line-height: calc(1em + 0.375rem);
+  --text-policy-heading--letter-spacing: -0.01em;
+  --text-policy-heading--font-weight: 600;
 
   /* ── Home page hero ──
      Used only in the hero section, which is larger than the rest of the site.
@@ -112,7 +121,10 @@
        text-hero-button   15px        buttons
        text-hero-poster   24 → 34px   "What you get vs. what we get"
        text-hero-caption  17px        illustration captions
-       text-hero-label    13px        illustration labels */
+       text-hero-label    13px        illustration labels
+       text-hero-base     14px        base size the drawings are built on */
+  --text-hero-base: 0.875rem;
+  --text-hero-base--line-height: calc(1em + 0.375rem);
   --text-hero-title: clamp(2.125rem, 1.6rem + 2.6vw, 3.25rem);
   --text-hero-title--line-height: 1.08;
   --text-hero-title--letter-spacing: -0.025em;
@@ -161,6 +173,7 @@
   :root {
     --text-title-page: 1.75rem;
     --text-price-main: 1.5rem;
+    --text-policy-title: 1.5rem;
     --text-hero-body: 0.9375rem;
     --text-hero-body--line-height: 1.6;
   }
