@@ -177,7 +177,7 @@ export default function Checkout() {
   if (!items.length) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 text-center sm:px-8">
-        <h1 className="font-primary text-2xl md:text-3xl font-bold tracking-tight text-primary-900">Your cart is empty</h1>
+        <h1 className="font-primary text-title-page text-primary-900">Your cart is empty</h1>
         <p className="mt-2 font-secondary text-primary-600">
           Add some products to your cart before checking out.
         </p>
@@ -193,19 +193,19 @@ export default function Checkout() {
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
-      <Link to="/cart" className="mb-6 inline-flex items-center gap-1 font-secondary text-sm md:text-base text-primary-600 hover:text-primary-900 transition">
+      <Link to="/cart" className="mb-5 inline-flex items-center gap-1 py-1 font-secondary text-sm text-primary-600 hover:text-primary-900 transition">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
         Back to Cart
       </Link>
-      <h1 className="font-primary text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-primary-900">Checkout</h1>
+      <h1 className="font-primary text-title-page text-primary-900">Checkout</h1>
 
       <div className="mt-8 flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:gap-8">
         {/* ── Your Details ── */}
         <div className="order-1 lg:col-span-2 lg:col-start-1 lg:row-start-1">
           <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
-            <h2 className="font-primary text-lg md:text-xl font-bold tracking-tight text-primary-900">Your Details</h2>
+            <h2 className="font-primary text-title-card text-primary-900">Your Details</h2>
             <LicenseCard license={user?.license} />
             <div className="mt-4 space-y-4">
               <div>
@@ -247,7 +247,7 @@ export default function Checkout() {
         {/* ── Payment ── */}
         <div className="order-3 lg:col-span-2 lg:col-start-1 lg:row-start-2">
           <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
-            <h2 className="font-primary text-lg md:text-xl font-bold tracking-tight text-primary-900">Payment</h2>
+            <h2 className="font-primary text-title-card text-primary-900">Payment</h2>
 
             {error && (
               <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600 border border-red-200 font-medium">
@@ -266,7 +266,7 @@ export default function Checkout() {
               type="button"
               onClick={handlePay}
               disabled={isProcessing || !hasPaidLicense}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 py-3.5 font-secondary text-lg font-bold text-white shadow hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 py-3.5 font-secondary font-bold text-white shadow hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
             >
               {isProcessing ? (
                 <Spinner />
@@ -297,7 +297,7 @@ export default function Checkout() {
         {/* ── Order Summary ── */}
         <div className="order-2 lg:col-span-1 lg:col-start-3 lg:row-span-2 lg:row-start-1">
           <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
-            <h2 className="font-primary text-lg md:text-xl font-bold tracking-tight text-primary-900">Order Summary</h2>
+            <h2 className="font-primary text-title-card text-primary-900">Order Summary</h2>
             <div className="mt-4 space-y-4 border-b border-primary-100 pb-4">
               {items.map((item) => (
                 <div key={item.productId} className="flex gap-4">
@@ -309,7 +309,7 @@ export default function Checkout() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-secondary font-medium text-primary-900">{item.product.title}</p>
+                    <p className="font-primary text-title-item text-primary-900">{item.product.title}</p>
                     <p className="font-secondary text-sm text-primary-500">Qty: {item.quantity}</p>
                   </div>
                   <p className="font-secondary font-medium text-primary-900">{item.lineTotalFormatted}</p>
@@ -326,7 +326,7 @@ export default function Checkout() {
                 <span>{totalQuantity}</span>
               </div>
             </div>
-            <div className="flex justify-between py-4 font-primary text-lg md:text-xl font-bold tracking-tight text-primary-900">
+            <div className="flex justify-between py-4 font-primary text-title-card text-primary-900">
               <span>Total</span>
               <span>{totalFormatted}</span>
             </div>

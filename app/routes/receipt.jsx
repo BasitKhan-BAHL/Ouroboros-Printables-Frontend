@@ -206,7 +206,7 @@ export default function Receipt() {
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         {/* ── Top actions (hidden when printing) ── */}
         <div className="no-print mb-6 flex items-center justify-between">
-          <Link to="/profile" className="inline-flex items-center gap-1 font-secondary text-sm text-primary-600 hover:text-primary-900 transition">
+          <Link to="/profile" className="inline-flex items-center gap-1 py-1 font-secondary text-sm text-primary-600 hover:text-primary-900 transition">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
             Order History
           </Link>
@@ -225,9 +225,9 @@ export default function Receipt() {
         {/* ── Receipt Card ── */}
         <div ref={printRef} className="receipt-card overflow-hidden rounded-2xl border border-primary-200 bg-white shadow-lg">
           {/* Header */}
-          <div className="bg-primary-900 px-8 py-8 text-center">
+          <div className="bg-primary-900 px-5 py-8 text-center sm:px-8">
             <p className="font-secondary text-xs uppercase tracking-[3px] text-primary-400">Ouroboros Printables</p>
-            <h1 className="mt-2 font-primary text-3xl font-bold text-white">Order Confirmed</h1>
+            <h1 className="mt-2 font-primary text-title-page text-white">Order Confirmed</h1>
             <div className="mx-auto mt-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/20">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -236,7 +236,7 @@ export default function Receipt() {
           </div>
 
           {/* Meta Info */}
-          <div className="grid grid-cols-2 gap-4 border-b border-primary-100 bg-primary-50 px-8 py-5 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 border-b border-primary-100 bg-primary-50 px-5 py-5 sm:grid-cols-3 sm:px-8">
             <div>
               <p className="font-secondary text-xs uppercase tracking-wide text-primary-400">Order #</p>
               <p className="mt-0.5 font-secondary font-semibold text-primary-900">{shortId}</p>
@@ -259,60 +259,68 @@ export default function Receipt() {
                       // Actually, let's just show how it would look.
                       setOrder(prev => ({ ...prev, paymentStatus: "paid" }));
                     }}
-                    className="text-[10px] font-bold text-amber-600 underline"
+                    className="text-xs font-bold text-amber-600 underline"
                   >
                     DEV: Mock Paid
                   </button>
                 )}
               </div>
             </div>
-            <div>
+            <div className="col-span-2 min-w-0 sm:col-span-3">
               <p className="font-secondary text-xs uppercase tracking-wide text-primary-400">Email</p>
-              <p className="mt-0.5 truncate font-secondary font-semibold text-primary-900">{order.customerEmail}</p>
+              <p className="mt-0.5 wrap-anywhere font-secondary font-semibold text-primary-900">{order.customerEmail}</p>
             </div>
           </div>
 
           {/* Items table */}
-          <div className="px-8 py-6">
-            <h2 className="font-primary text-lg font-semibold text-primary-900 mb-4">Items</h2>
+          <div className="px-5 py-6 sm:px-8">
+            <h2 className="font-primary text-title-card text-primary-900 mb-4">Items</h2>
             <table className="w-full">
               <thead>
                 <tr className="border-b-2 border-primary-900">
                   <th className="pb-2 text-left font-secondary text-xs uppercase tracking-wide text-primary-500">Product</th>
                   <th className="pb-2 text-center font-secondary text-xs uppercase tracking-wide text-primary-500">Qty</th>
-                  <th className="pb-2 text-right font-secondary text-xs uppercase tracking-wide text-primary-500">Unit Price</th>
+                  <th className="hidden pb-2 pl-3 text-right font-secondary text-xs uppercase tracking-wide text-primary-500 sm:table-cell print:table-cell">Unit Price</th>
                   <th className="pb-2 text-right font-secondary text-xs uppercase tracking-wide text-primary-500">Total</th>
                 </tr>
               </thead>
               <tbody>
                 {order.items.map((item, i) => (
                   <tr key={i} className="border-b border-primary-100">
-                    <td className="py-3 font-secondary text-sm text-primary-900">{item.title}</td>
+                    <td className="py-3 pr-2 font-secondary text-sm text-primary-900">
+                      {item.title}
+                      {/* Phones have no room for the unit price column. */}
+                      <span className="mt-0.5 block text-xs text-primary-500 sm:hidden print:hidden">
+                        {formatPrice(item.price, currency)} each
+                      </span>
+                    </td>
                     <td className="py-3 text-center font-secondary text-sm text-primary-700">{item.quantity}</td>
-                    <td className="py-3 text-right font-secondary text-sm text-primary-700">{formatPrice(item.price, currency)}</td>
-                    <td className="py-3 text-right font-secondary text-sm font-semibold text-primary-900">
+                    <td className="hidden py-3 pl-3 text-right font-secondary text-sm text-primary-700 sm:table-cell print:table-cell">{formatPrice(item.price, currency)}</td>
+                    <td className="py-3 pl-3 text-right font-secondary text-sm font-semibold text-primary-900">
                       {formatPrice(item.price * item.quantity, currency)}
                     </td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr>
-                  <td colSpan="3" className="pt-4 text-right font-primary text-lg font-bold text-primary-900">Total</td>
-                  <td className="pt-4 text-right font-primary text-lg font-bold text-primary-900">{formatPrice(order.total, currency)}</td>
+                {/* The unit price column is hidden on phones, so its cell here is too. */}
+                <tr className="text-right font-primary text-title-card text-primary-900">
+                  <td className="hidden pt-4 sm:table-cell print:table-cell" />
+                  <td colSpan="2" className="pt-4">Total</td>
+                  <td className="pt-4 pl-3">{formatPrice(order.total, currency)}</td>
                 </tr>
               </tfoot>
             </table>
           </div>
 
           {/* Footer */}
-          <div className="border-t border-primary-100 px-8 py-5 text-center">
+          <div className="border-t border-primary-100 px-5 py-5 text-center sm:px-8">
             <p className="font-secondary text-sm text-primary-600">
               Thank you for your purchase,{" "}
               <strong className="text-primary-900">{order.customerName}</strong>!
-              Your downloads have been sent to <strong>{order.customerEmail}</strong>.
+              Your downloads have been sent to <strong className="wrap-anywhere">{order.customerEmail}</strong>.
             </p>
-            <div className="no-print mt-4 flex justify-center gap-4">
+            <div className="no-print mt-4 flex flex-wrap justify-center gap-3">
               <Link to="/shop" className="rounded-lg bg-primary-900 px-5 py-2 font-secondary text-sm font-medium text-white hover:bg-primary-800 transition">
                 Continue Shopping
               </Link>

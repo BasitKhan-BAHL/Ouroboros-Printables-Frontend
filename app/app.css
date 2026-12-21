@@ -59,6 +59,44 @@
   --text-5xl--line-height: 1.1;
   --text-6xl: 3.25rem;
   --text-6xl--line-height: 1.05;
+
+  /* ── Title roles ──
+     Every title uses one of these, so the same kind of title is the same size
+     on every page. Each sets size, leading, tracking and weight together, and
+     the larger ones scale smoothly between phone and desktop, so they need no
+     sm:/md:/lg: variants.
+       hero     home page headline               34 → 52px
+       feature  home page poster headings        24 → 34px
+       page     the h1 of every other page       24 → 32px
+       section  main sections, tabs, big prices  20 → 24px
+       card     panels, pop-ups, totals          17px
+       item     products, categories, footer     15px
+     Running text: text-base for reading text, buttons and form fields;
+     text-sm for labels, tables and supporting text; text-xs for fine print. */
+  --text-title-hero: clamp(2.125rem, 1.6rem + 2.6vw, 3.25rem);
+  --text-title-hero--line-height: 1.08;
+  --text-title-hero--letter-spacing: -0.025em;
+  --text-title-hero--font-weight: 700;
+  --text-title-feature: clamp(1.5rem, 1.15rem + 1.5vw, 2.125rem);
+  --text-title-feature--line-height: 1.15;
+  --text-title-feature--letter-spacing: -0.025em;
+  --text-title-feature--font-weight: 900;
+  --text-title-page: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-title-page--line-height: 1.2;
+  --text-title-page--letter-spacing: -0.02em;
+  --text-title-page--font-weight: 700;
+  --text-title-section: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-title-section--line-height: 1.25;
+  --text-title-section--letter-spacing: -0.015em;
+  --text-title-section--font-weight: 700;
+  --text-title-card: 1.0625rem;
+  --text-title-card--line-height: 1.4;
+  --text-title-card--letter-spacing: -0.01em;
+  --text-title-card--font-weight: 700;
+  --text-title-item: 0.9375rem;
+  --text-title-item--line-height: 1.4;
+  --text-title-item--letter-spacing: 0em;
+  --text-title-item--font-weight: 600;
 }
 
 html,
@@ -87,6 +125,17 @@ body {
   }
   p {
     text-wrap: pretty;
+  }
+}
+
+/* iPhones zoom the whole page in when a field smaller than 16px is tapped.
+   Outside any layer, so it also wins over text-* classes on the field. The
+   sign-up code boxes (inputmode="numeric") are already larger. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [inputmode="numeric"]),
+  select,
+  textarea {
+    font-size: 1rem;
   }
 }
 

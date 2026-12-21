@@ -78,7 +78,7 @@ export function Header() {
       <nav className="mx-auto flex max-w-[90rem] items-center justify-between px-6 py-4 sm:px-8">
         <div className="flex items-center gap-1 sm:gap-2">
           {location.pathname !== '/' && (
-            <button onClick={() => navigate(-1)} aria-label="Go Back" className="md:hidden flex h-8 w-8 -ml-2 items-center justify-center rounded-full hover:bg-primary-100 text-primary-900">
+            <button onClick={() => navigate(-1)} aria-label="Go Back" className="md:hidden flex h-10 w-10 -ml-3 items-center justify-center rounded-full hover:bg-primary-100 text-primary-900">
               <BackIcon />
             </button>
           )}
@@ -146,16 +146,16 @@ export function Header() {
         </ul>
 
         {/* Mobile controls */}
-        <div className="flex md:hidden items-center gap-4">
-          <NavLink to="/cart" className="relative text-primary-900" aria-label="Cart" onClick={closeMobileMenu}>
+        <div className="flex md:hidden items-center gap-5">
+          <NavLink to="/cart" className="relative -m-2.5 p-2.5 text-primary-900" aria-label="Cart" onClick={closeMobileMenu}>
             <CartIcon />
             {totalQuantity > 0 && (
-              <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-xs font-semibold text-white">
+              <span className="absolute right-0.5 top-0.5 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-xs font-semibold text-white">
                 {totalQuantity}
               </span>
             )}
           </NavLink>
-          <button onClick={toggleMobileMenu} aria-label="Toggle Menu">
+          <button onClick={toggleMobileMenu} aria-label="Toggle Menu" aria-expanded={isMobileMenuOpen} className="-m-2.5 p-2.5">
             {isMobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
@@ -163,25 +163,25 @@ export function Header() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-primary-200 bg-primary-50 px-6 py-4 absolute w-full shadow-lg">
-          <ul className="flex flex-col gap-4">
+        <div className="md:hidden border-t border-primary-200 bg-primary-50 px-6 py-4 sm:px-8 absolute w-full shadow-lg">
+          <ul className="flex flex-col gap-1">
             <li>
-              <NavLink to="/shop" className="block font-secondary text-lg text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to="/shop" className="block py-2.5 font-secondary text-primary-900" onClick={closeMobileMenu}>
                 Shop
               </NavLink>
             </li>
             <li>
-              <NavLink to="/about" className="block font-secondary text-lg text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to="/about" className="block py-2.5 font-secondary text-primary-900" onClick={closeMobileMenu}>
                 About
               </NavLink>
             </li>
             <li>
-              <NavLink to="/policies" className="block font-secondary text-lg text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to="/policies" className="block py-2.5 font-secondary text-primary-900" onClick={closeMobileMenu}>
                 Policies
               </NavLink>
             </li>
-            <li className="border-t border-primary-200 pt-4">
-              <NavLink to={user ? "/profile" : "/account"} className="flex items-center gap-2 font-secondary text-lg text-primary-900" onClick={closeMobileMenu}>
+            <li className="mt-2 border-t border-primary-200 pt-3">
+              <NavLink to={user ? "/profile" : "/account"} className="flex items-center gap-2 py-2.5 font-secondary text-primary-900" onClick={closeMobileMenu}>
                 <UserIcon />
                 {user ? "Your Profile" : "Sign In / Create Account"}
               </NavLink>

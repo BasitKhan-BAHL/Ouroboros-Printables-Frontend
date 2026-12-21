@@ -92,7 +92,7 @@ export default function About() {
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
       <section className="mb-16">
-        <h1 className="font-primary text-3xl font-bold text-primary-900">About Us</h1>
+        <h1 className="font-primary text-title-page text-primary-900">About Us</h1>
         <div className="mt-6 max-w-3xl space-y-4 font-secondary text-primary-900 leading-relaxed">
           <p>
             Inspired by the ancient concept of the Ouroboros, a symbol of infinity and continuous renewal, our digital printables are designed to offer limitless value through a single purchase. Each product you receive is not just a file, but the result of extensive creative effort, thoughtful ideation, and meticulous design execution.
@@ -110,7 +110,7 @@ export default function About() {
       </section>
 
       <section>
-        <h2 className="font-primary text-3xl font-bold text-primary-900">Contact Us</h2>
+        <h2 className="font-primary text-title-section text-primary-900">Contact Us</h2>
         <p className="mt-2 max-w-2xl font-secondary text-primary-700">
           Have a question or feedback? We would love to hear from you. Send us a message and we will get back to you as soon as we can.
         </p>
@@ -120,9 +120,9 @@ export default function About() {
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-200">
                 <MailIcon />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="font-secondary font-semibold text-primary-900">Email</p>
-                <a href="mailto:support@ouroborosprintables.com" className="font-secondary text-primary-900 underline hover:text-primary-700">support@ouroborosprintables.com</a>
+                <a href="mailto:support@ouroborosprintables.com" className="inline-block py-1 font-secondary text-primary-900 underline wrap-anywhere hover:text-primary-700">support@ouroborosprintables.com</a>
               </div>
             </div>
             {/* <div className="flex gap-4">
@@ -144,7 +144,7 @@ export default function About() {
                   href="https://www.instagram.com/ouroboros_printables?igsh=enhlcjV2NWQ3N2I3"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-secondary text-primary-900 underline hover:text-primary-700"
+                  className="inline-block py-1 font-secondary text-primary-900 underline hover:text-primary-700"
                 >
                   @ouroboros_printables
                 </a>
@@ -152,7 +152,7 @@ export default function About() {
             </div>
           </div>
           <div className="rounded-xl border border-primary-200 bg-white p-6 shadow-md">
-            <h3 className="font-primary text-lg font-semibold text-primary-900">Send a Message</h3>
+            <h3 className="font-primary text-title-card text-primary-900">Send a Message</h3>
             {status.text && (
               <div className={`mt-4 rounded-lg p-3 font-secondary text-sm ${status.type === "success" ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
                 {status.text}

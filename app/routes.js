@@ -20,4 +20,7 @@ export default [
     route("products", "routes/admin.products.jsx"),
     route("settings", "routes/admin.settings.jsx"),
   ]),
+
+  // Any other address: the "Page Not Found" page, with a 404 status.
+  route("*", "routes/$.jsx"),
 ];

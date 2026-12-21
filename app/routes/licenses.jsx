@@ -200,7 +200,7 @@ export default function Licenses() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-16 sm:px-8">
       <div className="text-center">
-        <h1 className="font-primary text-3xl font-bold text-primary-900">Your Account</h1>
+        <h1 className="font-primary text-title-page text-primary-900">Your Account</h1>
         <p className="mt-2 font-secondary text-primary-600">Manage your licenses</p>
       </div>
       {user?.license && (
@@ -212,10 +212,10 @@ export default function Licenses() {
       <div className="mt-16">
         <div className="flex items-center gap-2">
           <CrownIcon />
-          <h2 className="font-primary text-2xl font-bold text-primary-900">Choose Your License</h2>
+          <h2 className="font-primary text-title-section text-primary-900">Choose Your License</h2>
         </div>
         
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {isLoading ? (
             // Skeleton Loader
             Array.from({ length: 3 }).map((_, i) => (
@@ -242,12 +242,12 @@ export default function Licenses() {
           ) : (
             <>
               {error && (
-                <div className="md:col-span-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-secondary text-sm text-red-700">
+                <div className="col-span-full rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-secondary text-sm text-red-700">
                   {error}
                 </div>
               )}
               {isActivating && (
-                <div className="md:col-span-3 rounded-lg border border-primary-200 bg-primary-50 px-4 py-6 font-secondary text-center">
+                <div className="col-span-full rounded-lg border border-primary-200 bg-primary-50 px-4 py-6 font-secondary text-center">
                   <div className="flex flex-col items-center gap-3">
                     <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary-200 border-t-primary-900" />
                     <p className="text-primary-900 font-bold">Activating your license...</p>
@@ -271,13 +271,13 @@ export default function Licenses() {
                         {isSelected && <div className="h-2 w-2 rounded-full bg-primary-900" />}
                       </div>
                       <div>
-                        <h3 className="font-primary text-lg font-bold text-primary-900">{license.title}</h3>
+                        <h3 className="font-primary text-title-card text-primary-900">{license.title}</h3>
                         <p className="font-secondary text-sm text-primary-600">{license.description}</p>
                       </div>
                     </div>
 
                     <div className="mt-6 flex items-baseline gap-1">
-                      <span className="font-primary text-3xl font-bold text-primary-900">{formatPrice(license.price, currency)}</span>
+                      <span className="font-primary text-title-section text-primary-900">{formatPrice(license.price, currency)}</span>
                       {license.period && <span className="font-secondary text-sm text-primary-600">{license.period}</span>}
                     </div>
 

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { data, Link } from "react-router";
 
 export function meta() {
   return [
@@ -7,12 +7,9 @@ export function meta() {
   ];
 }
 
-// In React Router v7 SSR, we return a 404 status explicitly
-export function loader({ request }) {
-  return new Response(null, {
-    status: 404,
-    statusText: "Not Found",
-  });
+// Render the page below with a 404 status, so search engines don't index it.
+export function loader() {
+  return data(null, { status: 404 });
 }
 
 export default function NotFound() {
@@ -25,10 +22,10 @@ export default function NotFound() {
           <line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
       </div>
-      <h1 className="font-primary text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-primary-900 mb-4">
+      <h1 className="font-primary text-title-page text-primary-900 mb-4">
         Page Not Found
       </h1>
-      <p className="font-secondary text-base md:text-lg text-primary-600 mb-8 max-w-md">
+      <p className="font-secondary text-primary-600 mb-8 max-w-md">
         We couldn't find the page you were looking for. It might have been removed, renamed, or did not exist in the first place.
       </p>
       <Link

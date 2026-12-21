@@ -194,11 +194,17 @@ export function ErrorBoundary({ error }) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
+    <main className="mx-auto max-w-2xl px-6 py-16 text-center sm:px-8">
+      <h1 className="font-primary text-title-page text-primary-900">{message}</h1>
+      <p className="mt-2 font-secondary text-primary-600">{details}</p>
+      <a
+        href="/"
+        className="mt-6 inline-block rounded-lg bg-primary-900 px-6 py-3 font-secondary font-medium text-white transition hover:bg-primary-800"
+      >
+        Return to Home
+      </a>
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
+        <pre className="mt-8 w-full overflow-x-auto p-4 text-left text-sm">
           <code>{stack}</code>
         </pre>
       )}

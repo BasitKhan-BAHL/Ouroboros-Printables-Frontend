@@ -86,11 +86,11 @@ export default function Product() {
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
       <nav className="mb-8 font-secondary text-sm text-primary-500">
-        <Link to="/" className="hover:text-primary-700">Home</Link>
+        <Link to="/" className="inline-block py-1 hover:text-primary-700">Home</Link>
         <span className="mx-2">&gt;</span>
-        <Link to="/shop" className="hover:text-primary-700">Categories</Link>
+        <Link to="/shop" className="inline-block py-1 hover:text-primary-700">Categories</Link>
         <span className="mx-2">&gt;</span>
-        <Link to={product ? `/shop/category/${product.categoryId}` : '#'} className="hover:text-primary-700">{category?.title || 'Loading...'}</Link>
+        <Link to={product ? `/shop/category/${product.categoryId}` : '#'} className="inline-block py-1 hover:text-primary-700">{category?.title || 'Loading...'}</Link>
         <span className="mx-2">&gt;</span>
         <span className="text-primary-700">{product?.title || '...'}</span>
       </nav>
@@ -126,9 +126,9 @@ export default function Product() {
             </div>
           </div>
           <div>
-            <h1 className="font-primary text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-primary-900 leading-tight">{product.title}</h1>
-            <p className="mt-2 font-primary text-lg md:text-xl lg:text-2xl font-medium text-primary-800">{formatPrice(product.price, currency)}</p>
-            <p className="mt-4 font-secondary text-sm md:text-base leading-relaxed text-primary-700">{product.description}</p>
+            <h1 className="font-primary text-title-page text-primary-900">{product.title}</h1>
+            <p className="mt-2 font-primary text-title-section font-medium text-primary-800">{formatPrice(product.price, currency)}</p>
+            <p className="mt-4 font-secondary leading-relaxed text-primary-700">{product.description}</p>
             <div className="mt-6 rounded-lg bg-primary-100 px-4 py-3 font-secondary text-sm text-primary-700 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-primary-600">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />

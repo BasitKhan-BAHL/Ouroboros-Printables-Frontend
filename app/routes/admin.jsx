@@ -11,6 +11,13 @@ export function meta() {
   return [{ title: "Admin Portal – Ouroboros Printables" }];
 }
 
+const ADMIN_LINKS = [
+  { to: "/admin", icon: "📊", label: "Overview", end: true },
+  { to: "/admin/categories", icon: "🏷️", label: "Categories" },
+  { to: "/admin/products", icon: "📚", label: "Products" },
+  { to: "/admin/settings", icon: "⚙️", label: "Settings" },
+];
+
 export default function AdminLayout() {
   // The auth context calls it isInitializing. While the saved sign-in is being
   // checked, show the loading screen rather than flashing the login form.
@@ -52,7 +59,7 @@ export default function AdminLayout() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-primary-50">
-        <div className="text-lg font-secondary text-primary-600 animate-pulse">Initializing Portal...</div>
+        <div className="font-secondary text-primary-600 animate-pulse">Initializing Portal...</div>
       </div>
     );
   }
@@ -69,11 +76,11 @@ export default function AdminLayout() {
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
             </div>
-            <h1 className="font-primary text-3xl font-bold tracking-tight text-primary-900">Admin Login</h1>
+            <h1 className="font-primary text-title-page text-primary-900">Admin Login</h1>
             <p className="mt-2 font-secondary text-primary-600">Secure access to catalog management</p>
           </div>
 
-          <div className="rounded-2xl border border-primary-200 bg-white p-8 shadow-xl">
+          <div className="rounded-2xl border border-primary-200 bg-white p-6 shadow-xl sm:p-8">
             <form onSubmit={handleAdminLogin} className="space-y-6">
               {loginError && (
                 <div className="rounded-lg bg-red-50 border border-red-200 p-4 text-center text-sm font-medium text-red-600">
@@ -82,7 +89,7 @@ export default function AdminLayout() {
               )}
 
               <div>
-                <label className="block font-secondary text-sm font-medium text-primary-950 mb-2">Username</label>
+                <label className="block font-secondary text-sm font-medium text-primary-900 mb-2">Username</label>
                 <input
                   type="text"
                   required
@@ -94,7 +101,7 @@ export default function AdminLayout() {
               </div>
 
               <div>
-                <label className="block font-secondary text-sm font-medium text-primary-950 mb-2">Password</label>
+                <label className="block font-secondary text-sm font-medium text-primary-900 mb-2">Password</label>
                 <input
                   type="password"
                   required
@@ -108,7 +115,7 @@ export default function AdminLayout() {
               <button
                 type="submit"
                 disabled={isLoggingIn}
-                className="w-full rounded-xl bg-primary-900 px-8 py-4 font-primary text-lg font-bold text-white transition-all hover:bg-primary-800 active:scale-[0.98] disabled:opacity-50"
+                className="w-full rounded-xl bg-primary-900 px-8 py-4 font-secondary font-bold text-white transition-all hover:bg-primary-800 active:scale-[0.98] disabled:opacity-50"
               >
                 {isLoggingIn ? "Logging in..." : "Login to Console"}
               </button>
@@ -117,7 +124,7 @@ export default function AdminLayout() {
 
           <button
             onClick={() => navigate("/")}
-            className="mt-6 w-full text-center font-secondary text-sm text-primary-500 hover:text-primary-900 underline"
+            className="mt-5 w-full py-1.5 text-center font-secondary text-sm text-primary-500 hover:text-primary-900 underline"
           >
             Back to Website
           </button>
@@ -128,75 +135,46 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-primary-50">
-      <div className="mx-auto max-w-[90rem] px-6 pt-14 pb-12 sm:px-8">
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-primary-200 pb-8">
+      <div className="mx-auto max-w-[90rem] px-4 pt-8 pb-12 sm:px-8 lg:pt-14">
+        <div className="mb-6 flex flex-col gap-4 border-b border-primary-200 pb-6 sm:flex-row sm:items-center sm:justify-between lg:mb-10 lg:pb-8">
           <div>
-            <h1 className="font-primary text-4xl font-bold tracking-tight text-primary-900">Admin Dashboard</h1>
-            <p className="mt-2 font-secondary text-primary-600 text-lg">Product and category management console</p>
+            <h1 className="font-primary text-title-page text-primary-900">Admin Dashboard</h1>
+            <p className="mt-2 font-secondary text-primary-600">Product and category management console</p>
           </div>
-          <div className="flex items-center gap-3 rounded-full bg-white border border-primary-200 px-4 py-2 shadow-sm">
+          <div className="flex items-center gap-3 self-start rounded-full bg-white border sm:self-auto border-primary-200 px-4 py-2 shadow-sm">
             <div className="h-2 w-2 rounded-full bg-green-500"></div>
             <span className="font-secondary text-sm font-medium text-primary-700">Admin: {user.name}</span>
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
           <aside className="w-full lg:w-64 shrink-0">
-            <div className="sticky top-8 space-y-2">
-              <NavLink
-                to="/admin"
-                end
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-5 py-3.5 font-secondary font-semibold transition-all ${isActive
-                    ? "bg-primary-900 text-white shadow-md shadow-primary-900/10"
-                    : "bg-white text-primary-600 border border-primary-100 hover:bg-primary-100"
-                  }`
-                }
-              >
-                <span>📊</span>
-                Overview
-              </NavLink>
-              <NavLink
-                to="/admin/categories"
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-5 py-3.5 font-secondary font-semibold transition-all ${isActive
-                    ? "bg-primary-900 text-white shadow-md shadow-primary-900/10"
-                    : "bg-white text-primary-600 border border-primary-100 hover:bg-primary-100"
-                  }`
-                }
-              >
-                <span>🏷️</span>
-                Categories
-              </NavLink>
-              <NavLink
-                to="/admin/products"
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-5 py-3.5 font-secondary font-semibold transition-all ${isActive
-                    ? "bg-primary-900 text-white shadow-md shadow-primary-900/10"
-                    : "bg-white text-primary-600 border border-primary-100 hover:bg-primary-100"
-                  }`
-                }
-              >
-                <span>📚</span>
-                Products
-              </NavLink>
-              <NavLink
-                to="/admin/settings"
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-5 py-3.5 font-secondary font-semibold transition-all ${isActive
-                    ? "bg-primary-900 text-white shadow-md shadow-primary-900/10"
-                    : "bg-white text-primary-600 border border-primary-100 hover:bg-primary-100"
-                  }`
-                }
-              >
-                <span>⚙️</span>
-                Settings
-              </NavLink>
+            {/* A compact row of buttons above the content; a sidebar from lg,
+                kept clear of the sticky site header. */}
+            <div className="lg:sticky lg:top-24">
+              <nav className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1" aria-label="Admin">
+                {ADMIN_LINKS.map(({ to, icon, label, end }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={end}
+                    className={({ isActive }) =>
+                      `flex items-center gap-2 rounded-xl px-4 py-3 font-secondary font-semibold transition-all lg:gap-3 lg:px-5 lg:py-3.5 ${isActive
+                        ? "bg-primary-900 text-white shadow-md shadow-primary-900/10"
+                        : "bg-white text-primary-600 border border-primary-100 hover:bg-primary-100"
+                      }`
+                    }
+                  >
+                    <span>{icon}</span>
+                    {label}
+                  </NavLink>
+                ))}
+              </nav>
 
-              <div className="pt-8 mt-4 border-t border-primary-200">
+              <div className="mt-2 lg:mt-4 lg:border-t lg:border-primary-200 lg:pt-6">
                 <button
                   onClick={handleExit}
-                  className="flex w-full items-center gap-3 rounded-xl px-5 py-3 font-secondary font-medium text-red-600 hover:bg-red-50 transition-colors"
+                  className="flex items-center gap-2 rounded-xl px-4 py-2.5 font-secondary font-medium text-red-600 transition-colors hover:bg-red-50 lg:w-full lg:gap-3 lg:px-5 lg:py-3"
                 >
                   <span>🚪</span>
                   Exit & Logout
@@ -206,7 +184,7 @@ export default function AdminLayout() {
           </aside>
 
           <main className="flex-1 min-w-0">
-            <div className="rounded-2xl bg-white p-6 md:p-10 shadow-sm border border-primary-200">
+            <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6 xl:p-10 border border-primary-200">
               <Outlet />
             </div>
           </main>
