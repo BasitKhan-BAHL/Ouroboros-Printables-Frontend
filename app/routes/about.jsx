@@ -114,7 +114,7 @@ export default function About() {
         <p className="mt-text max-w-2xl font-secondary text-primary-700">
           Have a question or feedback? We would love to hear from you. Send us a message and we will get back to you as soon as we can.
         </p>
-        <div className="mt-10 grid gap-10 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
           <div className="space-y-6">
             <div className="flex gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-200">
@@ -122,7 +122,7 @@ export default function About() {
               </div>
               <div className="min-w-0">
                 <p className="font-secondary font-semibold text-primary-900">Email</p>
-                <a href="mailto:support@ouroborosprintables.com" className="mt-[0.1875rem] inline-block py-[0.1875rem] font-secondary text-primary-900 underline wrap-anywhere hover:text-primary-700">support@ouroborosprintables.com</a>
+                <a href="mailto:support@ouroborosprintables.com" className="mt-[0.1875rem] inline-block py-[0.1875rem] font-secondary text-primary-900 underline wrap-anywhere hover:text-primary-700">support@<wbr />ouroborosprintables.com</a>
               </div>
             </div>
             {/* <div className="flex gap-4">
@@ -154,13 +154,13 @@ export default function About() {
           <div className="rounded-xl border border-primary-200 bg-white p-6 shadow-md">
             <h3 className="font-primary text-title-card text-primary-900">Send a Message</h3>
             {status.text && (
-              <div className={`mt-4 rounded-lg p-3 font-secondary text-base ${status.type === "success" ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
+              <div className={`mt-4 rounded-lg p-3 font-secondary text-detail ${status.type === "success" ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
                 {status.text}
               </div>
             )}
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               <div>
-                <label htmlFor="contact-name" className="block font-secondary text-base font-medium text-primary-900">Name</label>
+                <label htmlFor="contact-name" className="block font-secondary text-detail font-semibold text-primary-900">Name</label>
                 <input
                   id="contact-name"
                   type="text"
@@ -172,7 +172,7 @@ export default function About() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="block font-secondary text-base font-medium text-primary-900">Email</label>
+                <label htmlFor="contact-email" className="block font-secondary text-detail font-semibold text-primary-900">Email</label>
                 <input
                   id="contact-email"
                   type="email"
@@ -184,7 +184,7 @@ export default function About() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-message" className="block font-secondary text-base font-medium text-primary-900">Message</label>
+                <label htmlFor="contact-message" className="block font-secondary text-detail font-semibold text-primary-900">Message</label>
                 <textarea
                   id="contact-message"
                   required
@@ -198,7 +198,7 @@ export default function About() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 px-4 py-3 font-secondary font-medium text-white hover:bg-primary-800 disabled:opacity-70 disabled:cursor-not-allowed sm:w-auto"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 px-4 py-3 font-secondary font-semibold text-white hover:bg-primary-800 disabled:opacity-70 disabled:cursor-not-allowed sm:w-auto"
               >
                 {loading ? <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <SendIcon />}
                 {loading ? "Sending..." : "Send Message"}

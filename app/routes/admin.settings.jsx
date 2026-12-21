@@ -71,7 +71,7 @@ export default function AdminSettings() {
             <h3 className="mb-text font-primary text-title-card text-primary-900">
               Store Currency Symbol
             </h3>
-            <p className="mb-4 font-secondary text-base text-primary-600">
+            <p className="mb-4 font-secondary text-detail text-primary-600">
               Select the currency symbol that will be displayed across the entire store.
               Note: This only changes the symbol, not the numeric price values.
             </p>
@@ -94,7 +94,7 @@ export default function AdminSettings() {
                     className="sr-only"
                   />
                   <span className="text-title-section text-primary-900">{curr.symbol}</span>
-                  <span className="mt-text text-base font-medium text-primary-500">{curr.name} ({curr.code})</span>
+                  <span className="mt-text text-detail text-primary-500">{curr.name} ({curr.code})</span>
                 </label>
               ))}
             </div>
@@ -105,7 +105,7 @@ export default function AdminSettings() {
           <div className="space-y-4">
             <div>
               <h3 className="font-primary text-title-card text-primary-900">Top Notification Banner</h3>
-              <p className="mt-text font-secondary text-base text-primary-600">Control the visibility and content of the announcement banner.</p>
+              <p className="mt-text font-secondary text-detail text-primary-600">Control the visibility and content of the announcement banner.</p>
             </div>
 
             <div className="flex flex-wrap gap-6 rounded-lg bg-white p-4 border border-primary-100">
@@ -116,7 +116,7 @@ export default function AdminSettings() {
                   onChange={(e) => setBannerSettings({ ...bannerSettings, showDesktop: e.target.checked })}
                   className="h-5 w-5 shrink-0 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
                 />
-                <span className="font-secondary text-base font-medium text-primary-900">Show on Desktop</span>
+                <span className="font-secondary text-detail font-semibold text-primary-900">Show on Desktop</span>
               </label>
 
               <label className="flex items-center gap-3 cursor-pointer">
@@ -126,13 +126,13 @@ export default function AdminSettings() {
                   onChange={(e) => setBannerSettings({ ...bannerSettings, showMobile: e.target.checked })}
                   className="h-5 w-5 shrink-0 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
                 />
-                <span className="font-secondary text-base font-medium text-primary-900">Show on Mobile</span>
+                <span className="font-secondary text-detail font-semibold text-primary-900">Show on Mobile</span>
               </label>
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="mb-text block font-secondary text-base font-medium text-primary-900">Banner Label</label>
+                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Banner Label</label>
                 <input
                   type="text"
                   value={bannerSettings.text}
@@ -142,7 +142,7 @@ export default function AdminSettings() {
                 />
               </div>
               <div>
-                <label className="mb-text block font-secondary text-base font-medium text-primary-900">Button Text</label>
+                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Button Text</label>
                 <input
                   type="text"
                   value={bannerSettings.buttonText}
@@ -154,7 +154,7 @@ export default function AdminSettings() {
             </div>
 
             <div>
-              <label className="mb-text block font-secondary text-base font-medium text-primary-900">Description Message</label>
+              <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Description Message</label>
               <textarea
                 value={bannerSettings.description}
                 onChange={(e) => setBannerSettings({ ...bannerSettings, description: e.target.value })}
@@ -165,7 +165,7 @@ export default function AdminSettings() {
             </div>
 
             <div>
-              <label className="mb-text block font-secondary text-base font-medium text-primary-900">Button Redirect Link</label>
+              <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Button Redirect Link</label>
               <input
                 type="text"
                 value={bannerSettings.buttonLink}
@@ -181,7 +181,7 @@ export default function AdminSettings() {
           <div className="space-y-4">
             <div>
               <h3 className="font-primary text-title-card text-primary-900">Product Delivery Methods</h3>
-              <p className="mt-text font-secondary text-base text-primary-600">Choose how customers can receive their digital products after purchase. (At least one must be enabled)</p>
+              <p className="mt-text font-secondary text-detail text-primary-600">Choose how customers can receive their digital products after purchase. (At least one must be enabled)</p>
             </div>
 
             <div className="flex flex-col gap-4 rounded-lg bg-white p-5 border border-primary-100">
@@ -193,8 +193,8 @@ export default function AdminSettings() {
                   className="h-5 w-5 shrink-0 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
                 />
                 <div>
-                  <span className="block font-secondary text-base font-bold text-primary-900">Email Delivery</span>
-                  <span className="block font-secondary text-base text-primary-500 mt-text">Automatically send a download link to the customer's email.</span>
+                  <span className="block font-secondary text-detail font-bold text-primary-900">Email Delivery</span>
+                  <span className="block font-secondary text-detail text-primary-500 mt-text">Automatically send a download link to the customer's email.</span>
                 </div>
               </label>
 
@@ -206,15 +206,15 @@ export default function AdminSettings() {
                   className="h-5 w-5 shrink-0 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
                 />
                 <div>
-                  <span className="block font-secondary text-base font-bold text-primary-900">Direct Download (Website)</span>
-                  <span className="block font-secondary text-base text-primary-500 mt-text">Show a 'Download' button on the product page if the user has purchased it.</span>
+                  <span className="block font-secondary text-detail font-bold text-primary-900">Direct Download (Website)</span>
+                  <span className="block font-secondary text-detail text-primary-500 mt-text">Show a 'Download' button on the product page if the user has purchased it.</span>
                 </div>
               </label>
             </div>
           </div>
 
           {message.text && (
-            <div className={`rounded-lg p-4 text-base font-medium ${message.type === "success" ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"
+            <div className={`rounded-lg p-4 text-detail font-semibold ${message.type === "success" ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"
               }`}>
               {message.text}
             </div>

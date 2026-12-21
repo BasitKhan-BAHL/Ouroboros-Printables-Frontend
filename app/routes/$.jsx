@@ -30,7 +30,7 @@ export default function NotFound() {
       </p>
       <Link
         to="/"
-        className="inline-block rounded-lg bg-primary-900 px-8 py-3 font-secondary font-medium text-white hover:bg-primary-800 transition shadow-sm"
+        className="inline-block rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white hover:bg-primary-800 transition shadow-sm"
       >
         Return to Home
       </Link>

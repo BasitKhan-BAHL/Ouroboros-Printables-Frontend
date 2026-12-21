@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fonts – Inter everywhere. font-primary marks titles and font-secondary
-     running text; both are Inter, so the site looks the same on every device. */
-  --font-primary: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+  /* Fonts – Lato everywhere, except the navbar, the footer and the home page
+     hero, which use font-inter. font-primary marks titles and font-secondary
+     running text; both are Lato. Google Fonts has Lato in 400 and 700 only
+     (plus 900), so font-semibold shows as bold and 500 as regular. */
+  --font-primary: "Lato", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-secondary: var(--font-primary);
+  --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   /* Primary = neutral/dark (text, headings, black buttons, borders) */
   --color-primary-50: #fafafa;
@@ -43,36 +47,63 @@
   --spacing-text: 0.375rem; /* 6px */
 
   /* ── Type scale ──
-     Four sizes, each 6px apart: 14, 20, 26, 32. Line height is always the
-     size plus 6px. Tailwind's own sizes are switched off, so text can only use
-     the ones below. The home page has its own, larger sizes, further down.
-       text-base           14px   all running text, buttons, forms, tables
-       text-title-item     14px   product and category names, footer headings
+     Tailwind's own sizes are switched off, so text can only use the ones below.
+     Each role has one size, line height and weight.
+
+       text-base           16px   body text, form fields, main buttons
+       text-detail         14px   specs, tables, field labels, hints, messages,
+                                  breadcrumbs, small buttons
+       text-label          13px   category names and captions
+       text-badge          12px   status badges (add uppercase)
+
+       text-price          18px   price on a card or order line
+       text-price-main     28px   price on the product and license pages (24 on phones)
+
+       text-title-item     16px   product and category names on cards
        text-title-card     20px   panels, pop-ups, totals
-       text-title-section  26px   main sections, admin tabs, large prices
-       text-title-page     32px   the h1 of every page
-     On phones, section titles and up drop one step (see the media query
-     below), so they need no sm:/md:/lg: variants. */
+       text-title-section  24px   main sections, admin tabs
+       text-title-page     32px   the h1 of every page (28 on phones) */
   --text-*: initial;
 
-  --text-base: 0.875rem;
-  --text-base--line-height: calc(1em + 0.375rem);
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-detail: 0.875rem;
+  --text-detail--line-height: calc(1em + 0.375rem);
+  --text-label: 0.8125rem;
+  --text-label--line-height: calc(1em + 0.375rem);
+  --text-label--font-weight: 500;
+  --text-badge: 0.75rem;
+  --text-badge--line-height: calc(1em + 0.375rem);
+  --text-badge--letter-spacing: 0.04em;
+  --text-badge--font-weight: 600;
 
-  --text-title-item: 0.875rem;
+  --text-price: 1.125rem;
+  --text-price--line-height: calc(1em + 0.375rem);
+  --text-price--font-weight: 700;
+  --text-price-main: 1.75rem;
+  --text-price-main--line-height: 1.2;
+  --text-price-main--letter-spacing: -0.01em;
+  --text-price-main--font-weight: 700;
+
+  --text-title-item: 1rem;
   --text-title-item--line-height: calc(1em + 0.375rem);
   --text-title-item--font-weight: 600;
   --text-title-card: 1.25rem;
   --text-title-card--line-height: calc(1em + 0.375rem);
-  --text-title-card--letter-spacing: -0.015em;
   --text-title-card--font-weight: 700;
-  --text-title-section: 1.625rem;
+  --text-title-section: 1.5rem;
   --text-title-section--line-height: calc(1em + 0.375rem);
-  --text-title-section--letter-spacing: -0.02em;
+  --text-title-section--letter-spacing: -0.01em;
   --text-title-section--font-weight: 700;
   --text-title-page: 2rem;
-  --text-title-page--line-height: calc(1em + 0.375rem);
-  --text-title-page--letter-spacing: -0.02em;
+  --text-title-page--line-height: 1.2;
+  --text-title-page--letter-spacing: -0.01em;
   --text-title-page--font-weight: 700;
+
+  /* ── Navbar and footer ──
+     Kept apart from the scale above, so it can change without touching them. */
+  --text-nav: 0.875rem;
+  --text-nav--line-height: calc(1em + 0.375rem);
 
   /* ── Home page hero ──
      Used only in the hero section, which is larger than the rest of the site.
@@ -106,43 +137,31 @@
   --text-hero-label--line-height: 1.5;
 
   /* ── Home page sections ──
-     Shop by Category, Why Us? and Instant Digital Delivery. The same on every
-     screen size. Category card descriptions use text-base (14px).
-       text-home-why       34px   "Why us?" heading
-       text-home-stat      34px   numbers
+     Larger headings for Shop by Category, Why Us? and Instant Digital Delivery,
+     the same on every screen size. Everything else there uses the scale above.
        text-home-heading   30px   section headings
-       text-home-feature   20px   "Why us?" card titles
-       text-home-category  16px   category names
-       text-home-body      16px   all other text */
-  --text-home-why: 2.125rem;
-  --text-home-why--line-height: calc(1em + 0.375rem);
-  --text-home-why--letter-spacing: -0.025em;
-  --text-home-why--font-weight: 900;
-  --text-home-stat: 2.125rem;
-  --text-home-stat--line-height: calc(1em + 0.375rem);
-  --text-home-stat--letter-spacing: -0.025em;
-  --text-home-stat--font-weight: 700;
+       text-home-why       32px   "Why us?" heading
+       text-home-stat      34px   numbers */
   --text-home-heading: 1.875rem;
   --text-home-heading--line-height: calc(1em + 0.375rem);
-  --text-home-heading--letter-spacing: -0.02em;
+  --text-home-heading--letter-spacing: -0.01em;
   --text-home-heading--font-weight: 700;
-  --text-home-feature: 1.25rem;
-  --text-home-feature--line-height: calc(1em + 0.375rem);
-  --text-home-feature--letter-spacing: -0.015em;
-  --text-home-feature--font-weight: 700;
-  --text-home-category: 1rem;
-  --text-home-category--line-height: calc(1em + 0.375rem);
-  --text-home-category--font-weight: 700;
-  --text-home-body: 1rem;
-  --text-home-body--line-height: calc(1em + 0.375rem);
+  --text-home-why: 2rem;
+  --text-home-why--line-height: calc(1em + 0.375rem);
+  --text-home-why--letter-spacing: -0.01em;
+  --text-home-why--font-weight: 700;
+  --text-home-stat: 2.125rem;
+  --text-home-stat--line-height: calc(1em + 0.375rem);
+  --text-home-stat--letter-spacing: -0.01em;
+  --text-home-stat--font-weight: 700;
 }
 
-/* Phones: every title from section up is one 6px step smaller. The hero intro
-   is smaller too; the other hero sizes scale by themselves. */
+/* Phones: page titles and main prices are one step smaller. The hero intro is
+   smaller too; the other hero sizes scale by themselves. */
 @media (width < 40rem) {
   :root {
-    --text-title-section: 1.25rem;
-    --text-title-page: 1.625rem;
+    --text-title-page: 1.75rem;
+    --text-price-main: 1.5rem;
     --text-hero-body: 0.9375rem;
     --text-hero-body--line-height: 1.6;
   }

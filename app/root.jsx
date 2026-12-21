@@ -48,7 +48,7 @@ export const links = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap",
   },
   {
     rel: "icon",
@@ -199,12 +199,12 @@ export function ErrorBoundary({ error }) {
       <p className="mt-text font-secondary text-primary-600">{details}</p>
       <a
         href="/"
-        className="mt-6 inline-block rounded-lg bg-primary-900 px-6 py-3 font-secondary font-medium text-white transition hover:bg-primary-800"
+        className="mt-6 inline-block rounded-lg bg-primary-900 px-6 py-3 font-secondary font-semibold text-white transition hover:bg-primary-800"
       >
         Return to Home
       </a>
       {stack && (
-        <pre className="mt-8 w-full overflow-x-auto p-4 text-left text-base">
+        <pre className="mt-8 w-full overflow-x-auto p-4 text-left text-detail">
           <code>{stack}</code>
         </pre>
       )}

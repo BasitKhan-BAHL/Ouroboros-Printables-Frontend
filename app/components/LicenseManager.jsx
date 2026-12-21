@@ -111,27 +111,27 @@ export default function LicenseManager() {
         </div>
         <button
           onClick={handleAddNew}
-          className="shrink-0 rounded-lg bg-primary-900 px-4 py-2 font-secondary text-base font-semibold text-white transition-all hover:bg-primary-800"
+          className="shrink-0 rounded-lg bg-primary-900 px-4 py-2 font-secondary text-detail font-semibold text-white transition-all hover:bg-primary-800"
         >
           Add New License
         </button>
       </div>
 
       {message.text && (
-        <div className={`mb-6 rounded-lg p-4 text-base font-medium ${
+        <div className={`mb-6 rounded-lg p-4 text-detail font-semibold ${
           message.type === "success" ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"
         }`}>
           {message.text}
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {licenses.map((license) => (
           <div key={license._id} className="rounded-xl border border-primary-100 bg-white p-5 shadow-sm">
             <div className="flex justify-between items-start">
               <div>
                 <h3 className="font-primary text-title-card text-primary-900">{license.title}</h3>
-                <p className="mt-text font-secondary text-base text-primary-500 uppercase tracking-wider">{license._id}</p>
+                <p className="mt-text font-secondary text-label text-primary-500 uppercase tracking-wide">{license._id}</p>
               </div>
               <div className="-mr-2 -mt-2 flex">
                 <button onClick={() => handleEdit(license)} aria-label={`Edit ${license.title}`} className="p-2.5 text-primary-600 hover:text-primary-900">
@@ -142,10 +142,10 @@ export default function LicenseManager() {
                 </button>
               </div>
             </div>
-            <p className="mt-text font-secondary text-base text-primary-600 line-clamp-2">{license.description}</p>
+            <p className="mt-text font-secondary text-detail text-primary-600 line-clamp-2">{license.description}</p>
             <div className="mt-4 flex items-center justify-between">
-              <span className="font-primary font-bold text-primary-900">€{license.price.toFixed(2)}</span>
-              <span className="font-secondary text-base text-primary-400 capitalize">{license.period}</span>
+              <span className="font-primary text-price text-primary-900">€{license.price.toFixed(2)}</span>
+              <span className="font-secondary text-detail text-primary-400 capitalize">{license.period}</span>
             </div>
           </div>
         ))}
@@ -159,7 +159,7 @@ export default function LicenseManager() {
             </h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-text block font-secondary text-base font-medium text-primary-900">License ID (e.g. commercial)</label>
+                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">License ID (e.g. commercial)</label>
                 <input
                   type="text"
                   required
@@ -171,7 +171,7 @@ export default function LicenseManager() {
                 />
               </div>
               <div>
-                <label className="mb-text block font-secondary text-base font-medium text-primary-900">Title</label>
+                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Title</label>
                 <input
                   type="text"
                   required
@@ -182,7 +182,7 @@ export default function LicenseManager() {
                 />
               </div>
               <div>
-                <label className="mb-text block font-secondary text-base font-medium text-primary-900">Description</label>
+                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Description</label>
                 <textarea
                   required
                   value={formData.description}
@@ -194,7 +194,7 @@ export default function LicenseManager() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="mb-text block font-secondary text-base font-medium text-primary-900">Price (€)</label>
+                  <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Price (€)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -205,7 +205,7 @@ export default function LicenseManager() {
                   />
                 </div>
                 <div>
-                  <label className="mb-text block font-secondary text-base font-medium text-primary-900">Period</label>
+                  <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Period</label>
                   <input
                     type="text"
                     required
@@ -217,7 +217,7 @@ export default function LicenseManager() {
                 </div>
               </div>
               <div>
-                <label className="mb-text block font-secondary text-base font-medium text-primary-900">Features (comma separated)</label>
+                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Features (comma separated)</label>
                 <textarea
                   required
                   value={formData.features}
@@ -231,14 +231,14 @@ export default function LicenseManager() {
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="rounded-lg border border-primary-200 px-6 py-2 font-secondary text-base font-medium text-primary-600 hover:bg-primary-50"
+                  className="rounded-lg border border-primary-200 px-6 py-2 font-secondary text-detail font-semibold text-primary-600 hover:bg-primary-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="rounded-lg bg-primary-900 px-6 py-2 font-secondary text-base font-bold text-white hover:bg-primary-800 disabled:opacity-70 disabled:cursor-not-allowed transition-all"
+                  className="rounded-lg bg-primary-900 px-6 py-2 font-secondary text-detail font-bold text-white hover:bg-primary-800 disabled:opacity-70 disabled:cursor-not-allowed transition-all"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center gap-2">
