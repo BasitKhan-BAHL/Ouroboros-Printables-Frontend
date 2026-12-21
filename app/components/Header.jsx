@@ -70,7 +70,7 @@ export function Header() {
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <header className={`font-inter text-nav sticky top-0 z-50 transition-all duration-300 ${
+    <header className={`font-secondary sticky top-0 z-50 transition-all duration-300 ${
       isScrolled 
         ? "border-b border-primary-200 bg-primary-50/95 backdrop-blur-md shadow-sm" 
         : "max-md:border-none max-md:bg-transparent max-md:shadow-none border-b border-primary-200 bg-primary-50 shadow-sm"
@@ -82,9 +82,9 @@ export function Header() {
               <BackIcon />
             </button>
           )}
-          <NavLink to="/" className="flex items-center gap-2 font-inter text-primary-900" onClick={closeMobileMenu}>
+          <NavLink to="/" className="flex items-center gap-2 font-primary text-primary-900" onClick={closeMobileMenu}>
             <img src={logo} alt="Ouroboros Printables" className="h-10 w-10 rounded-full object-cover" />
-            <span className="font-semibold hidden sm:inline-block">Ouroboros Printables</span>
+            <span className="text-title-item hidden sm:inline-block">Ouroboros Printables</span>
           </NavLink>
         </div>
 
@@ -94,7 +94,7 @@ export function Header() {
             <NavLink
               to="/shop"
               className={({ isActive }) =>
-                `font-inter text-primary-700 ${isActive ? "font-semibold text-primary-900" : "hover:text-primary-900"}`
+                `text-base ${isActive ? "font-semibold text-primary-900" : "font-medium text-primary-700 hover:text-primary-900"}`
               }
             >
               Shop
@@ -104,7 +104,7 @@ export function Header() {
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `font-inter text-primary-700 ${isActive ? "font-semibold text-primary-900" : "hover:text-primary-900"}`
+                `text-base ${isActive ? "font-semibold text-primary-900" : "font-medium text-primary-700 hover:text-primary-900"}`
               }
             >
               About
@@ -114,7 +114,7 @@ export function Header() {
             <NavLink
               to="/policies"
               className={({ isActive }) =>
-                `font-inter text-primary-700 ${isActive ? "font-semibold text-primary-900" : "hover:text-primary-900"}`
+                `text-base ${isActive ? "font-semibold text-primary-900" : "font-medium text-primary-700 hover:text-primary-900"}`
               }
             >
               Policies
@@ -137,7 +137,7 @@ export function Header() {
             <NavLink to="/cart" className="relative text-primary-900 hover:text-primary-700 transition" aria-label="Cart">
               <CartIcon />
               {totalQuantity > 0 && (
-                <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-nav leading-none font-semibold text-white">
+                <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-badge leading-none tracking-normal text-white">
                   {totalQuantity}
                 </span>
               )}
@@ -150,7 +150,7 @@ export function Header() {
           <NavLink to="/cart" className="relative -m-2.5 p-2.5 text-primary-900" aria-label="Cart" onClick={closeMobileMenu}>
             <CartIcon />
             {totalQuantity > 0 && (
-              <span className="absolute right-0.5 top-0.5 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-nav leading-none font-semibold text-white">
+              <span className="absolute right-0.5 top-0.5 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-badge leading-none tracking-normal text-white">
                 {totalQuantity}
               </span>
             )}
@@ -166,22 +166,22 @@ export function Header() {
         <div className="md:hidden border-t border-primary-200 bg-primary-50 px-6 py-4 sm:px-8 absolute w-full shadow-lg">
           <ul className="flex flex-col gap-1">
             <li>
-              <NavLink to="/shop" className="block py-2.5 font-inter text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to="/shop" className="block py-2.5 text-base font-medium text-primary-900" onClick={closeMobileMenu}>
                 Shop
               </NavLink>
             </li>
             <li>
-              <NavLink to="/about" className="block py-2.5 font-inter text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to="/about" className="block py-2.5 text-base font-medium text-primary-900" onClick={closeMobileMenu}>
                 About
               </NavLink>
             </li>
             <li>
-              <NavLink to="/policies" className="block py-2.5 font-inter text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to="/policies" className="block py-2.5 text-base font-medium text-primary-900" onClick={closeMobileMenu}>
                 Policies
               </NavLink>
             </li>
             <li className="mt-2 border-t border-primary-200 pt-3">
-              <NavLink to={user ? "/profile" : "/account"} className="flex items-center gap-2 py-2.5 font-inter text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to={user ? "/profile" : "/account"} className="flex items-center gap-2 py-2.5 text-base font-medium text-primary-900" onClick={closeMobileMenu}>
                 <UserIcon />
                 {user ? "Your Profile" : "Sign In / Create Account"}
               </NavLink>
