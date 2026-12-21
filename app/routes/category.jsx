@@ -34,7 +34,7 @@ function CategoryMessage({ title, children }) {
           <path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z" />
         </svg>
       </div>
-      <h2 className="mt-5 font-primary text-lg font-semibold tracking-tight text-primary-900">{title}</h2>
+      <h2 className="mt-5 font-primary text-title-card text-primary-900">{title}</h2>
       <p className="mt-1.5 max-w-sm font-secondary text-sm text-primary-600">{children}</p>
       <Link
         to="/shop"
@@ -88,13 +88,13 @@ export default function Category() {
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-8 sm:px-8">
       <nav className="mb-8 font-secondary text-sm text-primary-500">
-        <Link to="/" className="hover:text-primary-700">Home</Link>
+        <Link to="/" className="inline-block py-1 hover:text-primary-700">Home</Link>
         <span className="mx-2">&gt;</span>
-        <Link to="/shop" className="hover:text-primary-700">Categories</Link>
+        <Link to="/shop" className="inline-block py-1 hover:text-primary-700">Categories</Link>
         <span className="mx-2">&gt;</span>
         <span className="text-primary-700">{category?.title || 'Loading...'}</span>
       </nav>
-      <h1 className="font-primary text-3xl font-bold text-primary-900">{category?.title || '...'}</h1>
+      <h1 className="font-primary text-title-page text-primary-900">{category?.title || '...'}</h1>
       <p className="mt-1 font-secondary text-primary-600">
         {category?.description || '...'}
       </p>
@@ -131,7 +131,7 @@ export default function Category() {
                   />
                 </div>
                 <div className="p-6">
-                  <h2 className="font-primary font-semibold text-primary-900">{product.title}</h2>
+                  <h2 className="font-primary text-title-item text-primary-900">{product.title}</h2>
                   <p className="mt-1 font-secondary text-primary-700">{formatPrice(product.price, currency)}</p>
                 </div>
               </Link>

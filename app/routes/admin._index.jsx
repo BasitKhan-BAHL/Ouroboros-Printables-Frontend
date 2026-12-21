@@ -24,7 +24,7 @@ export default function AdminOverview() {
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 animate-pulse">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 animate-pulse">
         {[...Array(4)].map((_, i) => (
           <div key={i} className="h-32 rounded-xl bg-primary-100"></div>
         ))}
@@ -48,23 +48,23 @@ export default function AdminOverview() {
   ];
 
   return (
-    <div className="space-y-8">
-      <div className="rounded-xl border border-primary-200 bg-white p-8 shadow-sm">
-        <h3 className="font-primary text-xl font-bold text-primary-900 mb-4">Welcome back, Admin</h3>
+    <div className="space-y-6">
+      <div className="rounded-xl border border-primary-200 bg-white p-5 shadow-sm sm:p-8">
+        <h3 className="font-primary text-title-card text-primary-900 mb-2">Welcome back, Admin</h3>
         <p className="font-secondary text-primary-600 leading-relaxed">
           This is your control center. Use the sidebar to manage your store's categories and products.
           Your current performance metrics are displayed above in real-time.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {statCards.map((card) => (
-          <div key={card.label} className="rounded-xl border border-primary-200 bg-white p-6 shadow-sm">
+          <div key={card.label} className="rounded-xl border border-primary-200 bg-white p-5 shadow-sm">
             <div className="flex items-center gap-4">
               <span className="text-3xl">{card.icon}</span>
               <div>
                 <p className="font-secondary text-sm font-medium text-primary-500">{card.label}</p>
-                <p className={`font-primary text-2xl font-bold ${card.color}`}>{card.value}</p>
+                <p className={`font-primary text-title-section ${card.color}`}>{card.value}</p>
               </div>
             </div>
           </div>

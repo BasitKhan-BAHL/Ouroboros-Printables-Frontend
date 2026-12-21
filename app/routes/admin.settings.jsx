@@ -60,17 +60,17 @@ export default function AdminSettings() {
 
   return (
     <div className="max-w-4xl">
-      <div className="mb-8">
-        <h2 className="font-primary text-3xl font-extrabold text-primary-900 tracking-tight">Global Settings</h2>
+      <div className="mb-6">
+        <h2 className="font-primary text-title-section text-primary-900">Global Settings</h2>
         <p className="mt-2 font-secondary text-primary-600">Configure global store preferences and promotional banners</p>
       </div>
 
-      <div className="rounded-2xl border border-primary-100 bg-white p-8 shadow-sm">
+      <div className="rounded-2xl border border-primary-100 bg-white p-4 shadow-sm sm:p-8">
         <form onSubmit={handleSave} className="space-y-6">
           <div>
-            <label className="mb-2 block font-secondary text-lg font-bold text-primary-900">
+            <h3 className="mb-2 font-primary text-title-card text-primary-900">
               Store Currency Symbol
-            </label>
+            </h3>
             <p className="mb-4 font-secondary text-sm text-primary-600">
               Select the currency symbol that will be displayed across the entire store.
               Note: This only changes the symbol, not the numeric price values.
@@ -80,7 +80,7 @@ export default function AdminSettings() {
               {currencies.map((curr) => (
                 <label
                   key={curr.code}
-                  className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-5 transition-all duration-300 ${selectedCurrency === curr.symbol
+                  className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-3 text-center transition-all sm:p-5 duration-300 ${selectedCurrency === curr.symbol
                       ? "border-primary-900 bg-primary-50 shadow-md transform scale-[1.02]"
                       : "border-primary-50 bg-slate-50 hover:border-primary-200 hover:bg-white"
                     }`}
@@ -93,7 +93,7 @@ export default function AdminSettings() {
                     onChange={(e) => setSelectedCurrency(e.target.value)}
                     className="sr-only"
                   />
-                  <span className="text-2xl font-bold text-primary-900">{curr.symbol}</span>
+                  <span className="text-title-section text-primary-900">{curr.symbol}</span>
                   <span className="mt-1 text-xs font-medium text-primary-500">{curr.name} ({curr.code})</span>
                 </label>
               ))}
@@ -103,7 +103,7 @@ export default function AdminSettings() {
           <hr className="border-primary-100" />
 
           <div className="space-y-4">
-            <h3 className="font-primary text-lg font-bold text-primary-900">Top Notification Banner</h3>
+            <h3 className="font-primary text-title-card text-primary-900">Top Notification Banner</h3>
             <p className="font-secondary text-sm text-primary-600">Control the visibility and content of the announcement banner.</p>
 
             <div className="flex flex-wrap gap-6 rounded-lg bg-white p-4 border border-primary-100">
@@ -112,7 +112,7 @@ export default function AdminSettings() {
                   type="checkbox"
                   checked={bannerSettings.showDesktop}
                   onChange={(e) => setBannerSettings({ ...bannerSettings, showDesktop: e.target.checked })}
-                  className="h-5 w-5 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
+                  className="h-5 w-5 shrink-0 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
                 />
                 <span className="font-secondary text-sm font-medium text-primary-900">Show on Desktop</span>
               </label>
@@ -122,7 +122,7 @@ export default function AdminSettings() {
                   type="checkbox"
                   checked={bannerSettings.showMobile}
                   onChange={(e) => setBannerSettings({ ...bannerSettings, showMobile: e.target.checked })}
-                  className="h-5 w-5 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
+                  className="h-5 w-5 shrink-0 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
                 />
                 <span className="font-secondary text-sm font-medium text-primary-900">Show on Mobile</span>
               </label>
@@ -130,45 +130,45 @@ export default function AdminSettings() {
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block font-secondary text-xs font-bold uppercase tracking-wider text-primary-500">Banner Label</label>
+                <label className="mb-1.5 block font-secondary text-sm font-medium text-primary-900">Banner Label</label>
                 <input
                   type="text"
                   value={bannerSettings.text}
                   onChange={(e) => setBannerSettings({ ...bannerSettings, text: e.target.value })}
-                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                   placeholder="e.g. Special Event"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block font-secondary text-xs font-bold uppercase tracking-wider text-primary-500">Button Text</label>
+                <label className="mb-1.5 block font-secondary text-sm font-medium text-primary-900">Button Text</label>
                 <input
                   type="text"
                   value={bannerSettings.buttonText}
                   onChange={(e) => setBannerSettings({ ...bannerSettings, buttonText: e.target.value })}
-                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                   placeholder="e.g. Shop Now"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block font-secondary text-xs font-bold uppercase tracking-wider text-primary-500">Description Message</label>
+              <label className="mb-1.5 block font-secondary text-sm font-medium text-primary-900">Description Message</label>
               <textarea
                 value={bannerSettings.description}
                 onChange={(e) => setBannerSettings({ ...bannerSettings, description: e.target.value })}
                 rows="3"
-                className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                 placeholder="e.g. Enjoy 50% off all amazing printables..."
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block font-secondary text-xs font-bold uppercase tracking-wider text-primary-500">Button Redirect Link</label>
+              <label className="mb-1.5 block font-secondary text-sm font-medium text-primary-900">Button Redirect Link</label>
               <input
                 type="text"
                 value={bannerSettings.buttonLink}
                 onChange={(e) => setBannerSettings({ ...bannerSettings, buttonLink: e.target.value })}
-                className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                 placeholder="e.g. /shop or https://..."
               />
             </div>
@@ -177,7 +177,7 @@ export default function AdminSettings() {
           <hr className="border-primary-100" />
 
           <div className="space-y-4">
-            <h3 className="font-primary text-lg font-bold text-primary-900">Product Delivery Methods</h3>
+            <h3 className="font-primary text-title-card text-primary-900">Product Delivery Methods</h3>
             <p className="font-secondary text-sm text-primary-600">Choose how customers can receive their digital products after purchase. (At least one must be enabled)</p>
 
             <div className="flex flex-col gap-4 rounded-lg bg-white p-5 border border-primary-100">
@@ -186,7 +186,7 @@ export default function AdminSettings() {
                   type="checkbox"
                   checked={deliveryMethods.email}
                   onChange={(e) => setDeliveryMethods({ ...deliveryMethods, email: e.target.checked })}
-                  className="h-5 w-5 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
+                  className="h-5 w-5 shrink-0 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
                 />
                 <div>
                   <span className="block font-secondary text-sm font-bold text-primary-900">Email Delivery</span>
@@ -199,7 +199,7 @@ export default function AdminSettings() {
                   type="checkbox"
                   checked={deliveryMethods.directDownload}
                   onChange={(e) => setDeliveryMethods({ ...deliveryMethods, directDownload: e.target.checked })}
-                  className="h-5 w-5 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
+                  className="h-5 w-5 shrink-0 rounded border-primary-300 text-primary-900 focus:ring-primary-900"
                 />
                 <div>
                   <span className="block font-secondary text-sm font-bold text-primary-900">Direct Download (Website)</span>

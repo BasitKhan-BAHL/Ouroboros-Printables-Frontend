@@ -104,14 +104,14 @@ export default function LicenseManager() {
 
   return (
     <div className="mt-12">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-primary text-2xl font-bold text-primary-900">Manage Licenses</h2>
+          <h2 className="font-primary text-title-section text-primary-900">Manage Licenses</h2>
           <p className="mt-1 font-secondary text-primary-600">Add or modify licenses shown on the site</p>
         </div>
         <button
           onClick={handleAddNew}
-          className="rounded-lg bg-primary-900 px-4 py-2 font-secondary text-sm font-semibold text-white transition-all hover:bg-primary-800"
+          className="shrink-0 rounded-lg bg-primary-900 px-4 py-2 font-secondary text-sm font-semibold text-white transition-all hover:bg-primary-800"
         >
           Add New License
         </button>
@@ -130,14 +130,14 @@ export default function LicenseManager() {
           <div key={license._id} className="rounded-xl border border-primary-100 bg-white p-5 shadow-sm">
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="font-primary text-lg font-bold text-primary-900">{license.title}</h3>
+                <h3 className="font-primary text-title-card text-primary-900">{license.title}</h3>
                 <p className="font-secondary text-xs text-primary-500 uppercase tracking-wider">{license._id}</p>
               </div>
-              <div className="flex gap-2">
-                <button onClick={() => handleEdit(license)} className="text-primary-600 hover:text-primary-900">
+              <div className="-mr-2 -mt-2 flex">
+                <button onClick={() => handleEdit(license)} aria-label={`Edit ${license.title}`} className="p-2.5 text-primary-600 hover:text-primary-900">
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                 </button>
-                <button onClick={() => handleDelete(license._id)} className="text-red-500 hover:text-red-700">
+                <button onClick={() => handleDelete(license._id)} aria-label={`Delete ${license.title}`} className="p-2.5 text-red-500 hover:text-red-700">
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
                 </button>
               </div>
@@ -153,76 +153,76 @@ export default function LicenseManager() {
 
       {isFormOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-8 shadow-2xl">
-            <h3 className="mb-6 font-primary text-2xl font-bold text-primary-900">
+          <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-8">
+            <h3 className="mb-6 font-primary text-title-card text-primary-900">
               {editingLicense ? "Edit License" : "Add New License"}
             </h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1 block font-secondary text-sm font-bold text-primary-900">License ID (e.g. commercial)</label>
+                <label className="mb-1 block font-secondary text-sm font-medium text-primary-900">License ID (e.g. commercial)</label>
                 <input
                   type="text"
                   required
                   disabled={!!editingLicense}
                   value={formData.id}
                   onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                   placeholder="commercial"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block font-secondary text-sm font-bold text-primary-900">Title</label>
+                <label className="mb-1.5 block font-secondary text-sm font-medium text-primary-900">Title</label>
                 <input
                   type="text"
                   required
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                   placeholder="Commercial License"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block font-secondary text-sm font-bold text-primary-900">Description</label>
+                <label className="mb-1.5 block font-secondary text-sm font-medium text-primary-900">Description</label>
                 <textarea
                   required
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                   rows="2"
                   placeholder="For business and commercial projects"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="mb-1.5 block font-secondary text-sm font-bold text-primary-900">Price (€)</label>
+                  <label className="mb-1.5 block font-secondary text-sm font-medium text-primary-900">Price (€)</label>
                   <input
                     type="number"
                     step="0.01"
                     required
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) })}
-                    className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                    className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block font-secondary text-sm font-bold text-primary-900">Period</label>
+                  <label className="mb-1.5 block font-secondary text-sm font-medium text-primary-900">Period</label>
                   <input
                     type="text"
                     required
                     value={formData.period}
                     onChange={(e) => setFormData({ ...formData, period: e.target.value })}
-                    className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                    className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                     placeholder="one-time"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1.5 block font-secondary text-sm font-bold text-primary-900">Features (comma separated)</label>
+                <label className="mb-1.5 block font-secondary text-sm font-medium text-primary-900">Features (comma separated)</label>
                 <textarea
                   required
                   value={formData.features}
                   onChange={(e) => setFormData({ ...formData, features: e.target.value })}
-                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-sm text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
+                  className="w-full rounded-xl border border-primary-300 bg-white px-4 py-2.5 font-secondary text-primary-900 shadow-sm transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-900/5 focus:outline-none"
                   rows="3"
                   placeholder="Feature 1, Feature 2, Feature 3"
                 />

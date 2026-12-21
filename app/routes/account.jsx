@@ -146,15 +146,15 @@ function OtpScreen({ email, onSuccess, onBack }) {
       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-primary-900">
         <MailIcon />
       </div>
-      <h1 className="mt-6 font-primary text-3xl font-bold text-primary-900">Check your email</h1>
+      <h1 className="mt-6 font-primary text-title-page text-primary-900">Check your email</h1>
       <p className="mt-2 text-center font-secondary text-primary-600">
-        We sent a 6-digit code to <strong className="text-primary-900">{email}</strong>.
+        We sent a 6-digit code to <strong className="text-primary-900 wrap-anywhere">{email}</strong>.
         <br />Enter it below to verify your account.
       </p>
 
-      <div className="mt-8 w-full rounded-xl border border-primary-200 bg-white p-8 shadow-sm">
+      <div className="mt-8 w-full rounded-xl border border-primary-200 bg-white p-5 shadow-sm sm:p-8">
         {/* Digit inputs */}
-        <div className="flex justify-center gap-3" onPaste={handlePaste}>
+        <div className="flex justify-center gap-2 sm:gap-3" onPaste={handlePaste}>
           {digits.map((d, i) => (
             <input
               key={i}
@@ -167,7 +167,7 @@ function OtpScreen({ email, onSuccess, onBack }) {
               autoFocus={i === 0}
               onChange={(e) => handleDigitChange(i, e.target.value)}
               onKeyDown={(e) => handleKeyDown(i, e)}
-              className={`h-14 w-12 rounded-xl border-2 text-center font-primary text-2xl font-bold text-primary-900 outline-none transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-200 ${error ? "border-red-400 bg-red-50" : d ? "border-primary-400 bg-primary-50" : "border-primary-200 bg-white"
+              className={`h-14 w-full min-w-0 max-w-12 rounded-xl border-2 text-center font-primary text-title-section text-primary-900 outline-none transition-all focus:border-primary-900 focus:ring-2 focus:ring-primary-200 ${error ? "border-red-400 bg-red-50" : d ? "border-primary-400 bg-primary-50" : "border-primary-200 bg-white"
                 }`}
             />
           ))}
@@ -260,7 +260,7 @@ function CompleteProfileScreen({ onComplete }) {
       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-primary-900 shadow-sm">
         <UserIcon />
       </div>
-      <h1 className="mt-6 font-primary text-3xl font-bold text-primary-900 text-center">Complete Your Profile</h1>
+      <h1 className="mt-6 font-primary text-title-page text-primary-900 text-center">Complete Your Profile</h1>
       <p className="mt-2 text-center font-secondary text-primary-600">
         Please provide your business and contact details to proceed.
       </p>
@@ -275,7 +275,7 @@ function CompleteProfileScreen({ onComplete }) {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="block font-secondary text-xs font-bold uppercase tracking-wider text-primary-500">Business Name</label>
+              <label className="block font-secondary text-sm font-medium text-primary-900">Business Name</label>
               <input
                 type="text"
                 required
@@ -286,7 +286,7 @@ function CompleteProfileScreen({ onComplete }) {
               />
             </div>
             <div>
-              <label className="block font-secondary text-xs font-bold uppercase tracking-wider text-primary-500">Nature of Business</label>
+              <label className="block font-secondary text-sm font-medium text-primary-900">Nature of Business</label>
               <input
                 type="text"
                 required
@@ -299,7 +299,7 @@ function CompleteProfileScreen({ onComplete }) {
           </div>
 
           <div>
-            <label className="block font-secondary text-xs font-bold uppercase tracking-wider text-primary-500">Social Link (Insta/Web/FB/TikTok)</label>
+            <label className="block font-secondary text-sm font-medium text-primary-900">Social Link (Insta/Web/FB/TikTok)</label>
             <input
               type="text"
               required
@@ -311,7 +311,7 @@ function CompleteProfileScreen({ onComplete }) {
           </div>
 
           <div>
-            <label className="block font-secondary text-xs font-bold uppercase tracking-wider text-primary-500">Location of Operation</label>
+            <label className="block font-secondary text-sm font-medium text-primary-900">Location of Operation</label>
             <input
               type="text"
               required
@@ -323,7 +323,7 @@ function CompleteProfileScreen({ onComplete }) {
           </div>
 
           <div>
-            <label className="block font-secondary text-xs font-bold uppercase tracking-wider text-primary-500">Phone Number</label>
+            <label className="block font-secondary text-sm font-medium text-primary-900">Phone Number</label>
             <PhoneInput
               international
               defaultCountry="US"
@@ -496,7 +496,7 @@ export default function Account() {
       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-primary-900">
         <UserIcon />
       </div>
-      <h1 className="mt-6 font-primary text-3xl font-bold text-primary-900">Your Account</h1>
+      <h1 className="mt-6 font-primary text-title-page text-primary-900">Your Account</h1>
       <p className="mt-2 text-center font-secondary text-primary-600">
         Sign in or create an account to manage licenses and subscriptions
       </p>

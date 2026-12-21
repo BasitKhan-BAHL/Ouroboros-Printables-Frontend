@@ -38,7 +38,7 @@ export default function Shop() {
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
       <div className="mb-10">
-        <h1 className="font-primary text-3xl font-bold text-primary-900">All Categories</h1>
+        <h1 className="font-primary text-title-page text-primary-900">All Categories</h1>
         <p className="mt-2 font-secondary text-primary-600">Browse our collection of premium digital products</p>
       </div>
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -68,7 +68,7 @@ export default function Shop() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <h2 className="mt-4 font-primary font-semibold text-primary-900">{cat.title}</h2>
+              <h2 className="mt-4 font-primary text-title-item text-primary-900">{cat.title}</h2>
               <p className="mt-1 font-secondary text-sm text-primary-600">{cat.description}</p>
               <span className="mt-3 inline-flex items-center gap-1 font-secondary text-sm font-medium text-secondary-600">
                 Browse collection

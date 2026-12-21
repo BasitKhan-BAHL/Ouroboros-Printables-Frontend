@@ -16,7 +16,7 @@ const policies = [
       <div className="space-y-4 font-secondary text-primary-800">
         <p>We collect necessary information such as name, email, and billing details to process orders. We do not sell your data to third parties for marketing.</p>
         <p>We use cookies to maintain functionality and analyze site usage. You have the right to access, correct, or delete your personal data by contacting support.</p>
-        <p className="text-sm">For Lemon Squeezy's privacy practices, please refer to their official documentation as our payment processor.</p>
+        <p>For Lemon Squeezy's privacy practices, please refer to their official documentation as our payment processor.</p>
       </div>
     ),
   },
@@ -46,7 +46,7 @@ const policies = [
     content: (
       <div className="space-y-6 font-secondary text-primary-800">
         <div>
-          <h4 className="font-bold text-primary-900 uppercase text-xs tracking-wider mb-2">1. Commercial Use License</h4>
+          <h4 className="font-primary text-title-item text-primary-900 mb-2">1. Commercial Use License</h4>
           <ul className="list-disc pl-5 space-y-1">
             <li>Permits printing and selling physical items to end customers (retail).</li>
             <li>You may add your own business name or logo to the printed product.</li>
@@ -54,7 +54,7 @@ const policies = [
           </ul>
         </div>
         <div>
-          <h4 className="font-bold text-primary-900 uppercase text-xs tracking-wider mb-2">2. Extended Commercial Use License</h4>
+          <h4 className="font-primary text-title-item text-primary-900 mb-2">2. Extended Commercial Use License</h4>
           <ul className="list-disc pl-5 space-y-1">
             <li>Permits selling physical items to both business and non-business customers.</li>
             <li>You may add your own business name or logo to the printed product.</li>
@@ -63,7 +63,7 @@ const policies = [
         </div>
         <div className="border-t border-primary-100 pt-4">
           <p><span className="font-bold">License Duration:</span> All licenses are valid for one (1) month from purchase. Continued use requires renewal.</p>
-          <p className="mt-2 text-sm italic">Licenses are non-transferable and all rights not expressly granted remain reserved by Ouroboros.</p>
+          <p className="mt-2 italic">Licenses are non-transferable and all rights not expressly granted remain reserved by Ouroboros.</p>
         </div>
       </div>
     ),
@@ -88,14 +88,14 @@ const policies = [
     content: (
       <div className="space-y-4 font-secondary text-primary-800">
         <div>
-          <h4 className="font-bold text-primary-900 mb-1">About Lemon Squeezy</h4>
+          <h4 className="font-primary text-title-item text-primary-900 mb-1">About Lemon Squeezy</h4>
           <p>Lemon Squeezy acts as our authorized reseller and payment processor. They handle secure transactions, tax collection, and compliance.</p>
         </div>
         <div>
-          <h4 className="font-bold text-primary-900 mb-1">Refunds</h4>
+          <h4 className="font-primary text-title-item text-primary-900 mb-1">Refunds</h4>
           <p>Due to the nature of digital products, all sales are generally final. Refunds may be granted only if a file contains a persistent technical fault that cannot be resolved by our support team.</p>
         </div>
-        <p className="text-sm italic">Files are available for download immediately after successful payment.</p>
+        <p className="italic">Files are available for download immediately after successful payment.</p>
       </div>
     ),
   },
@@ -106,14 +106,14 @@ const policies = [
     content: (
       <div className="space-y-4 font-secondary text-primary-800">
         <p>Digital files remain the property of Ouroboros. You are granted a limited, non-exclusive, non-transferable monthly license.</p>
-        <h4 className="font-bold text-primary-900">Prohibited Actions:</h4>
-        <ul className="list-disc pl-5 space-y-1 text-sm">
+        <h4 className="font-primary text-title-item text-primary-900">Prohibited Actions:</h4>
+        <ul className="list-disc pl-5 space-y-1">
           <li>Reselling, sharing, or sublicensing the digital file.</li>
           <li>Uploading to marketplaces or cloud storage.</li>
           <li>Removing copyright notices or watermarks.</li>
           <li>Allowing others to extract the digital file from your product.</li>
         </ul>
-        <p className="bg-red-50 p-2 text-xs text-red-700 border border-red-100 rounded">Violations may result in immediate revocation of rights and legal action.</p>
+        <p className="bg-red-50 p-2 text-sm text-red-700 border border-red-100 rounded">Violations may result in immediate revocation of rights and legal action.</p>
       </div>
     ),
   },
@@ -140,8 +140,8 @@ export default function Policies() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8">
-      <h1 className="text-center font-primary text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-primary-900">Policies & Updates</h1>
-      <p className="mt-2 text-center font-secondary text-sm md:text-base text-primary-600">
+      <h1 className="text-center font-primary text-title-page text-primary-900">Policies & Updates</h1>
+      <p className="mt-2 text-center font-secondary text-primary-600">
         Important information about our policies and recent updates
       </p>
       <div className="mt-10 space-y-3">
@@ -155,13 +155,13 @@ export default function Policies() {
               <button
                 type="button"
                 onClick={() => setOpenId((current) => (current === item.id ? null : item.id))}
-                className="flex w-full items-center justify-between px-4 sm:px-6 py-4 text-left font-secondary text-base md:text-lg font-semibold text-primary-900 hover:bg-primary-50 transition"
+                className="flex w-full items-center justify-between px-4 sm:px-6 py-4 text-left font-primary text-title-card text-primary-900 hover:bg-primary-50 transition"
               >
                 <span>{item.title}</span>
                 <span className="text-primary-600">{isOpen ? <ChevronUp /> : <ChevronDown />}</span>
               </button>
               {isOpen && (
-                <div className="border-t border-primary-100 px-4 sm:px-6 py-4 text-sm sm:text-base">
+                <div className="border-t border-primary-100 px-4 sm:px-6 py-4">
                   {item.content}
                 </div>
               )}

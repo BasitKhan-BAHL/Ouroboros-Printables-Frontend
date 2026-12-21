@@ -7,14 +7,15 @@ function Modal({ isOpen, onClose, title, children }) {
   if (!isOpen) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl max-h-[90vh] overflow-y-auto relative">
+      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl max-h-[90dvh] overflow-y-auto relative">
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 text-primary-400 hover:text-primary-900"
+          aria-label="Close"
+          className="absolute right-2 top-2 p-2.5 text-primary-400 hover:text-primary-900"
         >
           ✕
         </button>
-        <h2 className="mb-6 font-primary text-xl font-bold text-primary-900">{title}</h2>
+        <h2 className="mb-6 font-primary text-title-card text-primary-900">{title}</h2>
         {children}
       </div>
     </div>
@@ -204,7 +205,7 @@ export default function AdminProducts() {
   return (
     <div>
       <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <h2 className="font-primary text-xl font-bold text-primary-900">Products</h2>
+        <h2 className="font-primary text-title-section text-primary-900">Products</h2>
 
         <div className="flex flex-1 flex-col gap-3 md:max-w-xl md:flex-row md:items-center">
           <div className="relative flex-1">
@@ -213,9 +214,9 @@ export default function AdminProducts() {
               placeholder="Search products..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-lg border border-primary-200 bg-white px-4 py-2 pl-9 font-secondary text-sm text-primary-900 focus:border-primary-400 focus:outline-none"
+              className="w-full rounded-lg border border-primary-200 bg-white px-4 py-2 pl-9 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
             />
-            <span className="absolute left-3 top-2.5 text-primary-400">
+            <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-primary-400">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
@@ -225,7 +226,7 @@ export default function AdminProducts() {
           <select
             value={activeCategory}
             onChange={(e) => setActiveCategory(e.target.value)}
-            className="rounded-lg border border-primary-200 bg-white px-3 py-2 font-secondary text-sm text-primary-900 focus:border-primary-400 focus:outline-none"
+            className="rounded-lg border border-primary-200 bg-white px-3 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
           >
             <option value="">All Categories</option>
             {categories.map((c) => (
@@ -248,21 +249,21 @@ export default function AdminProducts() {
         <div className="text-primary-600 font-secondary">Loading products...</div>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-primary-200 bg-white shadow-sm">
-          <table className="w-full text-left font-secondary text-sm text-primary-900">
-            <thead className="bg-primary-50">
+          <table className="block w-full text-left font-secondary text-sm text-primary-900 md:table">
+            <thead className="hidden bg-primary-50 md:table-header-group">
               <tr>
-                <th className="px-6 py-4 font-semibold text-primary-900">Product</th>
-                <th className="px-6 py-4 font-semibold text-primary-900">Category</th>
-                <th className="px-6 py-4 font-semibold text-primary-900">Price ({currency})</th>
-                <th className="px-6 py-4 text-right font-semibold text-primary-900">Actions</th>
+                <th className="px-4 py-3 font-semibold whitespace-nowrap text-primary-900 xl:px-6 xl:py-4">Product</th>
+                <th className="px-4 py-3 font-semibold whitespace-nowrap text-primary-900 xl:px-6 xl:py-4">Category</th>
+                <th className="px-4 py-3 font-semibold whitespace-nowrap text-primary-900 xl:px-6 xl:py-4">Price ({currency})</th>
+                <th className="px-4 py-3 text-right font-semibold text-primary-900 xl:px-6 xl:py-4">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-primary-100">
+            <tbody className="block divide-y divide-primary-100 md:table-row-group">
               {visibleProducts.map((prod) => {
                 const prodId = prod._id || prod.id;
                 return (
-                  <tr key={prodId} className="hover:bg-primary-50/50">
-                    <td className="px-6 py-4">
+                  <tr key={prodId} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 hover:bg-primary-50/50 md:table-row">
+                    <td className="w-full md:w-auto md:px-4 md:py-3 xl:px-6 xl:py-4">
                       <div className="flex items-center gap-3">
                         <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-primary-50 border border-primary-200 shadow-sm">
                           {prod.image ? (
@@ -275,19 +276,19 @@ export default function AdminProducts() {
                             />
                           )}
                         </div>
-                        <div className="flex flex-col">
-                          <p className="font-bold text-primary-900">{prod.title}</p>
-                          <p className="text-primary-500 text-xs truncate max-w-[200px]">{prod.description}</p>
+                        <div className="flex min-w-0 flex-col">
+                          <p className="font-semibold text-primary-900">{prod.title}</p>
+                          <p className="text-primary-500 text-xs truncate md:max-w-[200px]">{prod.description}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-primary-600">
+                    <td className="text-primary-600 md:px-4 md:py-3 xl:px-6 xl:py-4">
                       <span className="inline-block rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-semibold text-primary-700">
                         {getCategoryName(prod.categoryId)}
                       </span>
                     </td>
-                    <td className="px-6 py-4 font-medium">{formatPrice(prod.price, currency)}</td>
-                    <td className="px-6 py-4 text-right">
+                    <td className="font-medium md:px-4 md:py-3 xl:px-6 xl:py-4">{formatPrice(prod.price, currency)}</td>
+                    <td className="-mr-2 ml-auto text-right whitespace-nowrap md:px-4 md:py-3 xl:px-6 xl:py-4">
                       {deletingIds.has(prodId) ? (
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-400 animate-pulse uppercase tracking-wider">
                           <svg className="animate-spin h-3 w-3" viewBox="0 0 24 24">
@@ -298,8 +299,8 @@ export default function AdminProducts() {
                         </span>
                       ) : (
                         <>
-                          <button onClick={() => openEditModal(prod)} className="text-secondary-600 hover:text-secondary-800 mr-4 font-medium transition-colors">Edit</button>
-                          <button onClick={() => handleDelete(prodId)} className="text-red-500 hover:text-red-700 font-medium transition-colors">Delete</button>
+                          <button onClick={() => openEditModal(prod)} className="px-2 py-2.5 font-medium text-secondary-600 transition-colors hover:text-secondary-800">Edit</button>
+                          <button onClick={() => handleDelete(prodId)} className="px-2 py-2.5 font-medium text-red-500 transition-colors hover:text-red-700">Delete</button>
                         </>
                       )}
                     </td>
@@ -307,8 +308,8 @@ export default function AdminProducts() {
                 );
               })}
               {visibleProducts.length === 0 && (
-                <tr>
-                  <td colSpan="4" className="px-6 py-8 text-center text-primary-500">No products found.</td>
+                <tr className="block md:table-row">
+                  <td colSpan="4" className="block px-6 md:table-cell py-8 text-center text-primary-500">No products found.</td>
                 </tr>
               )}
             </tbody>
@@ -369,7 +370,7 @@ export default function AdminProducts() {
           </div>
 
           <div>
-            <label className="my-2 block text-xs font-bold uppercase tracking-wider text-primary-500">Digital Product File</label>
+            <label className="my-2 block text-sm font-medium text-primary-900">Digital Product File</label>
             <div className={`relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed transition-all ${fileName ? 'border-secondary-300 bg-secondary-50/30' : 'border-primary-200 hover:border-primary-400 bg-slate-50'}`}>
               <input
                 type="file"
@@ -430,7 +431,7 @@ export default function AdminProducts() {
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-primary-500">Product Preview Image</label>
+            <label className="mb-2 block text-sm font-medium text-primary-900">Product Preview Image</label>
             <div className="group relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-primary-200 bg-slate-50 transition-all hover:border-primary-400">
               {image ? (
                 <>

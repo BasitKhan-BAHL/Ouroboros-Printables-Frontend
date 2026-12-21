@@ -126,7 +126,7 @@ function ProfileAvatar({ user }) {
           }}
         />
       ) : (
-        <span className="font-primary text-xl md:text-2xl lg:text-3xl font-bold uppercase">
+        <span className="font-primary text-title-section uppercase">
           {user.name?.[0] || "?"}
         </span>
       )}
@@ -202,7 +202,7 @@ function OrderRow({ order }) {
           <table className="w-full mb-4">
             <thead>
               <tr className="border-b border-primary-200">
-                <th className="pb-2 text-left font-secondary text-xs uppercase tracking-wide text-primary-400">Item</th>
+                <th className="pb-2 pr-3 text-left font-secondary text-xs uppercase tracking-wide text-primary-400">Item</th>
                 <th className="pb-2 text-center font-secondary text-xs uppercase tracking-wide text-primary-400">Qty</th>
                 <th className="pb-2 text-right font-secondary text-xs uppercase tracking-wide text-primary-400">Price</th>
               </tr>
@@ -210,9 +210,9 @@ function OrderRow({ order }) {
             <tbody>
               {order.items?.map((item, i) => (
                 <tr key={i} className="border-b border-primary-100 last:border-0">
-                  <td className="py-2 font-secondary text-sm text-primary-900">{item.title}</td>
+                  <td className="py-2 pr-3 font-secondary text-sm text-primary-900">{item.title}</td>
                   <td className="py-2 text-center font-secondary text-sm text-primary-600">{item.quantity}</td>
-                  <td className="py-2 text-right font-secondary text-sm text-primary-600">{formatPrice(item.price * item.quantity, currency)}</td>
+                  <td className="py-2 pl-3 text-right font-secondary text-sm text-primary-600">{formatPrice(item.price * item.quantity, currency)}</td>
                 </tr>
               ))}
             </tbody>
@@ -224,9 +224,9 @@ function OrderRow({ order }) {
                 type="button"
                 onClick={() => handleDownload(item.productId, item.title, item.fileName)}
                 disabled={downloading === item.productId}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-secondary-200 bg-white px-4 py-2 font-secondary text-xs font-medium text-secondary-700 shadow-sm hover:bg-secondary-50 transition disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-secondary-200 bg-white px-4 py-2 text-left font-secondary text-xs font-medium text-secondary-700 shadow-sm hover:bg-secondary-50 transition disabled:opacity-50"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="shrink-0" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4" />
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
@@ -311,7 +311,7 @@ function OrderHistory() {
   }
 
   return (
-    <div className="max-h-[520px] overflow-y-auto pr-1 space-y-3 custom-scrollbar">
+    <div className="space-y-3 pb-1 md:max-h-[520px] md:overflow-y-auto md:pr-1 custom-scrollbar">
       {orders.map((order) => (
         <OrderRow key={order._id} order={order} />
       ))}
@@ -348,8 +348,8 @@ export default function Profile() {
       <div className="flex items-center gap-4 sm:gap-6">
         <ProfileAvatar user={user} />
         <div className="min-w-0">
-          <h1 className="font-primary text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-primary-900 truncate">Welcome, {user.name}</h1>
-          <p className="font-secondary text-sm md:text-base text-primary-600 truncate">{user.email}</p>
+          <h1 className="font-primary text-title-page text-primary-900 wrap-anywhere">Welcome, {user.name}</h1>
+          <p className="font-secondary text-primary-600 wrap-anywhere">{user.email}</p>
           {user.isVerified === false && (
             <span className="mt-1 inline-flex items-center rounded-full bg-amber-100 border border-amber-200 px-2.5 py-0.5 font-secondary text-xs text-amber-700">
               Email not verified
@@ -361,14 +361,14 @@ export default function Profile() {
       {/* Subscription + Settings cards */}
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
-          <h2 className="font-primary text-lg md:text-xl font-bold tracking-tight text-primary-900">Active Subscription</h2>
+          <h2 className="font-primary text-title-card text-primary-900">Active Subscription</h2>
           <div className="mt-4">
             <p className="font-secondary text-sm text-primary-500">Current License</p>
             <p className="font-primary font-medium text-primary-900 capitalize">{user.license === "free" ? "Free" : `${user.license} License`}</p>
             <div className="mt-6">
               <Link
                 to="/licenses?redirect=/profile"
-                className="rounded-lg bg-primary-900 px-4 py-2 font-secondary text-sm font-medium text-white transition hover:bg-primary-800"
+                className="inline-block rounded-lg bg-primary-900 px-4 py-2 font-secondary text-sm font-medium text-white transition hover:bg-primary-800"
               >
                 Update License
               </Link>
@@ -377,7 +377,7 @@ export default function Profile() {
         </div>
 
         <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
-          <h2 className="font-primary text-lg md:text-xl font-bold tracking-tight text-primary-900">Account Settings</h2>
+          <h2 className="font-primary text-title-card text-primary-900">Account Settings</h2>
           <div className="mt-4">
             <button
               id="btn-logout"
@@ -393,8 +393,8 @@ export default function Profile() {
       {/* ── Order History ── */}
       <div className="mt-12">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-primary text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-primary-900">Order History</h2>
-          <Link to="/shop" className="font-secondary text-sm text-primary-600 hover:text-primary-900 transition underline underline-offset-2">
+          <h2 className="font-primary text-title-section text-primary-900">Order History</h2>
+          <Link to="/shop" className="py-1 font-secondary text-sm text-primary-600 hover:text-primary-900 transition underline underline-offset-2">
             Shop more →
           </Link>
         </div>
