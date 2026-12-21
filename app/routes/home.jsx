@@ -50,7 +50,7 @@ function ValuePropositionVisual() {
             WE GET:
           </h3>
           <div className="mt-10 sm:mt-16 flex items-center justify-center">
-            <span className="font-primary text-title-hero text-[#f1ab44] drop-shadow-sm">
+            <span className="font-primary text-hero-title text-[#f1ab44] drop-shadow-sm">
               {currency}
             </span>
           </div>
@@ -125,7 +125,7 @@ function TradeVisual() {
       {/* Top Title Box */}
       <div className="mb-6 flex justify-center">
         <div className="rounded-xl border-2 border-[#071326] bg-white px-8 py-3 shadow-sm">
-          <h2 className="font-primary text-title-feature text-[#071326]">
+          <h2 className="font-primary text-hero-poster text-[#071326]">
             WHAT YOU GET <span className="font-normal text-slate-400 italic">vs.</span> WHAT WE GET
           </h2>
         </div>
@@ -133,9 +133,9 @@ function TradeVisual() {
 
       <div className="relative flex flex-col lg:flex-row items-stretch justify-center gap-4 lg:gap-0">
         {/* Left Container: WHAT YOU GET */}
-        <div className="flex-1 rounded-3xl border-2 border-[#071326] bg-white p-6 sm:p-8 lg:px-5 shadow-xl">
+        <div className="flex-1 rounded-3xl border-2 border-[#071326] bg-white p-6 sm:p-8 shadow-xl">
           <div className="mb-5 flex justify-center">
-            <span className="rounded-lg bg-[#071326] px-4 py-1.5 font-primary text-base font-bold tracking-widest text-white">
+            <span className="rounded-lg bg-[#071326] px-4 py-1.5 font-primary text-hero-label font-bold tracking-widest text-white">
               WHAT YOU GET
             </span>
           </div>
@@ -145,9 +145,9 @@ function TradeVisual() {
             <div className="flex flex-col items-center gap-2">
               <div className="relative flex h-16 w-12 flex-col items-center rounded-lg border-2 border-[#071326] bg-white shadow-sm ring-offset-2">
                 <div className="absolute right-0 top-0 h-4 w-4 border-b-2 border-l-2 border-[#071326] bg-slate-50" />
-                <div className="mt-5 h-1 w-8 bg-[#071326]/10" />
+                <div className="mt-6 h-1 w-8 bg-[#071326]/10" />
                 <div className="mt-1 h-1 w-8 bg-[#071326]/10" />
-                <div className="mt-auto flex w-full justify-center bg-[#071326] text-base font-black text-white">PDF</div>
+                <div className="mt-auto flex w-full justify-center bg-[#071326] py-1 text-[8px] leading-none font-black text-white">PDF</div>
               </div>
             </div>
 
@@ -185,13 +185,13 @@ function TradeVisual() {
               <div className="relative flex h-14 w-16 flex-col sm:w-20 items-center justify-center rounded-lg border-2 border-[#071326] bg-green-50 shadow-sm transition-transform hover:scale-110">
                 <div className="absolute -top-1 left-1 h-full w-full rounded-lg border-2 border-[#071326] bg-white" />
                 <div className="z-10 flex h-6 w-10 items-center justify-center rounded-full border-2 border-green-600 bg-green-100 font-black text-green-700">
-                  <span className="text-base">{currency}</span>
+                  <span className="text-[12px]">{currency}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <p className="mt-8 text-center font-primary text-title-card text-balance text-[#071326]">
+          <p className="mt-8 text-center font-primary text-hero-caption text-balance text-[#071326]">
             Get a PDF, create unlimited,<br className="hidden sm:inline" /> high-profit hardcopies forever.
           </p>
         </div>
@@ -199,18 +199,18 @@ function TradeVisual() {
         {/* Trade Divider */}
         <div className="z-20 flex flex-col items-center justify-center lg:-mx-4">
           <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#071326] bg-white p-3 shadow-lg lg:rotate-0">
-            <span className="text-base font-black uppercase text-[#071326]">THE</span>
+            <span className="text-[10px] font-black uppercase text-[#071326]">THE</span>
             <svg className="h-8 w-8 text-[#071326]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
               <path d="M13 5l7 7-7 7M5 5l7 7-7 7" />
             </svg>
-            <span className="text-base font-black uppercase text-[#071326]">TRADE</span>
+            <span className="text-[10px] font-black uppercase text-[#071326]">TRADE</span>
           </div>
         </div>
 
         {/* Right Container: WHAT WE GET */}
-        <div className="lg:w-2/5 rounded-3xl border-2 border-[#071326] bg-white p-6 sm:p-8 lg:px-5 shadow-xl">
+        <div className="lg:w-1/3 rounded-3xl border-2 border-[#071326] bg-white p-6 sm:p-8 shadow-xl">
            <div className="mb-5 flex justify-center">
-            <span className="rounded-lg bg-[#071326] px-4 py-1.5 font-primary text-base font-bold tracking-widest text-white">
+            <span className="rounded-lg bg-[#071326] px-4 py-1.5 font-primary text-hero-label font-bold tracking-widest text-white">
               WHAT WE GET
             </span>
           </div>
@@ -221,19 +221,19 @@ function TradeVisual() {
                 {/* Hand (Simplified) */}
                 <div className="absolute -top-8 flex flex-col items-center animate-bounce duration-1000">
                    <div className="h-6 w-4 rounded-full border-2 border-[#071326] bg-orange-100" />
-                   <div className="mt-2 h-7 w-7 rounded-full border-2 border-amber-500 bg-amber-100 flex items-center justify-center text-amber-600 font-black text-base">
+                   <div className="mt-2 h-6 w-6 rounded-full border-2 border-amber-500 bg-amber-100 flex items-center justify-center text-amber-600 font-black text-[12px]">
                     {currency}1
                    </div>
                 </div>
                 {/* Collection Box */}
-                <div className="mt-4 relative h-16 w-32 rounded-lg border-2 border-[#071326] bg-slate-50 shadow-inner">
+                <div className="mt-4 relative h-16 w-24 rounded-lg border-2 border-[#071326] bg-slate-50 shadow-inner">
                    <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-[#071326]" />
-                   <div className="mt-3 text-center text-base font-bold text-slate-400 opacity-30">OUROBOROS</div>
+                   <div className="mt-4 text-center text-[10px] font-bold text-slate-400 opacity-30">OUROBOROS</div>
                 </div>
              </div>
           </div>
 
-          <p className="mt-8 text-center font-primary text-title-card text-balance text-[#071326]">
+          <p className="mt-8 text-center font-primary text-hero-caption text-balance text-[#071326]">
             We receive a small,<br className="hidden sm:inline" /> one-time payment.
           </p>
         </div>
@@ -368,26 +368,26 @@ export default function Home() {
         <div className="grid grid-cols-1 xl:grid-cols-[2fr_3fr] gap-12 xl:gap-8 items-center text-center xl:text-left">
           {/* Hero Content */}
           <div className="flex flex-col">
-            <h1 className="font-primary text-title-hero text-primary-900">
+            <h1 className="font-primary text-hero-title text-primary-900">
               Premium Digital < br /> Products
             </h1>
-            <p className="mt-text font-secondary text-title-card italic font-semibold text-slate-800">
+            <p className="mt-text font-secondary text-hero-lead italic font-semibold text-slate-800">
               One stop shop for printers
             </p>
-            <p className="mx-auto xl:mx-0 mt-4 max-w-xl font-secondary text-primary-600">
+            <p className="mx-auto xl:mx-0 mt-4 max-w-xl font-secondary text-hero-body text-primary-600">
               Instant delivery. Quality guaranteed. Literature, education, stationary, and unique digital assets to help you succeed.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center xl:justify-start gap-3 sm:gap-4">
               <Link
                 to="/shop"
-                className="inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary-900 px-5 py-3 sm:flex-none sm:px-6 font-secondary font-medium text-white transition hover:bg-primary-800"
+                className="inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary-900 px-5 py-3 sm:flex-none sm:px-6 font-secondary text-hero-button font-medium text-white transition hover:bg-primary-800"
               >
                 Browse Products
                 <ArrowRight />
               </Link>
               <Link
                 to="/about"
-                className="inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary-200 px-5 py-3 sm:flex-none sm:px-6 font-secondary font-medium text-primary-900 transition hover:bg-primary-300"
+                className="inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary-200 px-5 py-3 sm:flex-none sm:px-6 font-secondary text-hero-button font-medium text-primary-900 transition hover:bg-primary-300"
               >
                 Learn more
               </Link>
