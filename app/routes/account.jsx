@@ -175,14 +175,14 @@ function OtpScreen({ email, onSuccess, onBack }) {
 
         {/* Error */}
         {error && (
-          <div className="mt-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 font-secondary text-base text-red-600 text-center">
+          <div className="mt-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 font-secondary text-detail text-red-600 text-center">
             {error}
           </div>
         )}
 
         {/* Resend success */}
         {resendMsg && !error && (
-          <div className="mt-4 rounded-lg bg-green-50 border border-green-200 px-4 py-3 font-secondary text-base text-green-700 text-center">
+          <div className="mt-4 rounded-lg bg-green-50 border border-green-200 px-4 py-3 font-secondary text-detail text-green-700 text-center">
             {resendMsg}
           </div>
         )}
@@ -192,7 +192,7 @@ function OtpScreen({ email, onSuccess, onBack }) {
           type="button"
           onClick={handleVerify}
           disabled={loading || digits.join("").length < OTP_LENGTH}
-          className="mt-6 w-full flex justify-center items-center gap-2 rounded-lg bg-primary-900 py-3 font-secondary font-medium text-white hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
+          className="mt-6 w-full flex justify-center items-center gap-2 rounded-lg bg-primary-900 py-3 font-secondary font-semibold text-white hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
         >
           {loading && <Spinner />}
           {loading ? "Verifying…" : "Verify & Create Account"}
@@ -201,7 +201,7 @@ function OtpScreen({ email, onSuccess, onBack }) {
         {/* Resend + Back */}
         <div className="mt-5 flex flex-col items-center gap-2 text-center">
           {countdown > 0 ? (
-            <p className="font-secondary text-base text-primary-500">
+            <p className="font-secondary text-detail text-primary-500">
               Resend code in <span className="font-semibold text-primary-700">{countdown}s</span>
             </p>
           ) : (
@@ -209,7 +209,7 @@ function OtpScreen({ email, onSuccess, onBack }) {
               type="button"
               onClick={handleResend}
               disabled={resendLoading}
-              className="font-secondary text-base font-medium text-primary-700 hover:text-primary-900 underline underline-offset-2 disabled:opacity-60"
+              className="font-secondary text-detail font-semibold text-primary-700 hover:text-primary-900 underline underline-offset-2 disabled:opacity-60"
             >
               {resendLoading ? "Sending…" : "Resend code"}
             </button>
@@ -217,7 +217,7 @@ function OtpScreen({ email, onSuccess, onBack }) {
           <button
             type="button"
             onClick={onBack}
-            className="font-secondary text-base text-primary-500 hover:text-primary-800 transition"
+            className="font-secondary text-detail text-primary-500 hover:text-primary-800 transition"
           >
             ← Back to sign up
           </button>
@@ -267,15 +267,15 @@ function CompleteProfileScreen({ onComplete }) {
 
       <div className="mt-8 w-full rounded-xl border border-primary-200 bg-white p-6 sm:p-8 shadow-sm">
         {error && (
-          <div className="mb-6 rounded-lg bg-red-50 border border-red-200 px-4 py-3 font-secondary text-base text-red-600">
+          <div className="mb-6 rounded-lg bg-red-50 border border-red-200 px-4 py-3 font-secondary text-detail text-red-600">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <label className="block font-secondary text-base font-medium text-primary-900">Business Name</label>
+              <label className="block font-secondary text-detail font-semibold text-primary-900">Business Name</label>
               <input
                 type="text"
                 required
@@ -286,7 +286,7 @@ function CompleteProfileScreen({ onComplete }) {
               />
             </div>
             <div>
-              <label className="block font-secondary text-base font-medium text-primary-900">Nature of Business</label>
+              <label className="block font-secondary text-detail font-semibold text-primary-900">Nature of Business</label>
               <input
                 type="text"
                 required
@@ -299,7 +299,7 @@ function CompleteProfileScreen({ onComplete }) {
           </div>
 
           <div>
-            <label className="block font-secondary text-base font-medium text-primary-900">Social Link (Insta/Web/FB/TikTok)</label>
+            <label className="block font-secondary text-detail font-semibold text-primary-900">Social Link (Insta/Web/FB/TikTok)</label>
             <input
               type="text"
               required
@@ -311,7 +311,7 @@ function CompleteProfileScreen({ onComplete }) {
           </div>
 
           <div>
-            <label className="block font-secondary text-base font-medium text-primary-900">Location of Operation</label>
+            <label className="block font-secondary text-detail font-semibold text-primary-900">Location of Operation</label>
             <input
               type="text"
               required
@@ -323,7 +323,7 @@ function CompleteProfileScreen({ onComplete }) {
           </div>
 
           <div>
-            <label className="block font-secondary text-base font-medium text-primary-900">Phone Number</label>
+            <label className="block font-secondary text-detail font-semibold text-primary-900">Phone Number</label>
             <PhoneInput
               international
               defaultCountry="US"
@@ -346,11 +346,11 @@ function CompleteProfileScreen({ onComplete }) {
         </form>
 
         <div className="mt-6 flex flex-col items-center border-t border-primary-100 pt-6">
-          <p className="font-secondary text-base text-primary-500">Not your account? Or want to sign in later?</p>
+          <p className="font-secondary text-detail text-primary-500">Not your account? Or want to sign in later?</p>
           <button
             type="button"
             onClick={logout}
-            className="mt-2 font-secondary text-base font-bold text-primary-900 hover:text-primary-700 underline underline-offset-4"
+            className="mt-2 font-secondary text-detail font-bold text-primary-900 hover:text-primary-700 underline underline-offset-4"
           >
             Sign out and exit
           </button>
@@ -508,7 +508,7 @@ export default function Account() {
           type="button"
           disabled={googleLoading}
           onClick={handleGoogleSignIn}
-          className="flex w-full items-center justify-center gap-3 rounded-xl border border-primary-200 bg-white px-4 py-3 font-secondary text-base font-medium text-primary-900 shadow-sm transition hover:bg-primary-50 hover:shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+          className="flex w-full items-center justify-center gap-3 rounded-xl border border-primary-200 bg-white px-4 py-3 font-secondary text-base font-semibold text-primary-900 shadow-sm transition hover:bg-primary-50 hover:shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {googleLoading ? <Spinner /> : <GoogleIcon />}
           {googleLoading ? "Redirecting..." : "Continue with Google"}
@@ -518,7 +518,7 @@ export default function Account() {
       {/* Divider */}
       <div className="mt-6 flex w-full items-center gap-4">
         <div className="flex-1 border-t border-primary-200" />
-        <span className="font-secondary text-base text-primary-400">or continue with email</span>
+        <span className="font-secondary text-detail text-primary-400">or continue with email</span>
         <div className="flex-1 border-t border-primary-200" />
       </div>
 
@@ -527,7 +527,7 @@ export default function Account() {
         <div className="flex border-b border-primary-200 bg-primary-50">
           <button
             id="tab-signin"
-            className={`flex-1 py-3 text-center font-secondary text-base font-medium transition ${activeTab === "signin"
+            className={`flex-1 py-3 text-center font-secondary text-base font-semibold transition ${activeTab === "signin"
               ? "bg-white text-primary-900 shadow-[inset_0_2px_0_0_#18181b]"
               : "text-primary-600 hover:text-primary-900"
               }`}
@@ -537,7 +537,7 @@ export default function Account() {
           </button>
           <button
             id="tab-create"
-            className={`flex-1 py-3 text-center font-secondary text-base font-medium transition ${activeTab === "create"
+            className={`flex-1 py-3 text-center font-secondary text-base font-semibold transition ${activeTab === "create"
               ? "bg-white text-primary-900 shadow-[inset_0_2px_0_0_#18181b]"
               : "text-primary-600 hover:text-primary-900"
               }`}
@@ -549,7 +549,7 @@ export default function Account() {
 
         <div className="p-6 sm:p-8">
           {error && (
-            <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 font-secondary text-base text-red-600 border border-red-200">
+            <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 font-secondary text-detail text-red-600 border border-red-200">
               {error}
             </div>
           )}
@@ -557,7 +557,7 @@ export default function Account() {
           {activeTab === "signin" ? (
             <form id="form-signin" onSubmit={handleSignIn} className="space-y-4">
               <div>
-                <label className="block font-secondary text-base font-medium text-primary-900">Email</label>
+                <label className="block font-secondary text-detail font-semibold text-primary-900">Email</label>
                 <input
                   id="input-signin-email"
                   type="email"
@@ -569,7 +569,7 @@ export default function Account() {
                 />
               </div>
               <div>
-                <label className="block font-secondary text-base font-medium text-primary-900">Password</label>
+                <label className="block font-secondary text-detail font-semibold text-primary-900">Password</label>
                 <input
                   id="input-signin-password"
                   type="password"
@@ -584,7 +584,7 @@ export default function Account() {
                 id="btn-signin-submit"
                 type="submit"
                 disabled={loading}
-                className="mt-6 w-full flex justify-center items-center gap-2 rounded-lg bg-primary-900 py-3 font-secondary font-medium text-white hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
+                className="mt-6 w-full flex justify-center items-center gap-2 rounded-lg bg-primary-900 py-3 font-secondary font-semibold text-white hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
               >
                 {loading && <Spinner />}
                 {loading ? "Signing in…" : "Sign In"}
@@ -592,9 +592,9 @@ export default function Account() {
             </form>
           ) : (
             <form id="form-create" onSubmit={handleCreateAccount} className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-secondary text-base font-medium text-primary-900">Email</label>
+                  <label className="block font-secondary text-detail font-semibold text-primary-900">Email</label>
                   <input
                     id="input-create-email"
                     type="email"
@@ -606,7 +606,7 @@ export default function Account() {
                   />
                 </div>
                 <div>
-                  <label className="block font-secondary text-base font-medium text-primary-900">Password</label>
+                  <label className="block font-secondary text-detail font-semibold text-primary-900">Password</label>
                   <input
                     id="input-create-password"
                     type="password"
@@ -620,9 +620,9 @@ export default function Account() {
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-secondary text-base font-medium text-primary-900">Buyer Name</label>
+                  <label className="block font-secondary text-detail font-semibold text-primary-900">Buyer Name</label>
                   <input
                     id="input-create-name"
                     type="text"
@@ -634,7 +634,7 @@ export default function Account() {
                   />
                 </div>
                 <div>
-                  <label className="block font-secondary text-base font-medium text-primary-900">Phone Number</label>
+                  <label className="block font-secondary text-detail font-semibold text-primary-900">Phone Number</label>
                   <PhoneInput
                     international
                     defaultCountry="US"
@@ -647,9 +647,9 @@ export default function Account() {
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-secondary text-base font-medium text-primary-900">Business Name</label>
+                  <label className="block font-secondary text-detail font-semibold text-primary-900">Business Name</label>
                   <input
                     type="text"
                     required
@@ -660,7 +660,7 @@ export default function Account() {
                   />
                 </div>
                 <div>
-                  <label className="block font-secondary text-base font-medium text-primary-900">Nature of Business</label>
+                  <label className="block font-secondary text-detail font-semibold text-primary-900">Nature of Business</label>
                   <input
                     type="text"
                     required
@@ -673,7 +673,7 @@ export default function Account() {
               </div>
 
               <div>
-                <label className="block font-secondary text-base font-medium text-primary-900">Business Location</label>
+                <label className="block font-secondary text-detail font-semibold text-primary-900">Business Location</label>
                 <input
                   type="text"
                   required
@@ -685,7 +685,7 @@ export default function Account() {
               </div>
 
               <div>
-                <label className="block font-secondary text-base font-medium text-primary-900">Social Link (Instagram / Website / Facebook / TikTok)</label>
+                <label className="block font-secondary text-detail font-semibold text-primary-900">Social Link (Instagram / Website / Facebook / TikTok)</label>
                 <input
                   type="text"
                   required
@@ -696,14 +696,14 @@ export default function Account() {
                 />
               </div>
 
-              <p className="font-secondary text-base text-primary-500">
+              <p className="font-secondary text-detail text-primary-500">
                 A 6-digit verification code will be sent to your email.
               </p>
               <button
                 id="btn-create-submit"
                 type="submit"
                 disabled={loading}
-                className="mt-2 w-full flex items-center justify-center gap-2 rounded-lg bg-primary-900 py-3 font-secondary font-medium text-white hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
+                className="mt-2 w-full flex items-center justify-center gap-2 rounded-lg bg-primary-900 py-3 font-secondary font-semibold text-white hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
               >
                 {loading && <Spinner />}
                 {loading ? "Sending code…" : "Send Verification Code"}

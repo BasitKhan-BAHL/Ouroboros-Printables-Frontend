@@ -69,8 +69,8 @@ export default function Shop() {
                 />
               </div>
               <h2 className="mt-4 font-primary text-title-item text-primary-900">{cat.title}</h2>
-              <p className="mt-text font-secondary text-base text-primary-600">{cat.description}</p>
-              <span className="mt-text inline-flex items-center gap-1 font-secondary text-base font-medium text-secondary-600">
+              <p className="mt-text font-secondary text-detail text-primary-600">{cat.description}</p>
+              <span className="mt-text inline-flex items-center gap-1 font-secondary text-detail font-semibold text-secondary-600">
                 Browse collection
                 <ArrowRight />
               </span>

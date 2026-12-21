@@ -83,13 +83,13 @@ export default function AdminLayout() {
           <div className="rounded-2xl border border-primary-200 bg-white p-6 shadow-xl sm:p-8">
             <form onSubmit={handleAdminLogin} className="space-y-6">
               {loginError && (
-                <div className="rounded-lg bg-red-50 border border-red-200 p-4 text-center text-base font-medium text-red-600">
+                <div className="rounded-lg bg-red-50 border border-red-200 p-4 text-center text-detail font-semibold text-red-600">
                   {loginError}
                 </div>
               )}
 
               <div>
-                <label className="block font-secondary text-base font-medium text-primary-900 mb-text">Username</label>
+                <label className="block font-secondary text-detail font-semibold text-primary-900 mb-text">Username</label>
                 <input
                   type="text"
                   required
@@ -101,7 +101,7 @@ export default function AdminLayout() {
               </div>
 
               <div>
-                <label className="block font-secondary text-base font-medium text-primary-900 mb-text">Password</label>
+                <label className="block font-secondary text-detail font-semibold text-primary-900 mb-text">Password</label>
                 <input
                   type="password"
                   required
@@ -124,7 +124,7 @@ export default function AdminLayout() {
 
           <button
             onClick={() => navigate("/")}
-            className="mt-5 w-full py-1.5 text-center font-secondary text-base text-primary-500 hover:text-primary-900 underline"
+            className="mt-5 w-full py-1.5 text-center font-secondary text-detail text-primary-500 hover:text-primary-900 underline"
           >
             Back to Website
           </button>
@@ -143,7 +143,7 @@ export default function AdminLayout() {
           </div>
           <div className="flex items-center gap-3 self-start rounded-full bg-white border sm:self-auto border-primary-200 px-4 py-2 shadow-sm">
             <div className="h-2 w-2 rounded-full bg-green-500"></div>
-            <span className="font-secondary text-base font-medium text-primary-700">Admin: {user.name}</span>
+            <span className="font-secondary text-detail font-semibold text-primary-700">Admin: {user.name}</span>
           </div>
         </div>
 
@@ -174,7 +174,7 @@ export default function AdminLayout() {
               <div className="mt-2 lg:mt-4 lg:border-t lg:border-primary-200 lg:pt-6">
                 <button
                   onClick={handleExit}
-                  className="flex items-center gap-2 rounded-xl px-4 py-2.5 font-secondary font-medium text-red-600 transition-colors hover:bg-red-50 lg:w-full lg:gap-3 lg:px-5 lg:py-3"
+                  className="flex items-center gap-2 rounded-xl px-4 py-2.5 font-secondary font-semibold text-red-600 transition-colors hover:bg-red-50 lg:w-full lg:gap-3 lg:px-5 lg:py-3"
                 >
                   <span>🚪</span>
                   Exit & Logout

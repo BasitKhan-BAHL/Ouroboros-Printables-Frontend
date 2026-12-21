@@ -63,7 +63,7 @@ export default function AdminOverview() {
             <div className="flex items-center gap-4">
               <span className="text-title-section">{card.icon}</span>
               <div>
-                <p className="font-secondary text-base font-medium text-primary-500">{card.label}</p>
+                <p className="font-secondary text-detail text-primary-500">{card.label}</p>
                 <p className={`mt-text font-primary text-title-section ${card.color}`}>{card.value}</p>
               </div>
             </div>

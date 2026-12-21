@@ -52,7 +52,7 @@ export function NotificationBanner() {
         />
       </div>
 
-      <p className="text-center text-base text-white flex flex-col sm:flex-row sm:items-center sm:gap-2">
+      <p className="text-center text-detail text-white flex flex-col sm:flex-row sm:items-center sm:gap-2">
         <strong className="font-semibold text-secondary-100 flex items-center justify-center gap-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-secondary-300">
             <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
@@ -65,7 +65,7 @@ export function NotificationBanner() {
 
       <Link
         to={banner.buttonLink}
-        className="flex-none rounded-full bg-secondary-500 px-4 py-1.5 text-base font-semibold text-white shadow-sm hover:bg-secondary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-900 transition-all duration-300 hover:scale-105"
+        className="flex-none rounded-full bg-secondary-500 px-4 py-1.5 text-detail font-semibold text-white shadow-sm hover:bg-secondary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-900 transition-all duration-300 hover:scale-105"
       >
         {banner.buttonText} <span aria-hidden="true">&rarr;</span>
       </Link>

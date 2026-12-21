@@ -204,7 +204,7 @@ export default function Licenses() {
         <p className="mt-text font-secondary text-primary-600">Manage your licenses</p>
       </div>
       {user?.license && (
-        <p className="mt-4 text-center font-secondary text-base text-primary-700">
+        <p className="mt-4 text-center font-secondary text-detail text-primary-700">
           Current license: <span className="font-semibold capitalize">{user.license === "free" ? "Free" : `${user.license} License`}</span>
         </p>
       )}
@@ -242,7 +242,7 @@ export default function Licenses() {
           ) : (
             <>
               {error && (
-                <div className="col-span-full rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-secondary text-base text-red-700">
+                <div className="col-span-full rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-secondary text-detail text-red-700">
                   {error}
                 </div>
               )}
@@ -251,7 +251,7 @@ export default function Licenses() {
                   <div className="flex flex-col items-center gap-3">
                     <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary-200 border-t-primary-900" />
                     <p className="text-primary-900 font-bold">Activating your license...</p>
-                    <p className="text-base text-primary-600">Please wait while we confirm your payment. This usually takes a few seconds.</p>
+                    <p className="text-detail text-primary-600">Please wait while we confirm your payment. This usually takes a few seconds.</p>
                     
                   </div>
                 </div>
@@ -277,11 +277,11 @@ export default function Licenses() {
                     </div>
 
                     <div className="mt-6 flex items-baseline gap-1">
-                      <span className="font-primary text-title-section text-primary-900">{formatPrice(license.price, currency)}</span>
-                      {license.period && <span className="font-secondary text-base text-primary-600">{license.period}</span>}
+                      <span className="font-primary text-price-main text-primary-900">{formatPrice(license.price, currency)}</span>
+                      {license.period && <span className="font-secondary text-detail text-primary-600">{license.period}</span>}
                     </div>
 
-                    <ul className="mb-8 mt-6 flex-1 space-y-text font-secondary text-base text-primary-700">
+                    <ul className="mb-8 mt-6 flex-1 space-y-text font-secondary text-detail text-primary-700">
                       {license.features.map((feature, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <CheckIcon />
@@ -292,7 +292,7 @@ export default function Licenses() {
 
                     <button
                       type="button"
-                      className={`mt-auto w-full rounded-lg py-2.5 font-secondary text-base font-medium transition ${
+                      className={`mt-auto w-full rounded-lg py-2.5 font-secondary text-base font-semibold transition ${
                         isSelected
                           ? "bg-primary-900 text-white"
                           : "border border-primary-200 bg-white text-primary-900 hover:bg-primary-50"
@@ -312,7 +312,7 @@ export default function Licenses() {
         <button
           onClick={handleContinue}
           disabled={isProcessing || isActivating}
-          className="rounded-lg bg-primary-900 px-8 py-3 font-secondary font-medium text-white transition hover:bg-primary-800 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white transition hover:bg-primary-800 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isProcessing ? "Starting checkout..." : isActivating ? "Activating..." : "Buy License and Continue"}
         </button>

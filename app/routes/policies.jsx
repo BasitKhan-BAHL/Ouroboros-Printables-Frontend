@@ -113,7 +113,7 @@ const policies = [
           <li>Removing copyright notices or watermarks.</li>
           <li>Allowing others to extract the digital file from your product.</li>
         </ul>
-        <p className="bg-red-50 p-2 text-base text-red-700 border border-red-100 rounded">Violations may result in immediate revocation of rights and legal action.</p>
+        <p className="bg-red-50 p-2 text-detail text-red-700 border border-red-100 rounded">Violations may result in immediate revocation of rights and legal action.</p>
       </div>
     ),
   },
@@ -169,8 +169,8 @@ export default function Policies() {
           );
         })}
       </div>
-      <p className="mt-8 text-center font-secondary text-base text-primary-500">Last updated: December 2024</p>
-      <p className="mt-text text-center font-secondary text-base text-primary-600">
+      <p className="mt-8 text-center font-secondary text-detail text-primary-500">Last updated: December 2024</p>
+      <p className="mt-text text-center font-secondary text-detail text-primary-600">
         Questions? Contact us at{" "}
         <a href="mailto:support@ouroborosprintables.com" className="underline hover:text-primary-900">support@ouroborosprintables.com</a>
       </p>
