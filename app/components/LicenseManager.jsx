@@ -231,14 +231,14 @@ export default function LicenseManager() {
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="rounded-lg border border-primary-200 px-6 py-2 font-secondary text-detail font-semibold text-primary-600 hover:bg-primary-50"
+                  className="rounded-lg border border-primary-200 px-4 py-2 font-secondary whitespace-nowrap sm:px-6 text-detail font-semibold text-primary-600 hover:bg-primary-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="rounded-lg bg-primary-900 px-6 py-2 font-secondary text-detail font-bold text-white hover:bg-primary-800 disabled:opacity-70 disabled:cursor-not-allowed transition-all"
+                  className="rounded-lg bg-primary-900 px-4 py-2 font-secondary whitespace-nowrap sm:px-6 text-detail font-bold text-white hover:bg-primary-800 disabled:opacity-70 disabled:cursor-not-allowed transition-all"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center gap-2">
