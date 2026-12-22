@@ -92,8 +92,8 @@ export default function About() {
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
       <section className="mb-16">
-        <h1 className="font-primary text-title-page text-primary-900">About Us</h1>
-        <div className="mt-6 max-w-3xl space-y-4 font-secondary text-primary-900">
+        <h1 className="font-primary text-title-page text-primary-900 max-sm:text-title-section">About Us</h1>
+        <div className="mt-6 max-w-3xl space-y-4 font-secondary text-primary-900 max-sm:text-hero-body">
           <p>
             Inspired by the ancient concept of the Ouroboros, a symbol of infinity and continuous renewal, our digital printables are designed to offer limitless value through a single purchase. Each product you receive is not just a file, but the result of extensive creative effort, thoughtful ideation, and meticulous design execution.
           </p>
@@ -110,12 +110,12 @@ export default function About() {
       </section>
 
       <section>
-        <h2 className="font-primary text-title-section text-primary-900">Contact Us</h2>
-        <p className="mt-text max-w-2xl font-secondary text-primary-700">
+        <h2 className="font-primary text-title-section text-primary-900 max-sm:text-title-card">Contact Us</h2>
+        <p className="mt-text max-w-2xl font-secondary text-primary-700 max-sm:text-hero-body">
           Have a question or feedback? We would love to hear from you. Send us a message and we will get back to you as soon as we can.
         </p>
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
-          <div className="space-y-6">
+          <div className="space-y-6 max-sm:text-hero-body">
             <div className="flex gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-200">
                 <MailIcon />
@@ -152,7 +152,7 @@ export default function About() {
             </div>
           </div>
           <div className="rounded-xl border border-primary-200 bg-white p-6 shadow-md">
-            <h3 className="font-primary text-title-card text-primary-900">Send a Message</h3>
+            <h3 className="font-primary text-title-card text-primary-900 max-sm:text-title-small">Send a Message</h3>
             {status.text && (
               <div className={`mt-4 rounded-lg p-3 font-secondary text-detail ${status.type === "success" ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
                 {status.text}
@@ -160,7 +160,7 @@ export default function About() {
             )}
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               <div>
-                <label htmlFor="contact-name" className="block font-secondary text-detail font-medium text-primary-900">Name</label>
+                <label htmlFor="contact-name" className="block font-secondary text-detail font-medium text-primary-900 max-sm:text-label">Name</label>
                 <input
                   id="contact-name"
                   type="text"
@@ -168,11 +168,11 @@ export default function About() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 small-field px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none max-sm:py-2.5 max-sm:text-detail"
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="block font-secondary text-detail font-medium text-primary-900">Email</label>
+                <label htmlFor="contact-email" className="block font-secondary text-detail font-medium text-primary-900 max-sm:text-label">Email</label>
                 <input
                   id="contact-email"
                   type="email"
@@ -180,11 +180,11 @@ export default function About() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your@email.com"
-                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 small-field px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none max-sm:py-2.5 max-sm:text-detail"
                 />
               </div>
               <div>
-                <label htmlFor="contact-message" className="block font-secondary text-detail font-medium text-primary-900">Message</label>
+                <label htmlFor="contact-message" className="block font-secondary text-detail font-medium text-primary-900 max-sm:text-label">Message</label>
                 <textarea
                   id="contact-message"
                   required
@@ -192,13 +192,13 @@ export default function About() {
                   onChange={(e) => setMessage(e.target.value)}
                   rows={4}
                   placeholder="How can we help?"
-                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 small-field px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none max-sm:py-2.5 max-sm:text-detail"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 px-4 py-3 font-secondary font-semibold text-white hover:bg-primary-800 disabled:opacity-70 disabled:cursor-not-allowed sm:w-auto"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 px-4 py-3 font-secondary font-semibold text-white hover:bg-primary-800 disabled:opacity-70 disabled:cursor-not-allowed max-sm:py-3.5 max-sm:text-detail sm:w-auto"
               >
                 {loading ? <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <SendIcon />}
                 {loading ? "Sending..." : "Send Message"}

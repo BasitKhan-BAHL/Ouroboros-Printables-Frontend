@@ -31,8 +31,8 @@ export default function Shop() {
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
       <div className="mb-10">
-        <h1 className="font-primary text-title-page text-primary-900">All Categories</h1>
-        <p className="mt-text font-secondary text-primary-600">Browse our collection of premium digital products</p>
+        <h1 className="font-primary text-title-page text-primary-900 max-sm:text-title-section">All Categories</h1>
+        <p className="mt-text font-secondary text-primary-600 max-sm:text-hero-body">Browse our collection of premium digital products</p>
       </div>
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {loading ? (

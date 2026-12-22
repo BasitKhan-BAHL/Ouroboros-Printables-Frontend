@@ -63,9 +63,13 @@
 
        text-title-item     16px   product and category names on cards,
                                   footer headings
+       text-title-small    18px   panel titles on phones
        text-title-card     20px   panels, pop-ups, totals
        text-title-section  24px   main sections, admin tabs
-       text-title-page     32px   the h1 of every page (28 on phones) */
+       text-title-page     32px   the h1 of every page (28 on phones)
+
+     On phones, some pages step down with max-sm: classes. The text under
+     titles then uses text-hero-body, so it's the same size as in the hero. */
   --text-*: initial;
 
   --text-base: 1rem;
@@ -91,6 +95,10 @@
   --text-title-item: 1rem;
   --text-title-item--line-height: calc(1em + 0.375rem);
   --text-title-item--font-weight: 600;
+  --text-title-small: 1.125rem;
+  --text-title-small--line-height: calc(1em + 0.375rem);
+  --text-title-small--letter-spacing: -0.01em;
+  --text-title-small--font-weight: 700;
   --text-title-card: 1.25rem;
   --text-title-card--line-height: calc(1em + 0.375rem);
   --text-title-card--letter-spacing: -0.015em;
@@ -107,8 +115,8 @@
   /* ── Policies page ──
      The page title is bold like the other page titles. The titles that
      open and close are semibold (600), a step quieter.
-       text-policy-title    28px   page title (24 on phones), bold
-       text-policy-heading  18px   the titles that open and close, semibold */
+       text-policy-title    28px   page title (22 on phones), bold
+       text-policy-heading  18px   the titles that open and close (16 on phones), semibold */
   --text-policy-title: 1.75rem;
   --text-policy-title--line-height: 1.2;
   --text-policy-title--letter-spacing: -0.02em;
@@ -119,7 +127,8 @@
   --text-policy-heading--font-weight: 600;
 
   /* ── Home page hero ──
-     Used only in the hero section, which is larger than the rest of the site.
+     Used in the hero section, which is larger than the rest of the site. Only
+     text-hero-body is also used elsewhere, for the text under titles on phones.
        text-hero-title    34 → 52px   headline
        text-hero-lead     20 → 24px   tagline
        text-hero-body     15 → 17px   intro
@@ -153,10 +162,10 @@
   --text-hero-label--line-height: 1.5;
 
   /* ── Home page sections ──
-     Larger headings for Shop by Category, Why Us? and Instant Digital Delivery,
-     the same on every screen size. Everything else there uses the scale above.
-       text-home-heading   30px   section headings
-       text-home-why       32px   "Why us?" heading
+     Larger headings for Shop by Category, Why Us? and Instant Digital Delivery.
+     Everything else there uses the scale above.
+       text-home-heading   30px   section headings (24 on phones)
+       text-home-why       32px   "Why us?" heading (26 on phones)
        text-home-stat      34px   numbers */
   --text-home-heading: 1.875rem;
   --text-home-heading--line-height: calc(1em + 0.375rem);
@@ -172,13 +181,16 @@
   --text-home-stat--font-weight: 700;
 }
 
-/* Phones: page titles and main prices are one step smaller. The hero intro is
-   smaller too; the other hero sizes scale by themselves. */
+/* Phones: page titles, home page headings and main prices are smaller. The hero
+   intro is smaller too; the other hero sizes scale by themselves. */
 @media (width < 40rem) {
   :root {
     --text-title-page: 1.75rem;
     --text-price-main: 1.5rem;
-    --text-policy-title: 1.5rem;
+    --text-policy-title: 1.375rem;
+    --text-policy-heading: 1rem;
+    --text-home-heading: 1.5rem;
+    --text-home-why: 1.625rem;
     --text-hero-body: 0.9375rem;
     --text-hero-body--line-height: 1.6;
   }
@@ -228,11 +240,18 @@ body {
 }
 
 /* iPhones zoom the whole page in when a field smaller than 16px is tapped.
-   Outside any layer, so it also wins over text-* classes on the field. */
+   Outside any layer, so it also wins over text-* classes on the field.
+   Fields with small-field may be smaller on other phones: only iPhones and
+   iPads know -webkit-touch-callout. */
 @media (pointer: coarse) {
-  input:not([type="checkbox"], [type="radio"]),
+  input:not([type="checkbox"], [type="radio"], .small-field),
   select,
-  textarea {
+  textarea:not(.small-field) {
+    font-size: 1rem;
+  }
+}
+@supports (-webkit-touch-callout: none) {
+  .small-field {
     font-size: 1rem;
   }
 }

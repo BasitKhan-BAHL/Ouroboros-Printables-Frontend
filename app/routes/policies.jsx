@@ -32,7 +32,7 @@ function PaymentProvider() {
   const isStripe = useStripe();
   return (
     <div>
-      <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">
+      <h4 className="font-primary text-title-item font-medium text-primary-900 max-sm:text-hero-body mb-text">
         {isStripe ? "About Stripe" : "About Lemon Squeezy"}
       </h4>
       <p>
@@ -125,7 +125,7 @@ const policies = [
     content: (licenses) => (
       <div className="space-y-4 font-secondary text-primary-800">
         <div>
-          <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">1. Commercial Use License</h4>
+          <h4 className="font-primary text-title-item font-medium text-primary-900 max-sm:text-hero-body mb-text">1. Commercial Use License</h4>
           <ul className="list-disc pl-5 space-y-1">
             <li>Permits printing and selling physical items to end customers (retail).</li>
             <li>You may add your own business name or logo to the printed product.</li>
@@ -133,7 +133,7 @@ const policies = [
           </ul>
         </div>
         <div>
-          <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">2. Extended Commercial Use License</h4>
+          <h4 className="font-primary text-title-item font-medium text-primary-900 max-sm:text-hero-body mb-text">2. Extended Commercial Use License</h4>
           <ul className="list-disc pl-5 space-y-1">
             <li>Permits selling physical items to both business and non-business customers.</li>
             <li>You may add your own business name or logo to the printed product.</li>
@@ -168,7 +168,7 @@ const policies = [
       <div className="space-y-3 font-secondary text-primary-800">
         <PaymentProvider />
         <div>
-          <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">Refunds</h4>
+          <h4 className="font-primary text-title-item font-medium text-primary-900 max-sm:text-hero-body mb-text">Refunds</h4>
           <p>Due to the nature of digital products, all sales are generally final. Refunds may be granted only if a file contains a persistent technical fault that cannot be resolved by our support team.</p>
           <PaymentRefunds />
         </div>
@@ -183,7 +183,7 @@ const policies = [
     content: (
       <div className="space-y-3 font-secondary text-primary-800">
         <p>Digital files remain the property of Ouroboros. You are granted a limited, non-exclusive, non-transferable license for the period you bought.</p>
-        <h4 className="font-primary text-title-item font-medium text-primary-900">Prohibited Actions:</h4>
+        <h4 className="font-primary text-title-item font-medium text-primary-900 max-sm:text-hero-body">Prohibited Actions:</h4>
         <ul className="list-disc pl-5 space-y-1">
           <li>Reselling, sharing, or sublicensing the digital file.</li>
           <li>Uploading to marketplaces or cloud storage.</li>
@@ -229,7 +229,7 @@ export default function Policies() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8">
       <h1 className="text-center font-primary text-policy-title text-primary-900">Policies & Updates</h1>
-      <p className="mt-text text-center font-secondary text-primary-600">
+      <p className="mt-text text-center font-secondary text-primary-600 max-sm:text-hero-body">
         Important information about our policies and recent updates
       </p>
       <div className="mt-10 space-y-3">
