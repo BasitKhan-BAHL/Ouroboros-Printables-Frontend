@@ -101,14 +101,14 @@
   --text-title-page--font-weight: 700;
 
   /* ── Policies page ──
-     Quieter headings than the other pages, as the page is long text:
-     medium weight (500) rather than semibold or bold.
-       text-policy-title    28px   page title (24 on phones)
-       text-policy-heading  18px   the titles that open and close */
+     The page title is bold like the other page titles. The titles that
+     open and close are medium (500), quieter for a page of long text.
+       text-policy-title    28px   page title (24 on phones), bold
+       text-policy-heading  18px   the titles that open and close, medium */
   --text-policy-title: 1.75rem;
   --text-policy-title--line-height: 1.2;
   --text-policy-title--letter-spacing: -0.02em;
-  --text-policy-title--font-weight: 500;
+  --text-policy-title--font-weight: 700;
   --text-policy-heading: 1.125rem;
   --text-policy-heading--line-height: calc(1em + 0.375rem);
   --text-policy-heading--letter-spacing: -0.01em;
