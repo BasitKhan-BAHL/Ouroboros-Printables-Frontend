@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getLicenses } from "../catalog";
 import { useSettings } from "../context/settings";
+import { periodName } from "../utils/licenseRules";
 
 export function meta() {
   return [
@@ -51,6 +53,39 @@ function PaymentRefunds() {
       license or download stops working.
     </p>
   );
+}
+
+// The periods an admin can pick, as this page writes them.
+const PERIOD_WORDS = {
+  "1 month": "one (1) month",
+  "3 months": "three (3) months",
+  "6 months": "six (6) months",
+  "1 year": "one (1) year",
+};
+
+/** How long licenses last, as set in the admin. */
+function LicenseDuration() {
+  const [licenses, setLicenses] = useState([]);
+
+  useEffect(() => {
+    let ignore = false;
+    getLicenses()
+      .then((all) => !ignore && setLicenses(all))
+      .catch((err) => console.error(err));
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  const periods = licenses.map((license) => PERIOD_WORDS[periodName(license)]);
+  // Still true while the licenses are loading, or if they can't be loaded.
+  let text = "Each license is valid from purchase for the period shown when you buy it.";
+  if (new Set(periods).size === 1) {
+    text = `All licenses are valid for ${periods[0]} from purchase.`;
+  } else if (periods.length > 1) {
+    text = licenses.map((license, i) => `The ${license.title} is valid for ${periods[i]} from purchase.`).join(" ");
+  }
+  return <p><span className="font-bold">License Duration:</span> {text} Continued use requires renewal.</p>;
 }
 
 const policies = [
@@ -108,7 +143,7 @@ const policies = [
           </ul>
         </div>
         <div className="border-t border-primary-100 pt-4">
-          <p><span className="font-bold">License Duration:</span> All licenses are valid for one (1) month from purchase. Continued use requires renewal.</p>
+          <LicenseDuration />
           <p className="mt-text italic">Licenses are non-transferable and all rights not expressly granted remain reserved by Ouroboros.</p>
         </div>
       </div>
@@ -149,7 +184,7 @@ const policies = [
     open: false,
     content: (
       <div className="space-y-3 font-secondary text-primary-800">
-        <p>Digital files remain the property of Ouroboros. You are granted a limited, non-exclusive, non-transferable monthly license.</p>
+        <p>Digital files remain the property of Ouroboros. You are granted a limited, non-exclusive, non-transferable license for the period you bought.</p>
         <h4 className="font-primary text-title-item font-medium text-primary-900">Prohibited Actions:</h4>
         <ul className="list-disc pl-5 space-y-1">
           <li>Reselling, sharing, or sublicensing the digital file.</li>
@@ -205,7 +240,7 @@ export default function Policies() {
                 <span className="text-primary-600">{isOpen ? <ChevronUp /> : <ChevronDown />}</span>
               </button>
               {isOpen && (
-                <div className="border-t border-primary-100 px-4 py-4 leading-snug sm:px-6">
+                <div className="border-t border-primary-100 px-4 py-4 text-detail leading-snug sm:px-6">
                   {item.content}
                 </div>
               )}
