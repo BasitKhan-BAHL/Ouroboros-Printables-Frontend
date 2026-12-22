@@ -1,10 +1,56 @@
 import { useState } from "react";
+import { useSettings } from "../context/settings";
 
 export function meta() {
   return [
     { title: "Policies & Updates – Ouroboros Printables" },
     { name: "description", content: "Important information about our policies and recent updates." },
   ];
+}
+
+const linkClass = "underline hover:text-primary-900";
+
+// The shop moves from Lemon Squeezy to Stripe when its Stripe keys are set on the
+// server, which then reports "stripe" here. Remove the Lemon Squeezy text after that.
+const useStripe = () => useSettings().settings.payment_provider === "stripe";
+
+function PaymentPrivacy() {
+  if (!useStripe()) {
+    return <p>For Lemon Squeezy's privacy practices, please refer to their official documentation as our payment processor.</p>;
+  }
+  return (
+    <p>
+      Stripe processes our payments. For its privacy practices, please refer to the{" "}
+      <a href="https://stripe.com/privacy" className={linkClass}>Stripe Privacy Policy</a>.
+    </p>
+  );
+}
+
+function PaymentProvider() {
+  const isStripe = useStripe();
+  return (
+    <div>
+      <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">
+        {isStripe ? "About Stripe" : "About Lemon Squeezy"}
+      </h4>
+      <p>
+        {isStripe
+          ? "Our products are sold through Link, a Stripe company, which acts as our authorized reseller and payment processor. They handle secure transactions, tax collection, and compliance. The charge appears on your statement as LINK.COM."
+          : "Lemon Squeezy acts as our authorized reseller and payment processor. They handle secure transactions, tax collection, and compliance."}
+      </p>
+    </div>
+  );
+}
+
+function PaymentRefunds() {
+  if (!useStripe()) return null;
+  return (
+    <p className="mt-text">
+      In certain cases, Link can also refund a purchase within 60 days. You can ask{" "}
+      <a href="https://support.link.com/topics/sold-through-link" className={linkClass}>Link support</a>. A refunded
+      license or download stops working.
+    </p>
+  );
 }
 
 const policies = [
@@ -16,7 +62,7 @@ const policies = [
       <div className="space-y-4 font-secondary text-primary-800">
         <p>We collect necessary information such as name, email, and billing details to process orders. We do not sell your data to third parties for marketing.</p>
         <p>We use cookies to maintain functionality and analyze site usage. You have the right to access, correct, or delete your personal data by contacting support.</p>
-        <p>For Lemon Squeezy's privacy practices, please refer to their official documentation as our payment processor.</p>
+        <PaymentPrivacy />
       </div>
     ),
   },
@@ -87,13 +133,11 @@ const policies = [
     open: false,
     content: (
       <div className="space-y-4 font-secondary text-primary-800">
-        <div>
-          <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">About Lemon Squeezy</h4>
-          <p>Lemon Squeezy acts as our authorized reseller and payment processor. They handle secure transactions, tax collection, and compliance.</p>
-        </div>
+        <PaymentProvider />
         <div>
           <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">Refunds</h4>
           <p>Due to the nature of digital products, all sales are generally final. Refunds may be granted only if a file contains a persistent technical fault that cannot be resolved by our support team.</p>
+          <PaymentRefunds />
         </div>
         <p className="italic">Files are available for download immediately after successful payment.</p>
       </div>

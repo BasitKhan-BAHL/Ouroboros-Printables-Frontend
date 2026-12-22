@@ -5,6 +5,7 @@ import { useCart } from "../context/cart";
 import { useSettings } from "../context/settings";
 import { formatPrice } from "../catalog";
 
+import { formatLongDate } from "../utils/formatLongDate";
 import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
 
 // Never cached by Vercel's CDN: see utils/cacheHeaders.js.
@@ -67,7 +68,7 @@ function StatusBadge({ status }) {
   };
   return (
     <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-secondary text-badge uppercase ${map[status] || map.processing}`}>
-      {status === "pending" ? "processing" : status}
+      {status === "pending" ? "payment pending" : status}
     </span>
   );
 }
@@ -186,7 +187,7 @@ function OrderRow({ order }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="font-secondary text-title-item text-primary-900">#{shortId}</span>
-            <StatusBadge status={order.orderStatus} />
+            <StatusBadge status={order.paymentStatus === "paid" ? order.orderStatus : order.paymentStatus} />
           </div>
           <p className="mt-text font-secondary text-detail text-primary-500">{formatDate(order.createdAt)}</p>
         </div>
@@ -365,6 +366,11 @@ export default function Profile() {
           <div className="mt-4">
             <p className="font-secondary text-detail text-primary-500">Current License</p>
             <p className="mt-text font-primary font-semibold text-primary-900 capitalize">{user.license === "free" ? "Free" : `${user.license} License`}</p>
+            {user.licenseExpiresAt && (
+              <p className="mt-text font-secondary text-detail text-primary-600">
+                Active until {formatLongDate(user.licenseExpiresAt)}
+              </p>
+            )}
             <div className="mt-6">
               <Link
                 to="/licenses?redirect=/profile"

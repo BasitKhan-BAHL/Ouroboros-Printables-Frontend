@@ -4,6 +4,8 @@ import { useCart } from "../context/cart";
 import { useSettings } from "../context/settings";
 import { useAuth } from "../context/auth";
 import { getLicenses, formatPrice } from "../catalog";
+import { goToCheckout } from "../utils/goToCheckout";
+import { formatLongDate } from "../utils/formatLongDate";
 
 export function meta() {
   return [
@@ -71,15 +73,20 @@ export default function Licenses() {
     if (searchParams.get("success") === "true") {
       setSuccess(true);
       setIsActivating(true);
+      const boughtLicense = searchParams.get("license");
       
       // Poll for user update
       const pollInterval = setInterval(async () => {
         try {
           const updatedUser = await refreshUser();
-          if (updatedUser?.license && updatedUser.license !== "free") {
+          const isActive = boughtLicense
+            ? updatedUser?.license === boughtLicense
+            : updatedUser?.license && updatedUser.license !== "free";
+          if (isActive) {
             setSuccess(false);
             setIsActivating(false);
             clearInterval(pollInterval);
+            clearTimeout(timeout);
             
             // Redirect if we have a redirect param
             if (redirectParams) {
@@ -97,6 +104,7 @@ export default function Licenses() {
       const timeout = setTimeout(() => {
         clearInterval(pollInterval);
         setIsActivating(false);
+        setError("Your payment is still being confirmed. Please check your profile in a few minutes before buying again.");
       }, 30000);
 
       return () => {
@@ -164,6 +172,11 @@ export default function Licenses() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Failed to start license checkout");
 
+      if (data.provider === "stripe") {
+        await goToCheckout(data.checkoutUrl);
+        return;
+      }
+
       if (!window.LemonSqueezy || !data.checkoutUrl) {
         throw new Error("LemonSqueezy is not ready. Please try again in a moment.");
       }
@@ -206,6 +219,7 @@ export default function Licenses() {
       {user?.license && (
         <p className="mt-4 text-center font-secondary text-detail text-primary-700">
           Current license: <span className="font-semibold capitalize">{user.license === "free" ? "Free" : `${user.license} License`}</span>
+          {user.licenseExpiresAt && ` until ${formatLongDate(user.licenseExpiresAt)}`}
         </p>
       )}
 

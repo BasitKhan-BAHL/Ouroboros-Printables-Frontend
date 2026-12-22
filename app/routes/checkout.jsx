@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { useCart } from "../context/cart";
 import { useAuth } from "../context/auth";
+import { goToCheckout } from "../utils/goToCheckout";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 
@@ -72,7 +73,6 @@ export default function Checkout() {
   const [phone, setPhone] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState("");
-  const [lemonLoaded, setLemonLoaded] = useState(false);
   // Holds the order data after API call — needed to store in session for receipt
   const [pendingOrder, setPendingOrder] = useState(null);
 
@@ -91,22 +91,6 @@ export default function Checkout() {
     window.addEventListener("lemon-squeezy-success", handleSuccess);
     return () => window.removeEventListener("lemon-squeezy-success", handleSuccess);
   }, [pendingOrder, clear, navigate]);
-
-  useEffect(() => {
-    // Check if LemonSqueezy is already loaded (it's handled globally in root.jsx)
-    if (window.LemonSqueezy) {
-      setLemonLoaded(true);
-    } else {
-      // Fallback: poll for a few seconds if needed, or just wait for the global script
-      const timer = setInterval(() => {
-        if (window.LemonSqueezy) {
-          setLemonLoaded(true);
-          clearInterval(timer);
-        }
-      }, 500);
-      return () => clearInterval(timer);
-    }
-  }, []);
 
   const handlePay = async () => {
     setIsProcessing(true);
@@ -144,6 +128,12 @@ export default function Checkout() {
         return;
       }
       if (!res.ok) throw new Error(data.message || "Failed to place order");
+
+      if (data.provider === "stripe") {
+        // The cart is emptied on the receipt page, once the payment went through.
+        await goToCheckout(data.checkoutUrl);
+        return;
+      }
 
       // Keep order in state
       setPendingOrder(data.order);
@@ -256,9 +246,7 @@ export default function Checkout() {
             )}
 
             <div className="mt-4 rounded-lg border border-secondary-200 bg-secondary-50 p-4 font-secondary text-detail text-secondary-700 text-center">
-              {lemonLoaded
-                ? "Secure payment powered by LemonSqueezy."
-                : "Payment will be processed securely. Click Pay to continue."}
+              Payment is processed securely. You'll see any sales tax before you pay.
             </div>
 
             <button
@@ -332,7 +320,7 @@ export default function Checkout() {
             </div>
             <p className="flex items-center gap-2 font-secondary text-detail text-primary-500">
               <LockIcon />
-              Secure checkout powered by LemonSqueezy
+              Secure checkout
             </p>
           </div>
         </div>
