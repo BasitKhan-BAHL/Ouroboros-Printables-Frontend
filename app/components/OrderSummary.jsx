@@ -1,15 +1,15 @@
+/** The main button on the dark panel. */
+export const PANEL_BUTTON =
+  "mt-4 block w-full rounded-lg bg-white px-6 py-3 text-center font-secondary font-semibold text-primary-900 transition-colors hover:bg-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60";
+
 /**
- * The summary card on the cart and checkout pages. `children` is an optional
- * list of what's being bought, `delivery` an optional row, and `action` what to
- * do next, shown under the total.
+ * The summary card on the cart, checkout and licenses pages. `children` is an
+ * optional list of what's being bought, `rows` the [label, value] lines above
+ * the total, and `action` what to do next, shown under the total.
  */
-export default function OrderSummary({ headerLink, children, subtotal, delivery, total, action }) {
-  const rows = [
-    ["Subtotal", subtotal],
-    delivery && ["Delivery", delivery],
-    // Stripe works it out from the billing address, on its own page.
-    ["Sales tax", "Shown before you pay"],
-  ].filter(Boolean);
+export default function OrderSummary({ headerLink, children, rows, total, action }) {
+  // Stripe works the tax out from the billing address, on its own page.
+  const allRows = [...rows, ["Sales tax", "Shown before you pay"]];
 
   return (
     <section aria-labelledby="summary-title" className="overflow-hidden rounded-xl border border-primary-200 bg-white shadow-sm">
@@ -20,7 +20,7 @@ export default function OrderSummary({ headerLink, children, subtotal, delivery,
         </div>
         {children}
         <dl className={`space-y-text font-secondary text-detail ${children ? "border-t border-primary-200 pt-4" : "mt-4"}`}>
-          {rows.map(([label, value]) => (
+          {allRows.map(([label, value]) => (
             <div key={label} className="flex justify-between gap-4">
               <dt className="text-primary-600">{label}</dt>
               <dd className="text-right tabular-nums text-primary-900">{value}</dd>

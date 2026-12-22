@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-import OrderSummary from "../components/OrderSummary";
+import BackLink from "../components/BackLink";
+import OrderSummary, { PANEL_BUTTON } from "../components/OrderSummary";
 import { useCart } from "../context/cart";
 import { useAuth } from "../context/auth";
 import { useSettings } from "../context/settings";
@@ -80,9 +81,6 @@ function CartItem({ item, currency, onIncrease, onDecrease, onRemove }) {
   );
 }
 
-const PANEL_BUTTON =
-  "mt-4 block w-full rounded-lg bg-white px-6 py-3 text-center font-secondary font-semibold text-primary-900 transition-colors hover:bg-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-
 function NextStep({ user, isInitializing }) {
   if (user?.license === "free") {
     return (
@@ -97,17 +95,6 @@ function NextStep({ user, isInitializing }) {
   return (
     <Link to={signedOut ? "/account?redirect=/checkout" : "/checkout"} className={PANEL_BUTTON}>
       Proceed to Checkout
-    </Link>
-  );
-}
-
-function ContinueShopping() {
-  return (
-    <Link to="/shop" className="mb-5 inline-flex items-center gap-1 py-1 font-secondary text-detail text-primary-600 hover:text-primary-900 transition">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M19 12H5M12 19l-7-7 7-7" />
-      </svg>
-      Continue Shopping
     </Link>
   );
 }
@@ -151,7 +138,7 @@ export default function Cart() {
   if (!isBrowser || isLoading) {
     return (
       <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
-        <ContinueShopping />
+        <BackLink to="/shop">Continue Shopping</BackLink>
         <h1 className="font-primary text-title-page text-primary-900">Your Cart</h1>
         <CartSkeleton />
       </div>
@@ -198,7 +185,7 @@ export default function Cart() {
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
-      <ContinueShopping />
+      <BackLink to="/shop">Continue Shopping</BackLink>
       <h1 className="font-primary text-title-page text-primary-900">Your Cart ({totalQuantity})</h1>
       <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-3 lg:gap-8">
         <ul className="divide-y divide-primary-200 rounded-xl border border-primary-200 bg-white shadow-sm lg:col-span-2">
@@ -214,8 +201,10 @@ export default function Cart() {
           ))}
         </ul>
         <OrderSummary
-          subtotal={subtotalFormatted}
-          delivery={deliveryMethods.directDownload !== false ? "Instant download" : "By email"}
+          rows={[
+            ["Subtotal", subtotalFormatted],
+            ["Delivery", deliveryMethods.directDownload !== false ? "Instant download" : "By email"],
+          ]}
           total={totalFormatted}
           action={<NextStep user={user} isInitializing={isInitializing} />}
         />
