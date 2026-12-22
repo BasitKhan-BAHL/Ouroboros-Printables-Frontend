@@ -215,7 +215,7 @@ function OrderRow({ order }) {
         className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 px-4 py-4 text-left transition-colors hover:bg-primary-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900 sm:grid-cols-[minmax(0,1fr)_auto_minmax(4.5rem,auto)_auto] sm:px-6"
       >
         <span className="min-w-0">
-          <span className="line-clamp-2 font-secondary text-title-item text-primary-900 sm:line-clamp-1">
+          <span className="line-clamp-2 font-secondary text-detail font-semibold text-primary-900 sm:line-clamp-1">
             {items.map((item) => item.title).join(", ") || "Order"}
           </span>
           <span className="mt-text block font-secondary text-detail text-primary-600">
@@ -254,7 +254,7 @@ function OrderRow({ order }) {
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-3 first:pt-0 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
                 >
                   <div className="min-w-0">
-                    <p className="font-secondary text-detail font-semibold text-primary-900 wrap-anywhere">{item.title}</p>
+                    <p className="font-secondary text-label font-semibold text-primary-900 wrap-anywhere">{item.title}</p>
                     <p className="font-secondary text-detail tabular-nums text-primary-600">
                       {item.quantity} × {formatPrice(item.price, currency)}
                     </p>
