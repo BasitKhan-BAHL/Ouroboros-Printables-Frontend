@@ -168,7 +168,7 @@ export default function About() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-500 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                 />
               </div>
               <div>
@@ -180,7 +180,7 @@ export default function About() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your@email.com"
-                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-500 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                 />
               </div>
               <div>
@@ -192,7 +192,7 @@ export default function About() {
                   onChange={(e) => setMessage(e.target.value)}
                   rows={4}
                   placeholder="How can we help?"
-                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-500 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-300 bg-primary-100 px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                 />
               </div>
               <button

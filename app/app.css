@@ -21,6 +21,9 @@
   --color-primary-800: #27272a;
   --color-primary-900: #18181b;
   --color-primary: var(--color-primary-900);
+  /* Placeholder hints in fields: between 500 and 600, so they reach 5:1 on
+     white, primary-50 and primary-100 fields and stay lighter than typed text. */
+  --color-placeholder: oklch(52% 0.016 286);
 
   /* Secondary = accent (reddish-orange links, light peach card backgrounds) */
   --color-secondary-100: #fff7ed;
@@ -216,6 +219,12 @@ body {
   select,
   textarea {
     font-weight: 300;
+  }
+
+  /* One placeholder colour on every form. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-placeholder);
   }
 }
 

@@ -95,7 +95,7 @@ export default function AdminLayout() {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-primary-900 placeholder-primary-400 focus:border-primary-900 focus:outline-none focus:ring-1 focus:ring-primary-900"
+                  className="w-full rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-primary-900 focus:border-primary-900 focus:outline-none focus:ring-1 focus:ring-primary-900"
                   placeholder="admin"
                 />
               </div>
@@ -107,7 +107,7 @@ export default function AdminLayout() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-primary-900 placeholder-primary-400 focus:border-primary-900 focus:outline-none focus:ring-1 focus:ring-primary-900"
+                  className="w-full rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-primary-900 focus:border-primary-900 focus:outline-none focus:ring-1 focus:ring-primary-900"
                   placeholder="••••••••"
                 />
               </div>
