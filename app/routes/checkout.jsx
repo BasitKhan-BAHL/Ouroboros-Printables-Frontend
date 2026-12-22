@@ -1,8 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { Link, useNavigate } from "react-router";
 import { useCart } from "../context/cart";
 import { useAuth } from "../context/auth";
+import { useSettings } from "../context/settings";
+import { formatPrice } from "../catalog";
+import { formatLongDate } from "../utils/formatLongDate";
 import { goToCheckout } from "../utils/goToCheckout";
+import { useLicenseDetails } from "../utils/useLicenseDetails";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 
@@ -36,41 +40,185 @@ function Spinner() {
   );
 }
 
-function LicenseCard({ license }) {
-  const tier = license || "free";
-  const cardClass =
-    tier === "enterprise"
-      ? "border-purple-200 bg-purple-50 text-purple-900"
-      : tier === "commercial"
-        ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-        : "border-amber-200 bg-amber-50 text-amber-900";
+// False while the server renders and on the first client render that has to
+// match it. The cart is only known in the browser.
+const subscribeToNothing = () => () => {};
+const useIsBrowser = () => useSyncExternalStore(subscribeToNothing, () => true, () => false);
 
+const CARD = "rounded-xl border border-primary-200 bg-white shadow-sm";
+const MAIN_BUTTON =
+  "inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary-900 px-6 py-3 font-secondary font-semibold text-white transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto";
+
+function CardSkeleton({ lines }) {
   return (
-    <div className={`mt-3 rounded-lg border p-4 ${cardClass}`}>
-      <div className="flex items-center justify-between">
-        <p className="font-secondary text-detail font-semibold uppercase tracking-wide opacity-80">
-          Current License
-        </p>
-        <span className="rounded-full bg-white/70 px-2.5 py-1 font-secondary text-detail font-bold capitalize">
-          {tier}
-        </span>
-      </div>
-      <p className="mt-text font-secondary text-detail">
-        {tier === "free"
-          ? "Upgrade to a paid license to continue checkout."
-          : "Your license is active and eligible for checkout."}
-      </p>
+    <div className={`${CARD} space-y-4 p-5 sm:p-6`}>
+      <div className="h-5 w-32 animate-pulse rounded bg-primary-200 motion-reduce:animate-none" />
+      {Array.from({ length: lines }).map((_, i) => (
+        <div key={i} className="h-4 animate-pulse rounded bg-primary-100 motion-reduce:animate-none" />
+      ))}
     </div>
   );
 }
 
+function Detail({ label, value, note }) {
+  return (
+    <div className="min-w-0">
+      <dt className="font-secondary text-detail text-primary-600">{label}</dt>
+      <dd className="mt-text">
+        <span className="block font-secondary font-semibold text-primary-900 wrap-anywhere">{value}</span>
+        {note && <span className="block font-secondary text-detail text-primary-600">{note}</span>}
+      </dd>
+    </div>
+  );
+}
+
+function DetailsCard({ user, hasPaidLicense, phone, onPhoneChange }) {
+  const license = useLicenseDetails(user.license);
+  // A plain space holds the line while the license's name loads.
+  const licenseName = !hasPaidLicense
+    ? "No active license"
+    : license === undefined
+      ? "\u00a0"
+      : license?.title || <span className="capitalize">{user.license} License</span>;
+
+  return (
+    <section aria-labelledby="details-title" className={`${CARD} p-5 sm:p-6`}>
+      <h2 id="details-title" className="font-primary text-title-card text-primary-900">Your Details</h2>
+      <div className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <dl className="contents">
+          <Detail label="Name" value={user.name} />
+          <Detail label="Email" value={user.email} note="Your receipt will be sent here" />
+          <Detail
+            label="License"
+            value={licenseName}
+            note={hasPaidLicense && user.licenseExpiresAt ? `Active until ${formatLongDate(user.licenseExpiresAt)}` : null}
+          />
+        </dl>
+        <div className="min-w-0">
+          <label htmlFor="checkout-phone" className="block font-secondary text-detail text-primary-600">Phone (optional)</label>
+          <PhoneInput
+            id="checkout-phone"
+            international
+            defaultCountry="US"
+            // The field's own word for empty is undefined. Handing it "" would
+            // make it start over while someone is typing.
+            value={phone || undefined}
+            onChange={(value) => onPhoneChange(value || "")}
+            className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus-within:border-primary-900 focus-within:ring-2 focus-within:ring-primary-100 [&_.PhoneInputInput]:min-w-0 [&_.PhoneInputInput]:border-none [&_.PhoneInputInput]:pl-2 [&_.PhoneInputInput]:focus:outline-none [&_.PhoneInputInput]:focus:ring-0"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SummaryCard({ items, subtotal, total, currency }) {
+  return (
+    <section aria-labelledby="summary-title" className={`${CARD} overflow-hidden`}>
+      <div className="p-5 sm:p-6">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="summary-title" className="font-primary text-title-card text-primary-900">Order Summary</h2>
+          <Link to="/cart" className="shrink-0 py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 transition-colors hover:text-primary-900">
+            Edit cart
+          </Link>
+        </div>
+
+        <ul className="mt-2 divide-y divide-primary-100">
+          {items.map((item) => (
+            <li key={item.productId} className="flex items-center gap-4 py-4">
+              <img src={item.categoryImage} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-primary-100 object-cover" />
+              <div className="min-w-0 flex-1">
+                <p className="font-primary text-title-item text-primary-900 wrap-anywhere">{item.product.title}</p>
+                <p className="mt-text font-secondary text-detail tabular-nums text-primary-600">
+                  {item.quantity} × {formatPrice(item.product.price, currency)}
+                </p>
+              </div>
+              <p className="shrink-0 font-secondary font-semibold tabular-nums text-primary-900">{item.lineTotalFormatted}</p>
+            </li>
+          ))}
+        </ul>
+
+        <dl className="space-y-text border-t border-primary-200 pt-4 font-secondary text-detail">
+          <div className="flex justify-between gap-4">
+            <dt className="text-primary-600">Subtotal</dt>
+            <dd className="tabular-nums text-primary-900">{subtotal}</dd>
+          </div>
+          <div className="flex justify-between gap-4">
+            <dt className="text-primary-600">Sales tax</dt>
+            <dd className="text-right text-primary-900">Shown before you pay</dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* The same dark panel as the receipt and the license card. */}
+      <div className="flex items-baseline justify-between gap-4 bg-primary-900 px-5 py-4 font-primary text-title-card text-white sm:px-6">
+        <span>Total</span>
+        <span className="tabular-nums">{total}</span>
+      </div>
+    </section>
+  );
+}
+
+function PaymentCard({ user, hasPaidLicense, usesStripe, hasDownloads, isProcessing, error, onPay }) {
+  let message;
+  let action;
+  if (!user) {
+    message = <p>Sign in to finish your order. Your cart will still be here.</p>;
+    action = <Link to="/account?redirect=/checkout" className={MAIN_BUTTON}>Sign In</Link>;
+  } else if (!hasPaidLicense) {
+    message = <p>You need a paid license before you can buy products. You'll come back here afterwards.</p>;
+    action = <Link to="/licenses?redirect=/checkout" className={MAIN_BUTTON}>Choose a License</Link>;
+  } else {
+    message = usesStripe ? (
+      <>
+        <p>
+          You'll pay on Stripe's secure page, which shows any sales tax before you confirm. Then you come back here for
+          your receipt{hasDownloads && " and downloads"}.
+        </p>
+        <p className="mt-2 flex items-start gap-2 text-primary-600">
+          <span className="mt-[0.2em]"><LockIcon /></span>
+          Your card details go straight to Stripe. We never see them.
+        </p>
+      </>
+    ) : (
+      <p>Payment is processed securely. You'll see any sales tax before you pay.</p>
+    );
+    action = (
+      <button id="btn-pay" type="button" onClick={onPay} disabled={isProcessing} className={MAIN_BUTTON}>
+        {isProcessing && <Spinner />}
+        {isProcessing ? "Opening payment…" : "Continue to Payment"}
+      </button>
+    );
+  }
+
+  return (
+    <section aria-labelledby="payment-title" className={`${CARD} p-5 sm:p-6`}>
+      <h2 id="payment-title" className="font-primary text-title-card text-primary-900">Payment</h2>
+      {error && (
+        <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-secondary text-detail text-red-700">
+          {error}
+        </p>
+      )}
+      <div className="mt-3 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+        <div className="max-w-prose font-secondary text-detail text-primary-700">{message}</div>
+        {action}
+      </div>
+    </section>
+  );
+}
+
 export default function Checkout() {
-  const { items, subtotalFormatted, totalFormatted, totalQuantity, clear } = useCart();
-  const { user } = useAuth();
+  const { items, subtotalFormatted, totalFormatted, clear, isLoading: isCartLoading, loadFailed } = useCart();
+  const { user, isInitializing } = useAuth();
+  const { settings, currency, deliveryMethods } = useSettings();
+  const isBrowser = useIsBrowser();
   const navigate = useNavigate();
   const hasPaidLicense = !!user?.license && user.license !== "free";
 
-  const [phone, setPhone] = useState("");
+  // Starts as the number on the account. null: not edited here.
+  const [editedPhone, setEditedPhone] = useState(null);
+  const accountPhone = /^\+\d{6,15}$/.test(user?.phone || "") ? user.phone : "";
+  const phone = editedPhone ?? accountPhone;
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState("");
   // Holds the order data after API call — needed to store in session for receipt
@@ -164,22 +312,31 @@ export default function Checkout() {
     }
   };
 
-  if (!items.length) {
+  const isEmpty = isBrowser && !isCartLoading && !items.length;
+
+  if (isEmpty) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 text-center sm:px-8">
-        <h1 className="font-primary text-title-page text-primary-900">Your cart is empty</h1>
+        <h1 className="font-primary text-title-page text-primary-900">
+          {loadFailed ? "Your cart couldn't be loaded" : "Your cart is empty"}
+        </h1>
         <p className="mt-text font-secondary text-primary-600">
-          Add some products to your cart before checking out.
+          {loadFailed ? "Nothing was removed from it. Please try again." : "Add some products to your cart before checking out."}
         </p>
-        <Link
-          to="/shop"
-          className="mt-6 inline-block rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white hover:bg-primary-800"
-        >
-          Start Shopping
-        </Link>
+        {loadFailed ? (
+          <button type="button" onClick={() => window.location.reload()} className={`mt-6 ${MAIN_BUTTON}`}>
+            Try again
+          </button>
+        ) : (
+          <Link to="/shop" className={`mt-6 ${MAIN_BUTTON}`}>
+            Start Shopping
+          </Link>
+        )}
       </div>
     );
   }
+
+  const isLoading = !isBrowser || isCartLoading || isInitializing;
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
@@ -191,140 +348,36 @@ export default function Checkout() {
       </Link>
       <h1 className="font-primary text-title-page text-primary-900">Checkout</h1>
 
-      <div className="mt-8 flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:gap-8">
-        {/* ── Your Details ── */}
-        <div className="order-1 lg:col-span-2 lg:col-start-1 lg:row-start-1">
-          <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
-            <h2 className="font-primary text-title-card text-primary-900">Your Details</h2>
-            <LicenseCard license={user?.license} />
-            <div className="mt-4 space-y-4">
-              <div>
-                <label htmlFor="checkout-email" className="block font-secondary text-detail font-medium text-primary-900">Email Address</label>
-                <input
-                  id="checkout-email"
-                  type="email"
-                  readOnly
-                  value={user?.email || ""}
-                  className="mt-text w-full rounded-lg border border-primary-200 bg-primary-100 px-4 py-2 font-secondary text-primary-900 cursor-not-allowed focus:outline-none"
-                />
-                <p className="mt-text font-secondary text-detail text-primary-500">Your receipt will be sent here</p>
-              </div>
-              <div>
-                <label htmlFor="checkout-name" className="block font-secondary text-detail font-medium text-primary-900">Full Name</label>
-                <input
-                  id="checkout-name"
-                  type="text"
-                  readOnly
-                  value={user?.name || ""}
-                  className="mt-text w-full rounded-lg border border-primary-200 bg-primary-100 px-4 py-2 font-secondary text-primary-900 cursor-not-allowed focus:outline-none"
-                />
-              </div>
-              <div>
-                <label htmlFor="checkout-phone" className="block font-secondary text-detail font-medium text-primary-900 mb-text">Phone Number (Optional)</label>
-                <PhoneInput
-                  id="checkout-phone"
-                  international
-                  defaultCountry="US"
-                  value={phone}
-                  onChange={setPhone}
-                  className="w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus-within:border-primary-400 [&_.PhoneInputInput]:rounded-md [&_.PhoneInputInput]:border-none [&_.PhoneInputInput]:pl-2 [&_.PhoneInputInput]:focus:outline-none [&_.PhoneInputInput]:focus:ring-0"
-                />
-              </div>
+      {/* Phones: details, summary, payment. Desktop: the summary moves to the right. */}
+      {isLoading ? (
+        <div role="status" className="mt-8 grid gap-6 lg:grid-cols-3 lg:gap-8">
+          <span className="sr-only">Loading your order</span>
+          <div className="lg:col-span-2"><CardSkeleton lines={4} /></div>
+          <div><CardSkeleton lines={4} /></div>
+        </div>
+      ) : (
+        <div className="mt-8 grid gap-6 lg:grid-cols-3 lg:grid-rows-[auto_1fr] lg:gap-x-8">
+          {user && (
+            <div className="min-w-0 lg:col-span-2 lg:col-start-1 lg:row-start-1">
+              <DetailsCard user={user} hasPaidLicense={hasPaidLicense} phone={phone} onPhoneChange={setEditedPhone} />
             </div>
+          )}
+          <div className="min-w-0 lg:col-start-3 lg:row-span-2 lg:row-start-1">
+            <SummaryCard items={items} subtotal={subtotalFormatted} total={totalFormatted} currency={currency} />
+          </div>
+          <div className={`min-w-0 lg:col-span-2 lg:col-start-1 ${user ? "lg:row-start-2" : "lg:row-start-1"}`}>
+            <PaymentCard
+              user={user}
+              hasPaidLicense={hasPaidLicense}
+              usesStripe={settings.payment_provider === "stripe"}
+              hasDownloads={deliveryMethods.directDownload !== false}
+              isProcessing={isProcessing}
+              error={error}
+              onPay={handlePay}
+            />
           </div>
         </div>
-
-        {/* ── Payment ── */}
-        <div className="order-3 lg:col-span-2 lg:col-start-1 lg:row-start-2">
-          <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
-            <h2 className="font-primary text-title-card text-primary-900">Payment</h2>
-
-            {error && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-detail text-red-600 border border-red-200 font-semibold">
-                {error}
-              </div>
-            )}
-
-            <div className="mt-4 rounded-lg border border-secondary-200 bg-secondary-50 p-4 font-secondary text-detail text-secondary-700 text-center">
-              Payment is processed securely. You'll see any sales tax before you pay.
-            </div>
-
-            <button
-              id="btn-pay"
-              type="button"
-              onClick={handlePay}
-              disabled={isProcessing || !hasPaidLicense}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 py-3.5 font-secondary font-bold text-white shadow hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
-            >
-              {isProcessing ? (
-                <Spinner />
-              ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
-                  <line x1="1" y1="10" x2="23" y2="10" />
-                </svg>
-              )}
-              {isProcessing ? "Processing..." : `Pay ${totalFormatted}`}
-            </button>
-            {!hasPaidLicense && (
-              <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 font-secondary text-detail text-amber-800">
-                A paid license is required before product checkout.
-                <button
-                  type="button"
-                  onClick={() => navigate("/licenses?redirect=/checkout")}
-                  className="ml-1 font-semibold underline underline-offset-2"
-                >
-                  Buy a license first
-                </button>
-                .
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* ── Order Summary ── */}
-        <div className="order-2 lg:col-span-1 lg:col-start-3 lg:row-span-2 lg:row-start-1">
-          <div className="rounded-xl border border-primary-200 bg-white p-4 sm:p-6 shadow-sm">
-            <h2 className="font-primary text-title-card text-primary-900">Order Summary</h2>
-            <div className="mt-4 space-y-4 border-b border-primary-100 pb-4">
-              {items.map((item) => (
-                <div key={item.productId} className="flex gap-4">
-                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-secondary-100">
-                    <img
-                      src={item.categoryImage}
-                      alt={item.product.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-primary text-title-item text-primary-900">{item.product.title}</p>
-                    <p className="mt-text font-secondary text-detail text-primary-500">Qty: {item.quantity}</p>
-                  </div>
-                  <p className="font-secondary text-price text-primary-900">{item.lineTotalFormatted}</p>
-                </div>
-              ))}
-            </div>
-            <div className="space-y-text border-b border-primary-100 py-4 font-secondary text-primary-900">
-              <div className="flex justify-between">
-                <span>Subtotal</span>
-                <span>{subtotalFormatted}</span>
-              </div>
-              <div className="flex justify-between text-primary-600">
-                <span>Items</span>
-                <span>{totalQuantity}</span>
-              </div>
-            </div>
-            <div className="flex justify-between py-4 font-primary text-title-card text-primary-900">
-              <span>Total</span>
-              <span>{totalFormatted}</span>
-            </div>
-            <p className="flex items-center gap-2 font-secondary text-detail text-primary-500">
-              <LockIcon />
-              Secure checkout
-            </p>
-          </div>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

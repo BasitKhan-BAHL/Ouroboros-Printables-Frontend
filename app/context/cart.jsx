@@ -86,30 +86,41 @@ export function CartProvider({ children }) {
     }
   }, [state]);
 
-  // Fetch missing products dynamically
-  useEffect(() => {
-    async function loadMissingProducts() {
-      const missingIds = state.items
-        .map((i) => i.productId)
-        .filter((id) => !productsCache[id]);
+  // Products in the cart that no longer exist in the shop. Remembered so they
+  // are asked for once, not over and over.
+  const [unavailableIds, setUnavailableIds] = useState([]);
+  const [loadFailed, setLoadFailed] = useState(false);
 
-      if (missingIds.length > 0) {
-        try {
-          const results = await Promise.all(missingIds.map((id) => getProduct(id)));
-          setProductsCache((prev) => {
-            const next = { ...prev };
-            missingIds.forEach((id, index) => {
-              if (results[index]) next[id] = results[index];
-            });
-            return next;
-          });
-        } catch (err) {
-          console.error("Failed to load products for cart:", err);
-        }
+  // Fetch missing products dynamically
+  const missingIds = state.items
+    .map((i) => i.productId)
+    .filter((id) => !productsCache[id] && !unavailableIds.includes(id));
+  const missingKey = missingIds.join("|");
+
+  useEffect(() => {
+    if (!missingIds.length) return;
+    async function loadMissingProducts() {
+      setLoadFailed(false);
+      try {
+        const results = await Promise.all(missingIds.map((id) => getProduct(id)));
+        const found = {};
+        const gone = [];
+        missingIds.forEach((id, index) => {
+          if (results[index]) found[id] = results[index];
+          else gone.push(id);
+        });
+        setProductsCache((prev) => ({ ...prev, ...found }));
+        setUnavailableIds((prev) => [...prev, ...gone]);
+      } catch (err) {
+        console.error("Failed to load products for cart:", err);
+        setLoadFailed(true);
       }
     }
     loadMissingProducts();
-  }, [state.items, productsCache]);
+    // missingKey stands for missingIds, which is a new array on every render.
+  }, [missingKey]);
+
+  const isLoading = missingIds.length > 0 && !loadFailed;
 
   // Category images are only a fallback for cart items whose product has no
   // image of its own. Fetching every category on every page cost each visitor
@@ -162,6 +173,8 @@ export function CartProvider({ children }) {
 
     return {
       items: detailedItems,
+      isLoading, // products are still being fetched, so `items` is incomplete
+      loadFailed,
       subtotal,
       subtotalFormatted: formatPrice(subtotal, currency),
       total: subtotal,
@@ -173,7 +186,7 @@ export function CartProvider({ children }) {
       removeItem: (productId) => dispatch({ type: "REMOVE", productId }),
       clear: () => dispatch({ type: "CLEAR" }),
     };
-  }, [state, productsCache, categoriesCache, currency]);
+  }, [state, productsCache, categoriesCache, currency, isLoading, loadFailed]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

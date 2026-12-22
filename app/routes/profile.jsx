@@ -3,8 +3,9 @@ import { Link, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
 import { useCart } from "../context/cart";
 import { useSettings } from "../context/settings";
-import { formatPrice, getLicenses } from "../catalog";
+import { formatPrice } from "../catalog";
 import { formatLongDate } from "../utils/formatLongDate";
+import { useLicenseDetails } from "../utils/useLicenseDetails";
 import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
 
 // Never cached by Vercel's CDN: see utils/cacheHeaders.js.
@@ -417,20 +418,7 @@ const ENDS_SOON_DAYS = 7;
 
 function SubscriptionCard({ user }) {
   const hasLicense = user.license !== "free";
-  // The name and description customers see on the licenses page.
-  // undefined: still loading. null: couldn't be loaded, so show the plain name.
-  const [details, setDetails] = useState(undefined);
-
-  useEffect(() => {
-    if (!hasLicense) return;
-    let ignore = false;
-    getLicenses()
-      .then((all) => !ignore && setDetails(all.find((license) => license._id === user.license) || null))
-      .catch(() => !ignore && setDetails(null));
-    return () => {
-      ignore = true;
-    };
-  }, [hasLicense, user.license]);
+  const details = useLicenseDetails(user.license);
 
   if (!hasLicense) {
     return (
