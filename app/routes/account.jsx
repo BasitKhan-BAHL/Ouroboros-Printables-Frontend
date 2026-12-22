@@ -392,13 +392,13 @@ export default function Account() {
   // Handle Google OAuth callback token arriving in URL
   useEffect(() => {
     if (!tokenParam) { setVerifyingToken(false); return; }
-    loginWithToken(tokenParam).then((user) => {
+    loginWithToken(tokenParam).catch((err) => {
+      setError(err.message);
+    }).finally(() => {
+      // Signed in or not, the token never stays in the address.
       const url = new URL(window.location.href);
       url.searchParams.delete("token");
       window.history.replaceState({}, "", url.toString());
-      setVerifyingToken(false);
-    }).catch(() => {
-      setError("Google sign-in failed. Please try again.");
       setVerifyingToken(false);
     });
   }, [tokenParam]);

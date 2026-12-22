@@ -4,6 +4,7 @@ const AuthContext = createContext(null);
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
+// The customer sign-in. Admins have their own: see adminAuth.js.
 const getToken = () =>
   typeof window !== "undefined" ? window.localStorage.getItem("token") : null;
 
@@ -23,8 +24,9 @@ export function AuthProvider({ children }) {
         const res = await fetch(`${API_BASE}/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-        if (res.ok) {
-          const data = await res.json();
+        const data = res.ok ? await res.json() : null;
+        // Admins used to share this token, so an old one may still be saved.
+        if (data && !data.user.isAdmin) {
           setUser(data.user);
         } else {
           window.localStorage.removeItem("token");
@@ -38,6 +40,9 @@ export function AuthProvider({ children }) {
   }, []);
 
   const persistSession = (token, userData) => {
+    if (userData.isAdmin) {
+      throw new Error("Admin accounts can't sign in to the shop. Please use a customer account.");
+    }
     if (typeof window !== "undefined") {
       window.localStorage.setItem("token", token);
     }
@@ -123,15 +128,12 @@ export function AuthProvider({ children }) {
 
   // Called after Google OAuth callback — receives token from ?token= URL param
   const loginWithToken = async (token) => {
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem("token", token);
-    }
     const res = await fetch(`${API_BASE}/auth/me`, {
       headers: { Authorization: `Bearer ${token}` },
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Failed to fetch user");
-    setUser(data.user);
+    }).catch(() => null);
+    const data = res?.ok ? await res.json() : null;
+    if (!data) throw new Error("Google sign-in failed. Please try again.");
+    persistSession(token, data.user);
     return data.user;
   };
   
@@ -153,8 +155,6 @@ export function AuthProvider({ children }) {
 
   const isProfileComplete = useMemo(() => {
     if (!user) return false;
-    // Admin accounts should not be blocked by business profile completion flow.
-    if (user.isAdmin) return true;
     return !!(
       user.businessName &&
       user.businessNature &&
