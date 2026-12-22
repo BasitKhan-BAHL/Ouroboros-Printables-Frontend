@@ -148,12 +148,12 @@ export default function Cart() {
   if (!items.length && loadFailed) {
     return (
       <div className="mx-auto flex min-h-[50vh] max-w-2xl flex-col items-center justify-center px-6 py-16 text-center sm:px-8">
-        <h1 className="font-primary text-title-page text-primary-900">Your cart couldn't be loaded</h1>
-        <p className="mt-text font-secondary text-primary-600">Nothing was removed from it. Please try again.</p>
+        <h1 className="font-primary text-title-page text-primary-900 max-sm:text-title-section">Your cart couldn't be loaded</h1>
+        <p className="mt-text font-secondary text-primary-600 max-sm:text-hero-body">Nothing was removed from it. Please try again.</p>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-8 rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white hover:bg-primary-800"
+          className="mt-8 rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white hover:bg-primary-800 max-sm:py-3.5 max-sm:text-detail"
         >
           Try again
         </button>
@@ -171,11 +171,11 @@ export default function Cart() {
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
           </svg>
         </div>
-        <h1 className="mt-8 font-primary text-title-page text-primary-900">Your cart is empty</h1>
-        <p className="mt-text font-secondary text-primary-600">Browse our collection and add some products to your cart.</p>
+        <h1 className="mt-8 font-primary text-title-page text-primary-900 max-sm:text-title-section">Your cart is empty</h1>
+        <p className="mt-text font-secondary text-primary-600 max-sm:text-hero-body">Browse our collection and add some products to your cart.</p>
         <Link
           to="/shop"
-          className="mt-8 inline-block rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white hover:bg-primary-800"
+          className="mt-8 inline-block rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white hover:bg-primary-800 max-sm:py-3.5 max-sm:text-detail"
         >
           Start Shopping
         </Link>
