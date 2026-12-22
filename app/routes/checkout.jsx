@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
+import OrderSummary from "../components/OrderSummary";
 import { useCart } from "../context/cart";
 import { useAuth } from "../context/auth";
 import { useSettings } from "../context/settings";
@@ -108,50 +109,22 @@ function DetailsCard({ user, hasPaidLicense, phone, onPhoneChange }) {
   );
 }
 
-function SummaryCard({ items, subtotal, total, currency }) {
+function OrderItems({ items, currency }) {
   return (
-    <section aria-labelledby="summary-title" className={`${CARD} overflow-hidden`}>
-      <div className="p-5 sm:p-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 id="summary-title" className="font-primary text-title-card text-primary-900">Order Summary</h2>
-          <Link to="/cart" className="shrink-0 py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 transition-colors hover:text-primary-900">
-            Edit cart
-          </Link>
-        </div>
-
-        <ul className="mt-2 divide-y divide-primary-100">
-          {items.map((item) => (
-            <li key={item.productId} className="flex items-center gap-4 py-4">
-              <img src={item.categoryImage} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-primary-100 object-cover" />
-              <div className="min-w-0 flex-1">
-                <p className="font-primary text-title-item text-primary-900 wrap-anywhere">{item.product.title}</p>
-                <p className="mt-text font-secondary text-detail tabular-nums text-primary-600">
-                  {item.quantity} × {formatPrice(item.product.price, currency)}
-                </p>
-              </div>
-              <p className="shrink-0 font-secondary font-semibold tabular-nums text-primary-900">{item.lineTotalFormatted}</p>
-            </li>
-          ))}
-        </ul>
-
-        <dl className="space-y-text border-t border-primary-200 pt-4 font-secondary text-detail">
-          <div className="flex justify-between gap-4">
-            <dt className="text-primary-600">Subtotal</dt>
-            <dd className="tabular-nums text-primary-900">{subtotal}</dd>
+    <ul className="mt-2 divide-y divide-primary-100">
+      {items.map((item) => (
+        <li key={item.productId} className="flex items-center gap-4 py-4">
+          <img src={item.categoryImage} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-primary-100 object-cover" />
+          <div className="min-w-0 flex-1">
+            <p className="font-primary text-title-item text-primary-900 wrap-anywhere">{item.product.title}</p>
+            <p className="mt-text font-secondary text-detail tabular-nums text-primary-600">
+              {item.quantity} × {formatPrice(item.product.price, currency)}
+            </p>
           </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-primary-600">Sales tax</dt>
-            <dd className="text-right text-primary-900">Shown before you pay</dd>
-          </div>
-        </dl>
-      </div>
-
-      {/* The same dark panel as the receipt and the license card. */}
-      <div className="flex items-baseline justify-between gap-4 bg-primary-900 px-5 py-4 font-primary text-title-card text-white sm:px-6">
-        <span>Total</span>
-        <span className="tabular-nums">{total}</span>
-      </div>
-    </section>
+          <p className="shrink-0 font-secondary font-semibold tabular-nums text-primary-900">{item.lineTotalFormatted}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -359,7 +332,17 @@ export default function Checkout() {
             </div>
           )}
           <div className="min-w-0 lg:col-start-3 lg:row-span-2 lg:row-start-1">
-            <SummaryCard items={items} subtotal={subtotalFormatted} total={totalFormatted} currency={currency} />
+            <OrderSummary
+              subtotal={subtotalFormatted}
+              total={totalFormatted}
+              headerLink={
+                <Link to="/cart" className="shrink-0 py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 transition-colors hover:text-primary-900">
+                  Edit cart
+                </Link>
+              }
+            >
+              <OrderItems items={items} currency={currency} />
+            </OrderSummary>
           </div>
           <div className={`min-w-0 lg:col-span-2 lg:col-start-1 ${user ? "lg:row-start-2" : "lg:row-start-1"}`}>
             <PaymentCard
