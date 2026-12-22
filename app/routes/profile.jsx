@@ -78,7 +78,7 @@ function StatusBadge({ status }) {
     refunded: "bg-gray-100 text-gray-600 border-gray-200",
   };
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-secondary text-badge uppercase ${map[status] || map.processing}`}>
+    <span className={`inline-flex items-center rounded-full border px-2 py-px font-secondary text-[0.625rem]/4 font-semibold uppercase tracking-wide ${map[status] || map.processing}`}>
       {status === "pending" ? "payment pending" : status}
     </span>
   );
@@ -212,7 +212,7 @@ function OrderRow({ order }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 px-4 py-4 text-left transition-colors hover:bg-primary-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900 sm:grid-cols-[minmax(0,1fr)_auto_minmax(5.5rem,auto)_auto] sm:px-6"
+        className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 px-4 py-4 text-left transition-colors hover:bg-primary-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900 sm:grid-cols-[minmax(0,1fr)_auto_minmax(4.5rem,auto)_auto] sm:px-6"
       >
         <span className="min-w-0">
           <span className="line-clamp-2 font-secondary text-title-item text-primary-900 sm:line-clamp-1">
@@ -223,10 +223,10 @@ function OrderRow({ order }) {
             <span className="ml-3 text-primary-500">#{shortId}</span>
           </span>
         </span>
-        <span className="col-start-1 row-start-2 mt-2 justify-self-start sm:col-start-2 sm:row-start-1 sm:mt-0">
+        <span className="col-start-1 row-start-2 mt-2 flex justify-self-start sm:col-start-2 sm:row-start-1 sm:mt-0">
           <StatusBadge status={isPaid ? order.orderStatus : order.paymentStatus} />
         </span>
-        <span className="col-start-2 row-start-1 text-right font-primary text-price tabular-nums text-primary-900 sm:col-start-3">
+        <span className="col-start-2 row-start-1 text-right font-secondary text-detail font-semibold tabular-nums text-primary-900 sm:col-start-3">
           {formatPrice(order.total, currency)}
         </span>
         <span className="col-start-3 row-start-1 text-primary-500 sm:col-start-4">
