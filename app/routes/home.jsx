@@ -532,7 +532,7 @@ export default function Home() {
         <div className="mx-auto max-w-[90rem] px-6 text-center sm:px-8">
           <h2 className="font-primary text-home-heading text-primary-900">Instant Digital Delivery</h2>
           <p className="mx-auto mt-text max-w-2xl font-secondary text-base text-primary-600">
-            All products are delivered instantly after purchase. Download your files or access your content immediately via email or your account.
+            All products are delivered instantly after purchase. Download your files or access your content immediately from your account.
           </p>
           <div className="mx-auto mt-12 grid max-w-2xl gap-8 sm:grid-cols-2">
             <div>
