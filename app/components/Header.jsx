@@ -94,7 +94,7 @@ export function Header() {
             <NavLink
               to="/shop"
               className={({ isActive }) =>
-                `text-base ${isActive ? "font-semibold text-primary-900" : "font-medium text-primary-700 hover:text-primary-900"}`
+                `text-base ${isActive ? "font-semibold text-primary-900" : "font-normal text-primary-700 hover:text-primary-900"}`
               }
             >
               Shop
@@ -104,7 +104,7 @@ export function Header() {
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `text-base ${isActive ? "font-semibold text-primary-900" : "font-medium text-primary-700 hover:text-primary-900"}`
+                `text-base ${isActive ? "font-semibold text-primary-900" : "font-normal text-primary-700 hover:text-primary-900"}`
               }
             >
               About
@@ -114,7 +114,7 @@ export function Header() {
             <NavLink
               to="/policies"
               className={({ isActive }) =>
-                `text-base ${isActive ? "font-semibold text-primary-900" : "font-medium text-primary-700 hover:text-primary-900"}`
+                `text-base ${isActive ? "font-semibold text-primary-900" : "font-normal text-primary-700 hover:text-primary-900"}`
               }
             >
               Policies
@@ -166,22 +166,22 @@ export function Header() {
         <div className="md:hidden border-t border-primary-200 bg-primary-50 px-6 py-4 sm:px-8 absolute w-full shadow-lg">
           <ul className="flex flex-col gap-1">
             <li>
-              <NavLink to="/shop" className="block py-2.5 text-base font-medium text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to="/shop" className={({ isActive }) => `block py-2.5 text-base ${isActive ? "font-semibold text-primary-900" : "font-normal text-primary-700"}`} onClick={closeMobileMenu}>
                 Shop
               </NavLink>
             </li>
             <li>
-              <NavLink to="/about" className="block py-2.5 text-base font-medium text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to="/about" className={({ isActive }) => `block py-2.5 text-base ${isActive ? "font-semibold text-primary-900" : "font-normal text-primary-700"}`} onClick={closeMobileMenu}>
                 About
               </NavLink>
             </li>
             <li>
-              <NavLink to="/policies" className="block py-2.5 text-base font-medium text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to="/policies" className={({ isActive }) => `block py-2.5 text-base ${isActive ? "font-semibold text-primary-900" : "font-normal text-primary-700"}`} onClick={closeMobileMenu}>
                 Policies
               </NavLink>
             </li>
             <li className="mt-2 border-t border-primary-200 pt-3">
-              <NavLink to={user ? "/profile" : "/account"} className="flex items-center gap-2 py-2.5 text-base font-medium text-primary-900" onClick={closeMobileMenu}>
+              <NavLink to={user ? "/profile" : "/account"} className={({ isActive }) => `flex items-center gap-2 py-2.5 text-base ${isActive ? "font-semibold text-primary-900" : "font-normal text-primary-700"}`} onClick={closeMobileMenu}>
                 <UserIcon />
                 {user ? "Your Profile" : "Sign In / Create Account"}
               </NavLink>
