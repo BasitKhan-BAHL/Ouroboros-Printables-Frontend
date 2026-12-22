@@ -565,7 +565,7 @@ export default function Account() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                 />
               </div>
               <div>
@@ -577,7 +577,7 @@ export default function Account() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                 />
               </div>
               <button
@@ -602,7 +602,7 @@ export default function Account() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -615,7 +615,7 @@ export default function Account() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
               </div>
@@ -630,7 +630,7 @@ export default function Account() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Jane Doe"
-                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -656,7 +656,7 @@ export default function Account() {
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder="Ouroboros Inc."
-                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -667,7 +667,7 @@ export default function Account() {
                     value={businessNature}
                     onChange={(e) => setBusinessNature(e.target.value)}
                     placeholder="E-commerce, etc."
-                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                    className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                   />
                 </div>
               </div>
@@ -680,7 +680,7 @@ export default function Account() {
                   value={businessLocation}
                   onChange={(e) => setBusinessLocation(e.target.value)}
                   placeholder="City, Country"
-                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                 />
               </div>
 
@@ -692,7 +692,7 @@ export default function Account() {
                   value={businessSocial}
                   onChange={(e) => setBusinessSocial(e.target.value)}
                   placeholder="https://instagram.com/..."
-                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 placeholder:text-primary-400 focus:border-primary-400 focus:outline-none"
+                  className="mt-text w-full rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-primary-900 focus:border-primary-400 focus:outline-none"
                 />
               </div>
 
