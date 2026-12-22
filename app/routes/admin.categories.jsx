@@ -221,7 +221,7 @@ export default function AdminCategories() {
           {formError && <div className="rounded bg-red-50 p-3 text-detail text-red-600 border border-red-200">{formError}</div>}
           
           <div>
-            <label className="mb-text block text-detail font-semibold text-primary-900">Unique Slug ID (Optional)</label>
+            <label className="mb-text block text-detail font-medium text-primary-900">Unique Slug ID (Optional)</label>
             <input
               type="text"
               disabled={!!editingCategory}
@@ -235,7 +235,7 @@ export default function AdminCategories() {
             )}
           </div>
           <div>
-            <label className="mb-text block text-detail font-semibold text-primary-900">Display Title</label>
+            <label className="mb-text block text-detail font-medium text-primary-900">Display Title</label>
             <input
               type="text"
               required
@@ -245,7 +245,7 @@ export default function AdminCategories() {
             />
           </div>
           <div>
-            <label className="mb-text block text-detail font-semibold text-primary-900">Description Tagline</label>
+            <label className="mb-text block text-detail font-medium text-primary-900">Description Tagline</label>
             <textarea
               required
               value={description}
@@ -254,7 +254,7 @@ export default function AdminCategories() {
             />
           </div>
           <div>
-            <label className="mb-text block text-detail font-semibold text-primary-900">Category Image</label>
+            <label className="mb-text block text-detail font-medium text-primary-900">Category Image</label>
             <div className={`group relative flex aspect-video w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary-200 bg-slate-50 transition-all hover:border-primary-400 ${image ? "overflow-hidden" : ""}`}>
               {image ? (
                 <>

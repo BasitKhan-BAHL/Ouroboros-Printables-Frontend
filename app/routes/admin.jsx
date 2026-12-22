@@ -89,7 +89,7 @@ export default function AdminLayout() {
               )}
 
               <div>
-                <label className="block font-secondary text-detail font-semibold text-primary-900 mb-text">Username</label>
+                <label className="block font-secondary text-detail font-medium text-primary-900 mb-text">Username</label>
                 <input
                   type="text"
                   required
@@ -101,7 +101,7 @@ export default function AdminLayout() {
               </div>
 
               <div>
-                <label className="block font-secondary text-detail font-semibold text-primary-900 mb-text">Password</label>
+                <label className="block font-secondary text-detail font-medium text-primary-900 mb-text">Password</label>
                 <input
                   type="password"
                   required

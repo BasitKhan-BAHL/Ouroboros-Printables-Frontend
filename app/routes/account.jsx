@@ -275,7 +275,7 @@ function CompleteProfileScreen({ onComplete }) {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <label className="block font-secondary text-detail font-semibold text-primary-900">Business Name</label>
+              <label className="block font-secondary text-detail font-medium text-primary-900">Business Name</label>
               <input
                 type="text"
                 required
@@ -286,7 +286,7 @@ function CompleteProfileScreen({ onComplete }) {
               />
             </div>
             <div>
-              <label className="block font-secondary text-detail font-semibold text-primary-900">Nature of Business</label>
+              <label className="block font-secondary text-detail font-medium text-primary-900">Nature of Business</label>
               <input
                 type="text"
                 required
@@ -299,7 +299,7 @@ function CompleteProfileScreen({ onComplete }) {
           </div>
 
           <div>
-            <label className="block font-secondary text-detail font-semibold text-primary-900">Social Link (Insta/Web/FB/TikTok)</label>
+            <label className="block font-secondary text-detail font-medium text-primary-900">Social Link (Insta/Web/FB/TikTok)</label>
             <input
               type="text"
               required
@@ -311,7 +311,7 @@ function CompleteProfileScreen({ onComplete }) {
           </div>
 
           <div>
-            <label className="block font-secondary text-detail font-semibold text-primary-900">Location of Operation</label>
+            <label className="block font-secondary text-detail font-medium text-primary-900">Location of Operation</label>
             <input
               type="text"
               required
@@ -323,7 +323,7 @@ function CompleteProfileScreen({ onComplete }) {
           </div>
 
           <div>
-            <label className="block font-secondary text-detail font-semibold text-primary-900">Phone Number</label>
+            <label className="block font-secondary text-detail font-medium text-primary-900">Phone Number</label>
             <PhoneInput
               international
               defaultCountry="US"
@@ -557,7 +557,7 @@ export default function Account() {
           {activeTab === "signin" ? (
             <form id="form-signin" onSubmit={handleSignIn} className="space-y-4">
               <div>
-                <label className="block font-secondary text-detail font-semibold text-primary-900">Email</label>
+                <label className="block font-secondary text-detail font-medium text-primary-900">Email</label>
                 <input
                   id="input-signin-email"
                   type="email"
@@ -569,7 +569,7 @@ export default function Account() {
                 />
               </div>
               <div>
-                <label className="block font-secondary text-detail font-semibold text-primary-900">Password</label>
+                <label className="block font-secondary text-detail font-medium text-primary-900">Password</label>
                 <input
                   id="input-signin-password"
                   type="password"
@@ -594,7 +594,7 @@ export default function Account() {
             <form id="form-create" onSubmit={handleCreateAccount} className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-secondary text-detail font-semibold text-primary-900">Email</label>
+                  <label className="block font-secondary text-detail font-medium text-primary-900">Email</label>
                   <input
                     id="input-create-email"
                     type="email"
@@ -606,7 +606,7 @@ export default function Account() {
                   />
                 </div>
                 <div>
-                  <label className="block font-secondary text-detail font-semibold text-primary-900">Password</label>
+                  <label className="block font-secondary text-detail font-medium text-primary-900">Password</label>
                   <input
                     id="input-create-password"
                     type="password"
@@ -622,7 +622,7 @@ export default function Account() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-secondary text-detail font-semibold text-primary-900">Buyer Name</label>
+                  <label className="block font-secondary text-detail font-medium text-primary-900">Buyer Name</label>
                   <input
                     id="input-create-name"
                     type="text"
@@ -634,7 +634,7 @@ export default function Account() {
                   />
                 </div>
                 <div>
-                  <label className="block font-secondary text-detail font-semibold text-primary-900">Phone Number</label>
+                  <label className="block font-secondary text-detail font-medium text-primary-900">Phone Number</label>
                   <PhoneInput
                     international
                     defaultCountry="US"
@@ -649,7 +649,7 @@ export default function Account() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block font-secondary text-detail font-semibold text-primary-900">Business Name</label>
+                  <label className="block font-secondary text-detail font-medium text-primary-900">Business Name</label>
                   <input
                     type="text"
                     required
@@ -660,7 +660,7 @@ export default function Account() {
                   />
                 </div>
                 <div>
-                  <label className="block font-secondary text-detail font-semibold text-primary-900">Nature of Business</label>
+                  <label className="block font-secondary text-detail font-medium text-primary-900">Nature of Business</label>
                   <input
                     type="text"
                     required
@@ -673,7 +673,7 @@ export default function Account() {
               </div>
 
               <div>
-                <label className="block font-secondary text-detail font-semibold text-primary-900">Business Location</label>
+                <label className="block font-secondary text-detail font-medium text-primary-900">Business Location</label>
                 <input
                   type="text"
                   required
@@ -685,7 +685,7 @@ export default function Account() {
               </div>
 
               <div>
-                <label className="block font-secondary text-detail font-semibold text-primary-900">Social Link (Instagram / Website / Facebook / TikTok)</label>
+                <label className="block font-secondary text-detail font-medium text-primary-900">Social Link (Instagram / Website / Facebook / TikTok)</label>
                 <input
                   type="text"
                   required

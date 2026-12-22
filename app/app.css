@@ -49,6 +49,7 @@
      Each role has one size, line height and weight.
 
        text-base           16px   body text, form fields, main buttons, navbar links
+                                  (text typed in fields is light, 300)
        text-detail         14px   specs, tables, field labels, hints, messages,
                                   breadcrumbs, small buttons, footer text
        text-label          13px   category names and captions
@@ -206,6 +207,15 @@ body {
   }
   p {
     text-wrap: pretty;
+  }
+
+  /* Text typed into fields, and their placeholder hints, is light (300).
+     In the base layer, so a weight class on a field still wins: the sign-up
+     code boxes keep their bold digits. */
+  input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="file"]),
+  select,
+  textarea {
+    font-weight: 300;
   }
 }
 

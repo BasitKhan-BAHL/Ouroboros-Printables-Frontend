@@ -159,7 +159,7 @@ export default function LicenseManager() {
             </h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">License ID (e.g. commercial)</label>
+                <label className="mb-text block font-secondary text-detail font-medium text-primary-900">License ID (e.g. commercial)</label>
                 <input
                   type="text"
                   required
@@ -171,7 +171,7 @@ export default function LicenseManager() {
                 />
               </div>
               <div>
-                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Title</label>
+                <label className="mb-text block font-secondary text-detail font-medium text-primary-900">Title</label>
                 <input
                   type="text"
                   required
@@ -182,7 +182,7 @@ export default function LicenseManager() {
                 />
               </div>
               <div>
-                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Description</label>
+                <label className="mb-text block font-secondary text-detail font-medium text-primary-900">Description</label>
                 <textarea
                   required
                   value={formData.description}
@@ -194,7 +194,7 @@ export default function LicenseManager() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Price (€)</label>
+                  <label className="mb-text block font-secondary text-detail font-medium text-primary-900">Price (€)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -205,7 +205,7 @@ export default function LicenseManager() {
                   />
                 </div>
                 <div>
-                  <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Period</label>
+                  <label className="mb-text block font-secondary text-detail font-medium text-primary-900">Period</label>
                   <input
                     type="text"
                     required
@@ -217,7 +217,7 @@ export default function LicenseManager() {
                 </div>
               </div>
               <div>
-                <label className="mb-text block font-secondary text-detail font-semibold text-primary-900">Features (comma separated)</label>
+                <label className="mb-text block font-secondary text-detail font-medium text-primary-900">Features (comma separated)</label>
                 <textarea
                   required
                   value={formData.features}

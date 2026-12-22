@@ -322,7 +322,7 @@ export default function AdminProducts() {
           {formError && <div className="rounded bg-red-50 p-3 text-detail text-red-600 border border-red-200">{formError}</div>}
 
           <div>
-            <label className="mb-text block text-detail font-semibold text-primary-900">Product Title</label>
+            <label className="mb-text block text-detail font-medium text-primary-900">Product Title</label>
             <input
               type="text"
               required
@@ -332,7 +332,7 @@ export default function AdminProducts() {
             />
           </div>
           <div>
-            <label className="mb-text block text-detail font-semibold text-primary-900">Description</label>
+            <label className="mb-text block text-detail font-medium text-primary-900">Description</label>
             <textarea
               required
               value={description}
@@ -342,7 +342,7 @@ export default function AdminProducts() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="mb-text block text-detail font-semibold text-primary-900">Price ({currency})</label>
+              <label className="mb-text block text-detail font-medium text-primary-900">Price ({currency})</label>
               <input
                 type="number"
                 step="0.01"
@@ -354,7 +354,7 @@ export default function AdminProducts() {
               />
             </div>
             <div>
-              <label className="mb-text block text-detail font-semibold text-primary-900">Category</label>
+              <label className="mb-text block text-detail font-medium text-primary-900">Category</label>
               <select
                 required
                 value={categoryId}
@@ -370,7 +370,7 @@ export default function AdminProducts() {
           </div>
 
           <div>
-            <label className="mb-text mt-2 block text-detail font-semibold text-primary-900">Digital Product File</label>
+            <label className="mb-text mt-2 block text-detail font-medium text-primary-900">Digital Product File</label>
             <div className={`relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed transition-all ${fileName ? 'border-secondary-300 bg-secondary-50/30' : 'border-primary-200 hover:border-primary-400 bg-slate-50'}`}>
               <input
                 type="file"
@@ -431,7 +431,7 @@ export default function AdminProducts() {
           </div>
 
           <div>
-            <label className="mb-text block text-detail font-semibold text-primary-900">Product Preview Image</label>
+            <label className="mb-text block text-detail font-medium text-primary-900">Product Preview Image</label>
             <div className={`group relative flex aspect-video w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary-200 bg-slate-50 transition-all hover:border-primary-400 ${image ? "overflow-hidden" : ""}`}>
               {image ? (
                 <>

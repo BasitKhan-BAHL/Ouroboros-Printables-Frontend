@@ -160,7 +160,7 @@ export default function About() {
             )}
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               <div>
-                <label htmlFor="contact-name" className="block font-secondary text-detail font-semibold text-primary-900">Name</label>
+                <label htmlFor="contact-name" className="block font-secondary text-detail font-medium text-primary-900">Name</label>
                 <input
                   id="contact-name"
                   type="text"
@@ -172,7 +172,7 @@ export default function About() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="block font-secondary text-detail font-semibold text-primary-900">Email</label>
+                <label htmlFor="contact-email" className="block font-secondary text-detail font-medium text-primary-900">Email</label>
                 <input
                   id="contact-email"
                   type="email"
@@ -184,7 +184,7 @@ export default function About() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-message" className="block font-secondary text-detail font-semibold text-primary-900">Message</label>
+                <label htmlFor="contact-message" className="block font-secondary text-detail font-medium text-primary-900">Message</label>
                 <textarea
                   id="contact-message"
                   required
