@@ -47,8 +47,27 @@ const HEADINGS = {
   refunded: "Order Refunded",
 };
 
+/** How the buyer gets their files, following the admin's delivery settings. */
+function DeliveryNote({ order, methods }) {
+  const byEmail = methods.email !== false && order.productDeliveryStatus !== "failed";
+  const byDownload = methods.directDownload !== false;
+  const profileLink = (
+    <Link to="/profile" className="font-semibold text-primary-900 underline underline-offset-2">your profile</Link>
+  );
+
+  if (!byEmail) return byDownload ? <>You can download your files from {profileLink}.</> : null;
+  return (
+    <>
+      {/* Emails go out about a minute after the payment. */}
+      {order.productDeliveryStatus === "sent" ? "Your files have been sent to " : "Your files will be emailed in a few minutes to "}
+      <strong className="wrap-anywhere">{order.customerEmail}</strong>.
+      {byDownload && <> You can also download them from {profileLink}.</>}
+    </>
+  );
+}
+
 export default function Receipt() {
-  const { currency: shopCurrency } = useSettings();
+  const { currency: shopCurrency, deliveryMethods, loading: settingsLoading } = useSettings();
   const { user, isInitializing } = useAuth();
   const { clear } = useCart();
   const navigate = useNavigate();
@@ -362,8 +381,9 @@ export default function Receipt() {
               {isPaid && (
                 <>
                   Thank you for your purchase,{" "}
-                  <strong className="text-primary-900">{order.customerName}</strong>!
-                  Your downloads have been sent to <strong className="wrap-anywhere">{order.customerEmail}</strong>.
+                  <strong className="text-primary-900">{order.customerName}</strong>!{" "}
+                  {/* Wait for the shop's settings, so this never names a delivery method that's off. */}
+                  {!settingsLoading && <DeliveryNote order={order} methods={deliveryMethods} />}
                 </>
               )}
               {order.paymentStatus === "pending" &&
