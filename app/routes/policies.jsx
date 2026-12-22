@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getLicenses } from "../catalog";
+import { formatPrice, getLicenses } from "../catalog";
 import { useSettings } from "../context/settings";
 import { periodName } from "../utils/licenseRules";
 
@@ -63,20 +63,18 @@ const PERIOD_WORDS = {
   "1 year": "one (1) year",
 };
 
+/** What a license costs, as set in the admin. id is "commercial" or "enterprise". */
+function LicensePrice({ licenses, id }) {
+  const { settings, currency } = useSettings();
+  const license = licenses.find((l) => l._id === id);
+  // Until the server's settings are here, the currency is only a default. Those
+  // settings always name the payment provider; the default ones don't.
+  if (!license || !settings.payment_provider) return <li>The price is shown when you buy it (subject to change).</li>;
+  return <li>Pricing starts from {formatPrice(license.price, currency)} (subject to change).</li>;
+}
+
 /** How long licenses last, as set in the admin. */
-function LicenseDuration() {
-  const [licenses, setLicenses] = useState([]);
-
-  useEffect(() => {
-    let ignore = false;
-    getLicenses()
-      .then((all) => !ignore && setLicenses(all))
-      .catch((err) => console.error(err));
-    return () => {
-      ignore = true;
-    };
-  }, []);
-
+function LicenseDuration({ licenses }) {
   const periods = licenses.map((license) => PERIOD_WORDS[periodName(license)]);
   // Still true while the licenses are loading, or if they can't be loaded.
   let text = "Each license is valid from purchase for the period shown when you buy it.";
@@ -124,14 +122,14 @@ const policies = [
     id: "terms",
     title: "Licensing Terms",
     open: false,
-    content: (
+    content: (licenses) => (
       <div className="space-y-4 font-secondary text-primary-800">
         <div>
           <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">1. Commercial Use License</h4>
           <ul className="list-disc pl-5 space-y-1">
             <li>Permits printing and selling physical items to end customers (retail).</li>
             <li>You may add your own business name or logo to the printed product.</li>
-            <li>Pricing starts from €10.99 (subject to change).</li>
+            <LicensePrice licenses={licenses} id="commercial" />
           </ul>
         </div>
         <div>
@@ -139,11 +137,11 @@ const policies = [
           <ul className="list-disc pl-5 space-y-1">
             <li>Permits selling physical items to both business and non-business customers.</li>
             <li>You may add your own business name or logo to the printed product.</li>
-            <li>Pricing starts from €20.99 (subject to change).</li>
+            <LicensePrice licenses={licenses} id="enterprise" />
           </ul>
         </div>
         <div className="border-t border-primary-100 pt-4">
-          <LicenseDuration />
+          <LicenseDuration licenses={licenses} />
           <p className="mt-text italic">Licenses are non-transferable and all rights not expressly granted remain reserved by Ouroboros.</p>
         </div>
       </div>
@@ -216,6 +214,17 @@ function ChevronUp() {
 
 export default function Policies() {
   const [openId, setOpenId] = useState("privacy");
+  const [licenses, setLicenses] = useState([]);
+
+  useEffect(() => {
+    let ignore = false;
+    getLicenses()
+      .then((all) => !ignore && setLicenses(all))
+      .catch((err) => console.error(err));
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8">
@@ -241,7 +250,7 @@ export default function Policies() {
               </button>
               {isOpen && (
                 <div className="border-t border-primary-100 px-4 py-4 text-detail leading-snug sm:px-6">
-                  {item.content}
+                  {typeof item.content === "function" ? item.content(licenses) : item.content}
                 </div>
               )}
             </div>

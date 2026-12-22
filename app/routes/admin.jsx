@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router";
 import logo from "../assets/logo.jpeg";
 import Icon from "../components/admin/Icon";
-import { CARD, FormError, PRIMARY, TextField } from "../components/admin/ui";
+import { CARD, PRIMARY, TextField } from "../components/admin/ui";
+import { FormError } from "../components/form";
 import { useAdminSession } from "../context/adminAuth";
 import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
 

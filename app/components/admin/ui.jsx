@@ -1,5 +1,6 @@
 // The parts every admin page is built from, so they all look and work the same.
 import { useEffect, useId, useRef } from "react";
+import { Field, FormError } from "../form";
 import Icon from "./Icon";
 
 // ─── Buttons ─────────────────────────────────────────────────────────────────
@@ -103,18 +104,6 @@ export const TD = "px-3 py-3 align-middle first:pl-4 last:pr-4 sm:first:pl-5 sm:
 export const INPUT =
   "block min-h-10 w-full rounded-lg border border-primary-300 bg-white px-3 py-1.5 font-secondary text-detail text-primary-900 transition-colors hover:border-primary-400 focus:border-primary-900 focus:ring-2 focus:ring-primary-200 focus:outline-none disabled:border-primary-200 disabled:bg-primary-100 disabled:text-primary-600 pointer-coarse:min-h-12";
 
-/** A label, one field and an optional hint. children gets the ids to put on the field. */
-export function Field({ label, hint, children }) {
-  const id = useId();
-  return (
-    <div className="font-secondary text-detail">
-      <label htmlFor={id} className="mb-text block font-medium text-primary-900">{label}</label>
-      {children({ id, "aria-describedby": hint ? `${id}-hint` : undefined })}
-      {hint && <p id={`${id}-hint`} className="mt-text text-label font-normal text-primary-600">{hint}</p>}
-    </div>
-  );
-}
-
 export function TextField({ label, hint, rows, className = "", ...props }) {
   const Tag = rows ? "textarea" : "input";
   return (
@@ -151,11 +140,6 @@ export function CheckboxField({ label, hint, ...props }) {
       </span>
     </label>
   );
-}
-
-export function FormError({ children }) {
-  if (!children) return null;
-  return <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-secondary text-detail text-red-700">{children}</p>;
 }
 
 // ─── Pop-ups ─────────────────────────────────────────────────────────────────
