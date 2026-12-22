@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { useAuth } from "../context/auth";
+import { useCart } from "../context/cart";
 import { useSettings } from "../context/settings";
 import { formatPrice } from "../catalog";
 
@@ -39,19 +40,44 @@ function StatusBadge({ status }) {
   );
 }
 
+const HEADINGS = {
+  paid: "Order Confirmed",
+  pending: "Payment Pending",
+  failed: "Payment Failed",
+  refunded: "Order Refunded",
+};
+
 export default function Receipt() {
-  const { currency } = useSettings();
-  const { user } = useAuth();
+  const { currency: shopCurrency } = useSettings();
+  const { user, isInitializing } = useAuth();
+  const { clear } = useCart();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const orderId = searchParams.get("orderId");
+  const cameFromPayment = searchParams.get("checkout") === "success";
   const printRef = useRef(null);
 
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Stripe sends the buyer here after paying. Empty the cart once, then drop the
+  // marker so reloading this page later leaves a new cart alone.
   useEffect(() => {
+    if (!cameFromPayment) return;
+    clear();
+    setSearchParams(
+      (params) => {
+        params.delete("checkout");
+        return params;
+      },
+      { replace: true, preventScrollReset: true }
+    );
+  }, [cameFromPayment]);
+
+  useEffect(() => {
+    // After a full page load the sign-in is restored a moment later.
+    if (isInitializing) return;
     const load = async () => {
       // 1️⃣  Try session storage first (just paid — instant data)
       if (!orderId) {
@@ -111,7 +137,7 @@ export default function Receipt() {
       }
     };
     load();
-  }, [orderId, user]);
+  }, [orderId, user, isInitializing]);
 
   const handlePrint = () => window.print();
 
@@ -138,6 +164,14 @@ export default function Receipt() {
   }
 
   const shortId = order._id?.toString().slice(-8).toUpperCase();
+  const isPaid = order.paymentStatus === "paid";
+  const currency = order.currencySymbol || shopCurrency;
+  // Tax is either added to the prices or already inside them.
+  const taxAdded = order.total - (order.subtotal - (order.discount || 0)) > 0.005;
+  const extraRows = [
+    order.discount > 0 && ["Discount", `-${formatPrice(order.discount, currency)}`],
+    order.tax > 0 && [taxAdded ? "Tax" : "Tax (included)", formatPrice(order.tax, currency)],
+  ].filter(Boolean);
 
   return (
     <>
@@ -227,12 +261,14 @@ export default function Receipt() {
           {/* Header */}
           <div className="bg-primary-900 px-5 py-8 text-center sm:px-8">
             <p className="font-secondary text-label uppercase tracking-[3px] text-primary-400">Ouroboros Printables</p>
-            <h1 className="mt-text font-primary text-title-page text-white">Order Confirmed</h1>
-            <div className="mx-auto mt-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/20">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
+            <h1 className="mt-text font-primary text-title-page text-white">{HEADINGS[order.paymentStatus] || HEADINGS.pending}</h1>
+            {isPaid && (
+              <div className="mx-auto mt-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/20">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+            )}
           </div>
 
           {/* Meta Info */}
@@ -303,6 +339,13 @@ export default function Receipt() {
                 ))}
               </tbody>
               <tfoot>
+                {extraRows.map(([label, amount]) => (
+                  <tr key={label} className="text-right font-secondary text-detail text-primary-700">
+                    <td className="hidden pt-4 sm:table-cell print:table-cell" />
+                    <td colSpan="2" className="pt-4">{label}</td>
+                    <td className="pt-4 pl-3">{amount}</td>
+                  </tr>
+                ))}
                 {/* The unit price column is hidden on phones, so its cell here is too. */}
                 <tr className="text-right font-primary text-title-card text-primary-900">
                   <td className="hidden pt-4 sm:table-cell print:table-cell" />
@@ -316,9 +359,17 @@ export default function Receipt() {
           {/* Footer */}
           <div className="border-t border-primary-100 px-5 py-5 text-center sm:px-8">
             <p className="font-secondary text-detail text-primary-600">
-              Thank you for your purchase,{" "}
-              <strong className="text-primary-900">{order.customerName}</strong>!
-              Your downloads have been sent to <strong className="wrap-anywhere">{order.customerEmail}</strong>.
+              {isPaid && (
+                <>
+                  Thank you for your purchase,{" "}
+                  <strong className="text-primary-900">{order.customerName}</strong>!
+                  Your downloads have been sent to <strong className="wrap-anywhere">{order.customerEmail}</strong>.
+                </>
+              )}
+              {order.paymentStatus === "pending" &&
+                "We haven't received the payment for this order yet. If you've just paid, this page updates in a few seconds. Some bank payments take a few days."}
+              {order.paymentStatus === "failed" && "The payment for this order didn't go through, so nothing was charged."}
+              {order.paymentStatus === "refunded" && "This order was refunded, so its downloads are no longer available."}
             </p>
             <div className="no-print mt-4 flex flex-wrap justify-center gap-3">
               <Link to="/shop" className="rounded-lg bg-primary-900 px-5 py-2 font-secondary text-detail font-semibold text-white hover:bg-primary-800 transition">
