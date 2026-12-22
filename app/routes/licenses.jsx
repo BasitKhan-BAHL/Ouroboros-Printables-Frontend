@@ -210,15 +210,24 @@ export default function Licenses() {
     }
   };
 
+  // The name it's sold under, below. The plain name is only for when the list
+  // couldn't be loaded.
+  const currentLicenseName =
+    user?.license === "free"
+      ? "Free"
+      : licenses.find((license) => license._id === user?.license)?.title || `${user?.license} License`;
+  const showCurrentLicense = !!user?.license && (user.license === "free" || !isLoading);
+
   return (
     <div className="mx-auto max-w-5xl px-6 py-16 sm:px-8">
       <div className="text-center">
         <h1 className="font-primary text-title-page text-primary-900">Your Account</h1>
         <p className="mt-text font-secondary text-primary-600">Manage your licenses</p>
       </div>
+      {/* Hidden, not removed, while the list loads, so the page doesn't jump. */}
       {user?.license && (
-        <p className="mt-4 text-center font-secondary text-detail text-primary-700">
-          Current license: <span className="font-semibold capitalize">{user.license === "free" ? "Free" : `${user.license} License`}</span>
+        <p className={`${showCurrentLicense ? "" : "invisible"} mt-4 text-center font-secondary text-detail text-primary-700`}>
+          Current license: <span className="font-semibold capitalize">{currentLicenseName}</span>
           {user.licenseExpiresAt && ` until ${formatLongDate(user.licenseExpiresAt)}`}
         </p>
       )}

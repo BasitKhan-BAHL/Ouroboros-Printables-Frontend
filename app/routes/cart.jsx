@@ -3,6 +3,7 @@ import { useCart } from "../context/cart";
 import { useAuth } from "../context/auth";
 import { useSettings } from "../context/settings";
 import { formatPrice } from "../catalog";
+import { useIsBrowser } from "../utils/useIsBrowser";
 
 export function meta() {
   return [
@@ -20,11 +21,78 @@ function RemoveIcon() {
   );
 }
 
+function ContinueShopping() {
+  return (
+    <Link to="/shop" className="mb-5 inline-flex items-center gap-1 py-1 font-secondary text-detail text-primary-600 hover:text-primary-900 transition">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
+      Continue Shopping
+    </Link>
+  );
+}
+
+const SKELETON = "animate-pulse rounded motion-reduce:animate-none";
+
+function CartSkeleton() {
+  return (
+    <div role="status" className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <span className="sr-only">Loading your cart</span>
+      <div className="rounded-xl border border-primary-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-2">
+        {[0, 1].map((i) => (
+          <div key={i} className="flex gap-4 border-b border-primary-100 py-5 first:pt-0 last:border-0 last:pb-0 sm:gap-5">
+            <div className={`h-20 w-20 shrink-0 bg-primary-200 sm:h-24 sm:w-24 ${SKELETON}`} />
+            <div className="flex-1 space-y-3">
+              <div className={`h-4 w-1/2 bg-primary-200 ${SKELETON}`} />
+              <div className={`h-3 w-16 bg-primary-100 ${SKELETON}`} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="self-start rounded-xl border border-primary-200 bg-white p-6 shadow-sm">
+        <div className={`h-5 w-32 bg-primary-200 ${SKELETON}`} />
+        <div className={`mt-5 h-4 bg-primary-100 ${SKELETON}`} />
+        <div className={`mt-3 h-4 bg-primary-100 ${SKELETON}`} />
+        <div className={`mt-6 h-11 bg-primary-200 ${SKELETON}`} />
+      </div>
+    </div>
+  );
+}
+
 export default function Cart() {
   const { currency } = useSettings();
-  const { items, subtotalFormatted, totalFormatted, totalQuantity, increment, decrement, removeItem } = useCart();
+  const { items, subtotalFormatted, totalFormatted, totalQuantity, increment, decrement, removeItem, isLoading, loadFailed } = useCart();
+  const isBrowser = useIsBrowser();
   const { user } = useAuth();
   const navigate = useNavigate();
+
+  // The saved cart is known only in the browser, and its products load after
+  // that. Until then, don't say it's empty.
+  if (!isBrowser || isLoading) {
+    return (
+      <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
+        <ContinueShopping />
+        <h1 className="font-primary text-title-page text-primary-900">Your Cart</h1>
+        <CartSkeleton />
+      </div>
+    );
+  }
+
+  if (!items.length && loadFailed) {
+    return (
+      <div className="mx-auto flex min-h-[50vh] max-w-2xl flex-col items-center justify-center px-6 py-16 text-center sm:px-8">
+        <h1 className="font-primary text-title-page text-primary-900">Your cart couldn't be loaded</h1>
+        <p className="mt-text font-secondary text-primary-600">Nothing was removed from it. Please try again.</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="mt-8 rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white hover:bg-primary-800"
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
 
   if (!items.length) {
     return (
@@ -50,12 +118,7 @@ export default function Cart() {
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
-      <Link to="/shop" className="mb-5 inline-flex items-center gap-1 py-1 font-secondary text-detail text-primary-600 hover:text-primary-900 transition">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M19 12H5M12 19l-7-7 7-7" />
-        </svg>
-        Continue Shopping
-      </Link>
+      <ContinueShopping />
       <h1 className="font-primary text-title-page text-primary-900">Your Cart ({totalQuantity})</h1>
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
