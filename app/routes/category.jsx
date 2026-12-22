@@ -47,6 +47,34 @@ function CategoryMessage({ title, children }) {
   );
 }
 
+function ProductCard({ product, category, currency }) {
+  return (
+    <Link
+      to={`/shop/category/${category._id || category.slug}/${product._id || product.id}`}
+      className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-md transition hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
+    >
+      <div className="aspect-square overflow-hidden rounded-lg bg-primary-100">
+        <img src={product.image || category.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h2 className="line-clamp-2 font-primary text-title-item text-primary-900 wrap-anywhere">{product.title}</h2>
+        {product.description && (
+          <p className="mt-text line-clamp-2 font-secondary text-detail text-primary-600 wrap-anywhere">{product.description}</p>
+        )}
+        {/* At the bottom, so prices line up across a row of cards. */}
+        <div className="mt-auto flex items-center justify-between gap-4 pt-5">
+          <p className="font-secondary text-price tabular-nums text-primary-900">{formatPrice(product.price, currency)}</p>
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-100 text-primary-900 transition-colors group-hover:bg-primary-900 group-hover:text-white" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default function Category() {
   const { currency } = useSettings();
   const { categoryId } = useParams();
@@ -109,32 +137,16 @@ export default function Category() {
             Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="overflow-hidden rounded-xl bg-white shadow-md border border-slate-100">
                 <div className="aspect-square bg-slate-200 animate-pulse"></div>
-                <div className="p-6">
+                <div className="p-5">
                   <div className="h-5 w-3/4 rounded bg-slate-200 animate-pulse"></div>
-                  <div className="mt-text h-4 w-1/3 rounded bg-slate-200 animate-pulse"></div>
+                  <div className="mt-3 h-4 w-full rounded bg-slate-200 animate-pulse"></div>
+                  <div className="mt-6 h-6 w-1/3 rounded bg-slate-200 animate-pulse"></div>
                 </div>
               </div>
             ))
           ) : (
             products.map((product) => (
-              <Link
-                key={product._id || product.id}
-                to={`/shop/category/${categoryId}/${product._id || product.id}`}
-                className="overflow-hidden rounded-xl bg-white shadow-md transition hover:shadow-lg"
-              >
-                <div className="aspect-square overflow-hidden rounded-lg bg-primary-100">
-                  <img
-                    src={product.image || category.image}
-                    alt={product.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <h2 className="font-primary text-title-item text-primary-900">{product.title}</h2>
-                  <p className="mt-text font-secondary text-price text-primary-900">{formatPrice(product.price, currency)}</p>
-                </div>
-              </Link>
+              <ProductCard key={product._id || product.id} product={product} category={category} currency={currency} />
             ))
           )}
         </div>
