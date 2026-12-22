@@ -59,7 +59,7 @@ const policies = [
     title: "Privacy Policy",
     open: false,
     content: (
-      <div className="space-y-4 font-secondary text-primary-800">
+      <div className="space-y-3 font-secondary text-primary-800">
         <p>We collect necessary information such as name, email, and billing details to process orders. We do not sell your data to third parties for marketing.</p>
         <p>We use cookies to maintain functionality and analyze site usage. You have the right to access, correct, or delete your personal data by contacting support.</p>
         <PaymentPrivacy />
@@ -71,9 +71,9 @@ const policies = [
     title: "Licensing & Usage",
     open: true,
     content: (
-      <div className="space-y-4 font-secondary text-primary-800">
+      <div className="space-y-3 font-secondary text-primary-800">
         <p className="font-semibold text-primary-900">Get started by creating an account and purchasing a license. Our model supports your business growth:</p>
-        <ul className="list-disc pl-5 space-y-text">
+        <ul className="list-disc pl-5 space-y-1">
           <li>All products are sold as digital PDF files.</li>
           <li>Commercial use is permitted for physical (hardcopy) products only.</li>
           <li>You are free to print and sell the designs under your own brand.</li>
@@ -90,10 +90,10 @@ const policies = [
     title: "Licensing Terms",
     open: false,
     content: (
-      <div className="space-y-6 font-secondary text-primary-800">
+      <div className="space-y-4 font-secondary text-primary-800">
         <div>
           <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">1. Commercial Use License</h4>
-          <ul className="list-disc pl-5 space-y-text">
+          <ul className="list-disc pl-5 space-y-1">
             <li>Permits printing and selling physical items to end customers (retail).</li>
             <li>You may add your own business name or logo to the printed product.</li>
             <li>Pricing starts from €10.99 (subject to change).</li>
@@ -101,7 +101,7 @@ const policies = [
         </div>
         <div>
           <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">2. Extended Commercial Use License</h4>
-          <ul className="list-disc pl-5 space-y-text">
+          <ul className="list-disc pl-5 space-y-1">
             <li>Permits selling physical items to both business and non-business customers.</li>
             <li>You may add your own business name or logo to the printed product.</li>
             <li>Pricing starts from €20.99 (subject to change).</li>
@@ -119,7 +119,7 @@ const policies = [
     title: "Disclaimer & Terms of Use",
     open: false,
     content: (
-      <div className="space-y-4 font-secondary text-primary-800">
+      <div className="space-y-3 font-secondary text-primary-800">
         <p>All finished designs are the intellectual property of Ouroboros and protected by copyright. Unauthorized reproduction or digital resale is strictly prohibited.</p>
         <p>All products are test-printed, but results may vary based on your equipment. Our products are intended for <span className="font-bold">paper products only</span>.</p>
         <p className="font-bold text-primary-900 underline">Ouroboros does not use AI-generated content in its designs.</p>
@@ -132,7 +132,7 @@ const policies = [
     title: "Purchases & Refund Policy",
     open: false,
     content: (
-      <div className="space-y-4 font-secondary text-primary-800">
+      <div className="space-y-3 font-secondary text-primary-800">
         <PaymentProvider />
         <div>
           <h4 className="font-primary text-title-item font-medium text-primary-900 mb-text">Refunds</h4>
@@ -148,10 +148,10 @@ const policies = [
     title: "Copyright & License Notice",
     open: false,
     content: (
-      <div className="space-y-4 font-secondary text-primary-800">
+      <div className="space-y-3 font-secondary text-primary-800">
         <p>Digital files remain the property of Ouroboros. You are granted a limited, non-exclusive, non-transferable monthly license.</p>
         <h4 className="font-primary text-title-item font-medium text-primary-900">Prohibited Actions:</h4>
-        <ul className="list-disc pl-5 space-y-text">
+        <ul className="list-disc pl-5 space-y-1">
           <li>Reselling, sharing, or sublicensing the digital file.</li>
           <li>Uploading to marketplaces or cloud storage.</li>
           <li>Removing copyright notices or watermarks.</li>
@@ -205,7 +205,7 @@ export default function Policies() {
                 <span className="text-primary-600">{isOpen ? <ChevronUp /> : <ChevronDown />}</span>
               </button>
               {isOpen && (
-                <div className="border-t border-primary-100 px-4 sm:px-6 py-4">
+                <div className="border-t border-primary-100 px-4 py-4 leading-snug sm:px-6">
                   {item.content}
                 </div>
               )}

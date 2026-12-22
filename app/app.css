@@ -244,6 +244,11 @@ body {
   color: var(--color-primary-900);
 }
 
+/* The page behind an open admin pop-up stays where it is. */
+html:has(dialog[open].admin-dialog) {
+  overflow: hidden;
+}
+
 /* ── Custom Scrollbar ── */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
