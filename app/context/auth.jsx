@@ -123,6 +123,29 @@ export function AuthProvider({ children }) {
     return data;
   };
 
+  // Emails a code if the account exists. The server never says whether it does.
+  const requestPasswordReset = async (email) => {
+    const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Failed to send the code");
+  };
+
+  // Sets the new password and signs in with it.
+  const resetPassword = async (email, code, password) => {
+    const res = await fetch(`${API_BASE}/auth/reset-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, code, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Failed to reset the password");
+    persistSession(data.token, data.user);
+  };
+
   const logout = () => {
     setUser(null);
     if (typeof window !== "undefined") {
@@ -178,6 +201,8 @@ export function AuthProvider({ children }) {
       register,
       verifyOtp,
       resendOtp,
+      requestPasswordReset,
+      resetPassword,
       logout,
       loginWithToken,
       completeProfile,

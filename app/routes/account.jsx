@@ -68,10 +68,10 @@ function TextField({ label, hint, ...props }) {
   return <Field label={label} hint={hint}>{(ids) => <input className={INPUT} {...ids} {...props} />}</Field>;
 }
 
-function PasswordField({ hint, ...props }) {
+function PasswordField({ label = "Password", hint, ...props }) {
   const [isShown, setIsShown] = useState(false);
   return (
-    <Field label="Password" hint={hint}>
+    <Field label={label} hint={hint}>
       {(ids) => (
         <span className="relative block">
           {/* Edge adds its own show button. */}
@@ -156,13 +156,13 @@ function BusinessFields({ values, onChange }) {
   );
 }
 
-// ─── Email code ───────────────────────────────────────────────────────────────
+// ─── Emailed codes ────────────────────────────────────────────────────────────
 const CODE_LENGTH = 6;
 const RESEND_COOLDOWN = 60; // seconds
 const toCode = (text) => text.replace(/\D/g, "").slice(0, CODE_LENGTH);
 
 /** One real field, drawn as six boxes, so pasting and the phone's own code suggestions work. */
-function CodeField({ ref, value, onChange, isBusy, hasError }) {
+function CodeField({ value, onChange, isBusy, hasError, ...props }) {
   const [isFocused, setIsFocused] = useState(false);
   const current = Math.min(value.length, CODE_LENGTH - 1);
   const boxColor = (i) => {
@@ -180,7 +180,6 @@ function CodeField({ ref, value, onChange, isBusy, hasError }) {
         ))}
       </div>
       <input
-        ref={ref}
         autoFocus
         inputMode="numeric"
         autoComplete="one-time-code"
@@ -199,8 +198,33 @@ function CodeField({ ref, value, onChange, isBusy, hasError }) {
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         className="absolute inset-0 h-full w-full cursor-text opacity-0"
+        {...props}
       />
     </div>
+  );
+}
+
+/** Waits a minute between codes. onResend says whether the code was sent. */
+function ResendButton({ onResend, disabled }) {
+  const [isSending, setIsSending] = useState(false);
+  const [countdown, setCountdown] = useState(RESEND_COOLDOWN);
+
+  useEffect(() => {
+    if (countdown <= 0) return;
+    const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [countdown]);
+
+  const handleClick = async () => {
+    setIsSending(true);
+    if (await onResend()) setCountdown(RESEND_COOLDOWN);
+    setIsSending(false);
+  };
+
+  return (
+    <button type="button" onClick={handleClick} disabled={disabled || isSending || countdown > 0} className={`${SECONDARY} w-full tabular-nums`}>
+      {isSending ? "Sending…" : countdown > 0 ? `Send a new code in ${countdown}s` : "Send a new code"}
+    </button>
   );
 }
 
@@ -209,16 +233,8 @@ function CodeStep({ email, onBack }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [isBusy, setIsBusy] = useState(false);
-  const [isSending, setIsSending] = useState(false);
   const [isResent, setIsResent] = useState(false);
-  const [countdown, setCountdown] = useState(RESEND_COOLDOWN);
   const codeRef = useRef(null);
-
-  useEffect(() => {
-    if (countdown <= 0) return;
-    const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [countdown]);
 
   const verify = async (fullCode) => {
     setIsBusy(true);
@@ -240,18 +256,16 @@ function CodeStep({ email, onBack }) {
   };
 
   const handleResend = async () => {
-    setIsSending(true);
     setError("");
     try {
       await resendOtp(email);
       setCode("");
       setIsResent(true);
-      setCountdown(RESEND_COOLDOWN);
       codeRef.current?.focus();
+      return true;
     } catch (err) {
       setError(messageFor(err));
-    } finally {
-      setIsSending(false);
+      return false;
     }
   };
 
@@ -269,9 +283,87 @@ function CodeStep({ email, onBack }) {
         </p>
       </div>
       <FormError>{error}</FormError>
-      <button type="button" onClick={handleResend} disabled={isBusy || isSending || countdown > 0} className={`${SECONDARY} w-full tabular-nums`}>
-        {isSending ? "Sending…" : countdown > 0 ? `Send a new code in ${countdown}s` : "Send a new code"}
-      </button>
+      <ResendButton onResend={handleResend} disabled={isBusy} />
+    </AccountCard>
+  );
+}
+
+/** Forgotten password: the emailed code and the new password together. */
+function NewPasswordStep({ email, onBack }) {
+  const { requestPasswordReset, resetPassword } = useAuth();
+  const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isCodeWrong, setIsCodeWrong] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
+  const [isResent, setIsResent] = useState(false);
+  const codeRef = useRef(null);
+  const passwordRef = useRef(null);
+
+  const showCodeError = (message) => {
+    setError(message);
+    setIsCodeWrong(true);
+    codeRef.current?.focus();
+  };
+
+  const handleCodeChange = (nextCode) => {
+    setCode(nextCode);
+    setError("");
+    setIsCodeWrong(false);
+    setIsResent(false);
+    if (nextCode.length === CODE_LENGTH) passwordRef.current?.focus();
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (code.length < CODE_LENGTH) return showCodeError("Enter all 6 digits of the code.");
+    setError("");
+    setIsBusy(true);
+    try {
+      await resetPassword(email, code, password); // The page moves on once there's a user.
+    } catch (err) {
+      setIsBusy(false);
+      if (err instanceof TypeError) return setError(messageFor(err));
+      setCode("");
+      showCodeError(err.message);
+    }
+  };
+
+  const handleResend = async () => {
+    setError("");
+    setIsCodeWrong(false);
+    try {
+      await requestPasswordReset(email);
+      setCode("");
+      setIsResent(true);
+      codeRef.current?.focus();
+      return true;
+    } catch (err) {
+      setError(messageFor(err));
+      return false;
+    }
+  };
+
+  return (
+    <AccountCard
+      title="Choose a new password"
+      description={<>If <strong className="font-semibold wrap-anywhere text-primary-900">{email}</strong> has an account, we've sent it a 6-digit code. If you can't find it, check your spam folder.</>}
+      footer={<button type="button" onClick={onBack} className={LINK}>Use a different email</button>}
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Field label="6-digit code">
+          {(ids) => <CodeField {...ids} ref={codeRef} value={code} onChange={handleCodeChange} isBusy={isBusy} hasError={isCodeWrong} />}
+        </Field>
+        <PasswordField ref={passwordRef} label="New password" autoComplete="new-password" minLength={6} hint="At least 6 characters." value={password} onChange={(e) => setPassword(e.target.value)} />
+        <FormError>{error}</FormError>
+        <SubmitButton isBusy={isBusy} busyLabel="Saving…">Save and sign in</SubmitButton>
+      </form>
+      <div>
+        <ResendButton onResend={handleResend} disabled={isBusy} />
+        <p role="status" className="text-center font-secondary text-detail text-primary-600 not-empty:mt-3">
+          {isResent && "We sent a new code."}
+        </p>
+      </div>
     </AccountCard>
   );
 }
@@ -281,7 +373,7 @@ function CodeStep({ email, onBack }) {
 const messageFor = (err) =>
   err instanceof TypeError ? "We can't reach the shop right now. Please try again." : err.message;
 
-function SignInStep({ details, onChange, redirect, googleError, onCreate, onCodeSent }) {
+function SignInStep({ details, onChange, redirect, googleError, onCreate, onForgot, onCodeSent }) {
   const { login, resendOtp } = useAuth();
   const [error, setError] = useState("");
   const [isBusy, setIsBusy] = useState(false);
@@ -314,8 +406,47 @@ function SignInStep({ details, onChange, redirect, googleError, onCreate, onCode
       <form onSubmit={handleSubmit} className="space-y-4">
         <FormError>{error}</FormError>
         <TextField label="Email" type="email" required autoComplete="username" value={details.email} onChange={(e) => onChange({ email: e.target.value })} />
-        <PasswordField autoComplete="current-password" value={details.password} onChange={(e) => onChange({ password: e.target.value })} />
+        <div className="relative">
+          <PasswordField autoComplete="current-password" value={details.password} onChange={(e) => onChange({ password: e.target.value })} />
+          {/* On the label's line, but after the field for the Tab key. */}
+          <button type="button" onClick={onForgot} className={`absolute top-0 right-0 rounded-sm font-secondary text-detail text-primary-600 underline underline-offset-4 hover:text-primary-900 ${FOCUS}`}>
+            Forgot password?
+          </button>
+        </div>
         <SubmitButton isBusy={isBusy} busyLabel="Signing in…">Sign in</SubmitButton>
+      </form>
+    </AccountCard>
+  );
+}
+
+function ForgotStep({ details, onChange, onBack, onCodeSent }) {
+  const { requestPasswordReset } = useAuth();
+  const [error, setError] = useState("");
+  const [isBusy, setIsBusy] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setIsBusy(true);
+    try {
+      await requestPasswordReset(details.email);
+      onCodeSent(details.email);
+    } catch (err) {
+      setError(messageFor(err));
+      setIsBusy(false);
+    }
+  };
+
+  return (
+    <AccountCard
+      title="Forgot your password?"
+      description="We'll email you a 6-digit code to choose a new one."
+      footer={<button type="button" onClick={onBack} className={LINK}>Back to sign in</button>}
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <FormError>{error}</FormError>
+        <TextField label="Email" type="email" required autoComplete="username" value={details.email} onChange={(e) => onChange({ email: e.target.value })} />
+        <SubmitButton isBusy={isBusy} busyLabel="Sending…">Send code</SubmitButton>
       </form>
     </AccountCard>
   );
@@ -419,7 +550,7 @@ export default function Account() {
   const redirect = searchParams.get("redirect") || "/";
   const token = searchParams.get("token");
 
-  const [step, setStep] = useState("signin"); // "signin" | "create" | "business" | "code"
+  const [step, setStep] = useState("signin"); // "signin" | "create" | "business" | "code" | "forgot" | "newPassword"
   const [details, setDetails] = useState({ name: "", email: "", password: "", ...EMPTY_BUSINESS });
   const [code, setCode] = useState(null); // { email, from }: where the code went, and the step to go back to
   const [createError, setCreateError] = useState("");
@@ -458,7 +589,7 @@ export default function Account() {
     if (lastStep.current === shownStep) return;
     lastStep.current = shownStep;
     window.scrollTo(0, 0);
-    if (shownStep === "code") return; // Its field focuses itself.
+    if (shownStep === "code" || shownStep === "newPassword") return; // The code field focuses itself.
     const canType = window.matchMedia("(pointer: fine)").matches;
     cardRef.current?.querySelector(canType ? "form input" : "h1")?.focus({ preventScroll: true });
   }, [shownStep]);
@@ -469,14 +600,25 @@ export default function Account() {
     setGoogleError("");
     setStep(nextStep);
   };
-  const showCode = (email, from) => {
+  const showCode = (email, from, nextStep = "code") => {
     setCode({ email, from });
-    goTo("code");
+    goTo(nextStep);
   };
 
   const renderStep = () => {
     if (needsProfile) return <CompleteProfileStep />;
     if (step === "code") return <CodeStep email={code.email} onBack={() => goTo(code.from)} />;
+    if (step === "newPassword") return <NewPasswordStep email={code.email} onBack={() => goTo(code.from)} />;
+    if (step === "forgot") {
+      return (
+        <ForgotStep
+          details={details}
+          onChange={updateDetails}
+          onBack={() => goTo("signin")}
+          onCodeSent={(email) => showCode(email, "forgot", "newPassword")}
+        />
+      );
+    }
     if (step === "business") {
       return (
         <BusinessStep
@@ -509,6 +651,7 @@ export default function Account() {
         redirect={redirect}
         googleError={googleError}
         onCreate={() => goTo("create")}
+        onForgot={() => goTo("forgot")}
         onCodeSent={(email) => showCode(email, "signin")}
       />
     );
