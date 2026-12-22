@@ -145,7 +145,7 @@ function PaymentCard({ user, hasPaidLicense, usesStripe, hasDownloads, isProcess
           You'll pay on Stripe's secure page, which shows any sales tax before you confirm. Then you come back here for
           your receipt{hasDownloads && " and downloads"}.
         </p>
-        <p className="mt-2 flex items-start gap-2 text-primary-600">
+        <p className="mt-3 flex w-fit items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 font-semibold text-green-800">
           <span className="mt-[0.2em]"><LockIcon /></span>
           Your card details go straight to Stripe. We never see them.
         </p>
