@@ -3,19 +3,26 @@
 
 const RANK = { free: 0, personal: 1, commercial: 2, enterprise: 3 };
 
-/** One calendar month later. 31 January gives the last day of February. */
-function addOneMonth(date) {
+const LICENSE_PERIODS = { "1 month": 1, "3 months": 3, "6 months": 6, "1 year": 12 };
+/** What an admin can pick from. */
+export const PERIOD_NAMES = Object.keys(LICENSE_PERIODS);
+
+/** How long a license lasts once bought. Texts from before the list above mean one month. */
+export const periodName = (license) => (Object.hasOwn(LICENSE_PERIODS, license.period) ? license.period : "1 month");
+
+/** Calendar months later. 31 January plus one gives the last day of February. */
+function addMonths(date, months) {
   const result = new Date(date);
   const day = result.getUTCDate();
-  result.setUTCMonth(result.getUTCMonth() + 1);
+  result.setUTCMonth(result.getUTCMonth() + months);
   if (result.getUTCDate() !== day) result.setUTCDate(0);
   return result;
 }
 
-/** When a license bought now ends. Renewing early adds a month to the current one. */
-export function newExpiry(user, licenseType) {
-  const renews = user?.license === licenseType && user.licenseExpiresAt;
-  return addOneMonth(renews ? user.licenseExpiresAt : Date.now());
+/** When this license ends if bought now. Renewing early adds to the current one. */
+export function newExpiry(user, license) {
+  const renews = user?.license === license._id && user.licenseExpiresAt;
+  return addMonths(renews ? user.licenseExpiresAt : Date.now(), LICENSE_PERIODS[periodName(license)]);
 }
 
 /** Why there's no point in buying this license, or null if there is. */

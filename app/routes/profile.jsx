@@ -7,6 +7,7 @@ import { formatPrice } from "../catalog";
 import { formatLongDate } from "../utils/formatLongDate";
 import { useLicenseDetails } from "../utils/useLicenseDetails";
 import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
+import ArrowRight from "../components/ArrowRight";
 
 // Never cached by Vercel's CDN: see utils/cacheHeaders.js.
 export const headers = () => PRIVATE_PAGE_HEADERS;
@@ -350,8 +351,9 @@ function OrderHistory() {
       <div className="mb-4 flex items-baseline justify-between gap-4">
         <h2 id="order-history" className="font-primary text-title-section text-primary-900">Order History</h2>
         {orders.length > 0 && (
-          <Link to="/shop" className="shrink-0 py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 transition-colors hover:text-primary-900">
+          <Link to="/shop" className="inline-flex shrink-0 items-center gap-1 py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 transition-colors hover:text-primary-900">
             Shop more
+            <ArrowRight />
           </Link>
         )}
       </div>

@@ -8,7 +8,7 @@ import { useAuth } from "../context/auth";
 import { getLicenses, formatPrice } from "../catalog";
 import { goToCheckout } from "../utils/goToCheckout";
 import { formatLongDate } from "../utils/formatLongDate";
-import { newExpiry, purchaseBlocker } from "../utils/licenseRules";
+import { newExpiry, periodName, purchaseBlocker } from "../utils/licenseRules";
 
 export function meta() {
   return [
@@ -68,7 +68,7 @@ function LicenseOption({ license, currency, user, isSelected, onSelect }) {
       <div id={`${id}-details`} className="flex flex-1 flex-col">
         <p className="mt-4 flex flex-wrap items-baseline gap-x-2 text-primary-900">
           <span className="font-primary text-price-main tabular-nums">{formatPrice(license.price, currency)}</span>
-          <span className="font-secondary text-detail text-primary-600">for one month</span>
+          <span className="font-secondary text-detail text-primary-600">for {periodName(license)}</span>
         </p>
         <p className="mt-4 whitespace-pre-line font-secondary text-detail text-primary-600">{license.description}</p>
         <ul className="mb-5 mt-5 space-y-2 border-t border-primary-200 pt-5 font-secondary text-detail text-primary-900">
@@ -368,7 +368,7 @@ export default function Licenses() {
         <OrderSummary
           rows={[
             ["License", selected.title],
-            !blocker && ["Valid until", formatLongDate(newExpiry(user, selectedLicense))],
+            !blocker && ["Valid until", formatLongDate(newExpiry(user, selected))],
           ].filter(Boolean)}
           total={formatPrice(selected.price, currency)}
           action={action}
@@ -381,7 +381,7 @@ export default function Licenses() {
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
       <PageBackLink redirect={redirectParams} />
       <h1 className="font-primary text-title-page text-primary-900">Choose Your License</h1>
-      <p className="mt-text font-secondary text-primary-600">Pay once for one month. It doesn't renew by itself.</p>
+      <p className="mt-text font-secondary text-primary-600">Pay once. Your license doesn't renew by itself.</p>
       {paymentNotice && (
         <p role="alert" className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 font-secondary text-detail text-amber-900">{paymentNotice}</p>
       )}

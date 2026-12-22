@@ -1,196 +1,172 @@
-import { useState, useEffect } from "react";
-import { Outlet, useNavigate, NavLink, useLocation } from "react-router";
+import { useCallback, useEffect, useState } from "react";
+import { Link, NavLink, Outlet } from "react-router";
+import logo from "../assets/logo.jpeg";
+import Icon from "../components/admin/Icon";
+import { CARD, FormError, PRIMARY, TextField } from "../components/admin/ui";
 import { useAdminSession } from "../context/adminAuth";
-
 import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
 
 // Never cached by Vercel's CDN: see utils/cacheHeaders.js.
 export const headers = () => PRIVATE_PAGE_HEADERS;
 
 export function meta() {
-  return [{ title: "Admin Portal – Ouroboros Printables" }];
+  return [{ title: "Admin – Ouroboros Printables" }];
 }
 
-const ADMIN_LINKS = [
-  { to: "/admin", icon: "📊", label: "Overview", end: true },
-  { to: "/admin/categories", icon: "🏷️", label: "Categories" },
-  { to: "/admin/products", icon: "📚", label: "Products" },
-  { to: "/admin/settings", icon: "⚙️", label: "Settings" },
+const PAGES = [
+  { to: "/admin", icon: "overview", label: "Overview", end: true },
+  { to: "/admin/categories", icon: "categories", label: "Categories" },
+  { to: "/admin/products", icon: "products", label: "Products" },
+  { to: "/admin/licenses", icon: "licenses", label: "Licenses" },
+  { to: "/admin/settings", icon: "settings", label: "Settings" },
 ];
 
-export default function AdminLayout() {
-  // While the saved sign-in is being checked, show the loading screen rather
-  // than flashing the login form.
-  const { admin, login, logout, isInitializing: loading } = useAdminSession();
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  // Login Form State
+function SignIn({ onSignIn }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [loginError, setLoginError] = useState("");
-  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [error, setError] = useState("");
+  const [isBusy, setIsBusy] = useState(false);
 
-  useEffect(() => {
-    if (!loading && admin && (location.pathname === "/admin" || location.pathname === "/admin/")) {
-      navigate("/admin", { replace: true });
-    }
-  }, [admin, loading, navigate, location.pathname]);
-
-  const handleAdminLogin = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoginError("");
-    setIsLoggingIn(true);
+    setError("");
+    setIsBusy(true);
     try {
-      const email = username === "admin" ? "support@ouroborosprintables.com" : username;
-      await login(email, password);
-    } catch (err) {
-      setLoginError("Invalid admin credentials");
-    } finally {
-      setIsLoggingIn(false);
+      await onSignIn(username === "admin" ? "support@ouroborosprintables.com" : username, password);
+    } catch {
+      setError("That username and password don't match an admin account.");
+      setIsBusy(false);
     }
   };
-
-  const handleExit = () => {
-    logout();
-    navigate("/");
-  };
-
-  if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-primary-50">
-        <div className="font-secondary text-primary-600 animate-pulse">Initializing Portal...</div>
-      </div>
-    );
-  }
-
-  // Render Login Screen if not authenticated as Admin
-  if (!admin) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-start bg-primary-50 px-6 pt-24 pb-12">
-        <div className="w-full max-w-md">
-          <div className="mb-10 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-900 shadow-xl">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </div>
-            <h1 className="font-primary text-title-page text-primary-900">Admin Login</h1>
-            <p className="mt-text font-secondary text-primary-600">Secure access to catalog management</p>
-          </div>
-
-          <div className="rounded-2xl border border-primary-200 bg-white p-6 shadow-xl sm:p-8">
-            <form onSubmit={handleAdminLogin} className="space-y-6">
-              {loginError && (
-                <div className="rounded-lg bg-red-50 border border-red-200 p-4 text-center text-detail font-semibold text-red-600">
-                  {loginError}
-                </div>
-              )}
-
-              <div>
-                <label className="block font-secondary text-detail font-medium text-primary-900 mb-text">Username</label>
-                <input
-                  type="text"
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  className="w-full rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-primary-900 focus:border-primary-900 focus:outline-none focus:ring-1 focus:ring-primary-900"
-                  placeholder="admin"
-                />
-              </div>
-
-              <div>
-                <label className="block font-secondary text-detail font-medium text-primary-900 mb-text">Password</label>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-primary-900 focus:border-primary-900 focus:outline-none focus:ring-1 focus:ring-primary-900"
-                  placeholder="••••••••"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoggingIn}
-                className="w-full rounded-xl bg-primary-900 px-8 py-4 font-secondary font-bold text-white transition-all hover:bg-primary-800 active:scale-[0.98] disabled:opacity-50"
-              >
-                {isLoggingIn ? "Logging in..." : "Login to Console"}
-              </button>
-            </form>
-          </div>
-
-          <button
-            onClick={() => navigate("/")}
-            className="mt-5 w-full py-1.5 text-center font-secondary text-detail text-primary-500 hover:text-primary-900 underline"
-          >
-            Back to Website
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
-    <div className="min-h-screen bg-primary-50">
-      <div className="mx-auto max-w-[90rem] px-4 pt-8 pb-12 sm:px-8 lg:pt-14">
-        <div className="mb-6 flex flex-col gap-4 border-b border-primary-200 pb-6 sm:flex-row sm:items-center sm:justify-between lg:mb-10 lg:pb-8">
-          <div>
-            <h1 className="font-primary text-title-page text-primary-900">Admin Dashboard</h1>
-            <p className="mt-text font-secondary text-primary-600">Product and category management console</p>
-          </div>
-          <div className="flex items-center gap-3 self-start rounded-full bg-white border sm:self-auto border-primary-200 px-4 py-2 shadow-sm">
-            <div className="h-2 w-2 rounded-full bg-green-500"></div>
-            <span className="font-secondary text-detail font-semibold text-primary-700">Admin: {admin.name}</span>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
-          <aside className="w-full lg:w-64 shrink-0">
-            {/* A compact row of buttons above the content; a sidebar from lg,
-                kept clear of the sticky site header. */}
-            <div className="lg:sticky lg:top-24">
-              <nav className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1" aria-label="Admin">
-                {ADMIN_LINKS.map(({ to, icon, label, end }) => (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    end={end}
-                    className={({ isActive }) =>
-                      `flex items-center gap-2 rounded-xl px-4 py-3 font-secondary font-semibold transition-all lg:gap-3 lg:px-5 lg:py-3.5 ${isActive
-                        ? "bg-primary-900 text-white shadow-md shadow-primary-900/10"
-                        : "bg-white text-primary-600 border border-primary-100 hover:bg-primary-100"
-                      }`
-                    }
-                  >
-                    <span>{icon}</span>
-                    {label}
-                  </NavLink>
-                ))}
-              </nav>
-
-              <div className="mt-2 lg:mt-4 lg:border-t lg:border-primary-200 lg:pt-6">
-                <button
-                  onClick={handleExit}
-                  className="flex items-center gap-2 rounded-xl px-4 py-2.5 font-secondary font-semibold text-red-600 transition-colors hover:bg-red-50 lg:w-full lg:gap-3 lg:px-5 lg:py-3"
-                >
-                  <span>🚪</span>
-                  Exit & Logout
-                </button>
-              </div>
-            </div>
-          </aside>
-
-          <main className="flex-1 min-w-0">
-            <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6 xl:p-10 border border-primary-200">
-              <Outlet />
-            </div>
-          </main>
-        </div>
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-primary-50 px-4 py-10">
+      <div className="w-full max-w-sm">
+        <img src={logo} alt="" className="mx-auto h-12 w-12 rounded-full object-cover" />
+        <h1 className="mt-4 text-center font-primary text-title-section text-primary-900">Admin sign-in</h1>
+        <form onSubmit={handleSubmit} className={`${CARD} mt-6 space-y-4 p-6`}>
+          <TextField label="Username" required autoComplete="username" autoCapitalize="none" value={username} onChange={(e) => setUsername(e.target.value)} />
+          <TextField label="Password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <FormError>{error}</FormError>
+          <button type="submit" disabled={isBusy} className={`${PRIMARY} w-full`}>{isBusy ? "Signing in…" : "Sign in"}</button>
+        </form>
+        <p className="mt-5 text-center font-secondary text-detail">
+          <Link to="/" className="text-primary-600 underline underline-offset-4 hover:text-primary-900">Back to the shop</Link>
+        </p>
       </div>
+    </main>
+  );
+}
+
+const FOCUS = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900";
+const SIDE_LINK = `flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-secondary text-detail font-medium transition-colors ${FOCUS}`;
+const QUIET = "text-primary-600 hover:bg-primary-100 hover:text-primary-900";
+
+function Sidebar({ admin, onSignOut }) {
+  return (
+    <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-primary-200 bg-white lg:flex">
+      <div className="flex items-center gap-3 px-6 py-5 font-primary">
+        <img src={logo} alt="" className="h-9 w-9 rounded-full object-cover" />
+        <p className="text-detail font-semibold text-primary-900">Ouroboros Printables</p>
+      </div>
+      <nav aria-label="Admin" className="flex-1 space-y-1 overflow-y-auto px-3 py-2">
+        {PAGES.map(({ to, icon, label, end }) => (
+          <NavLink key={to} to={to} end={end} className={({ isActive }) => `${SIDE_LINK} ${isActive ? "bg-primary-900 text-white" : QUIET}`}>
+            <Icon name={icon} />
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="space-y-1 border-t border-primary-200 p-3">
+        <a href="/" target="_blank" rel="noreferrer" className={`${SIDE_LINK} ${QUIET}`}>
+          <Icon name="external" />
+          View shop
+        </a>
+        <button type="button" onClick={onSignOut} className={`${SIDE_LINK} ${QUIET}`}>
+          <Icon name="signOut" />
+          Sign out
+        </button>
+        <p className="truncate px-3 pt-2 font-secondary text-label font-normal text-primary-600">Signed in as {admin.name}</p>
+      </div>
+    </aside>
+  );
+}
+
+/** Below lg: the same links in a bar at the top. */
+function TopBar({ onSignOut }) {
+  const button = `flex h-11 w-11 items-center justify-center rounded-lg ${QUIET} ${FOCUS}`;
+  return (
+    <header className="sticky top-0 z-10 border-b border-primary-200 bg-white lg:hidden">
+      <div className="flex items-center gap-3 px-4 pt-2 sm:px-6">
+        <img src={logo} alt="" className="h-8 w-8 rounded-full object-cover" />
+        <p className="min-w-0 flex-1 truncate font-primary text-detail font-semibold text-primary-900">Ouroboros Printables</p>
+        <a href="/" target="_blank" rel="noreferrer" aria-label="View shop" title="View shop" className={button}><Icon name="external" /></a>
+        <button type="button" onClick={onSignOut} aria-label="Sign out" title="Sign out" className={button}><Icon name="signOut" /></button>
+      </div>
+      <nav aria-label="Admin" className="grid grid-cols-5 px-1 sm:px-3">
+        {PAGES.map(({ to, icon, label, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              `flex flex-col items-center gap-1 border-b-2 pt-2 pb-2 font-secondary text-[0.6875rem]/4 font-medium sm:flex-row sm:justify-center sm:gap-2 sm:text-detail ${FOCUS} ${isActive ? "border-primary-900 text-primary-900" : "border-transparent text-primary-600"}`
+            }
+          >
+            <Icon name={icon} />
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+    </header>
+  );
+}
+
+/** A short confirmation in the corner, gone after a few seconds. */
+function Notice({ notice, onDone }) {
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(onDone, 4000);
+    return () => clearTimeout(timer);
+  }, [notice, onDone]);
+
+  return (
+    <div role="status" className="pointer-events-none fixed inset-x-4 bottom-5 z-20 flex justify-center sm:inset-x-auto sm:right-6">
+      {notice && (
+        <p className="flex items-center gap-2 rounded-lg bg-primary-900 px-4 py-3 font-secondary text-detail font-medium text-white shadow-lg">
+          <Icon name="check" size={16} className="text-green-400" />
+          {notice.text}
+        </p>
+      )}
     </div>
   );
 }
 
+export default function AdminLayout() {
+  // While the saved sign-in is being checked, show the loading screen rather
+  // than flashing the login form.
+  const { admin, login, logout, isInitializing } = useAdminSession();
+  const [notice, setNotice] = useState(null);
+  const notify = useCallback((text) => setNotice({ text }), []);
+  const clearNotice = useCallback(() => setNotice(null), []);
+
+  if (isInitializing) {
+    return (
+      <div role="status" className="flex min-h-dvh items-center justify-center bg-primary-50 font-secondary text-detail text-primary-600">
+        Opening the admin…
+      </div>
+    );
+  }
+  if (!admin) return <SignIn onSignIn={login} />;
+
+  return (
+    <div className="min-h-dvh bg-primary-50 lg:pl-64">
+      <Sidebar admin={admin} onSignOut={logout} />
+      <TopBar onSignOut={logout} />
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+        <Outlet context={{ notify }} />
+      </main>
+      <Notice notice={notice} onDone={clearNotice} />
+    </div>
+  );
+}

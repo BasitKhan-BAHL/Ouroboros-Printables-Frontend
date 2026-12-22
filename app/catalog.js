@@ -114,9 +114,9 @@ export async function getCategories(options = {}) {
   }
 }
 
-export async function getSettings() {
+export async function getSettings({ fresh = false } = {}) {
   try {
-    return await cachedGet("settings", `${API_URL}/settings`);
+    return await cachedGet("settings", `${API_URL}/settings`, { fresh });
   } catch {
     throw new Error("Failed to fetch settings");
   }
@@ -286,8 +286,9 @@ export async function createLicense(payload) {
     body: JSON.stringify(payload),
   });
   clearCatalogCache("licenses");
-  if (!res.ok) throw new Error("Failed to create license");
-  return res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to create license");
+  return data;
 }
 
 export async function updateLicense(id, payload) {
@@ -297,8 +298,9 @@ export async function updateLicense(id, payload) {
     body: JSON.stringify(payload),
   });
   clearCatalogCache("licenses");
-  if (!res.ok) throw new Error("Failed to update license");
-  return res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to update license");
+  return data;
 }
 
 export async function deleteLicense(id) {

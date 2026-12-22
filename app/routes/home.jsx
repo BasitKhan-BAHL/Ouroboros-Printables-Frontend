@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { getCategories, getProductCount } from "../catalog";
 import { useSettings } from "../context/settings";
 import { formatPrice } from "../catalog";
+import ArrowRight from "../components/ArrowRight";
 
 export function meta() {
   const title = "Ouroboros Printables – High-Quality Instant Product Kits";
@@ -31,14 +32,6 @@ const featuredProductIds = [
   "escape-room-kit",
   "meal-planning-system",
 ];
-
-function ArrowRight() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 12h14M12 5l7 7-7 7" />
-    </svg>
-  );
-}
 
 function ValuePropositionVisual() {
   return (

@@ -122,6 +122,7 @@ function ProfileGuard({ children }) {
 
 export default function App() {
   const location = useLocation();
+  const isAdminPage = /^\/admin(\/|$)/.test(location.pathname);
 
   useEffect(() => {
     // ── Load LemonSqueezy Globally ──
@@ -163,14 +164,21 @@ export default function App() {
     <AuthProvider>
       <SettingsProvider>
         <CartProvider>
-          <NotificationBanner />
-          <ProfileGuard>
-            <Header />
-            <main className="min-h-[60vh]">
-              <Outlet />
-            </main>
-            <Footer />
-          </ProfileGuard>
+          {/* The admin has a frame of its own: see routes/admin.jsx. */}
+          {isAdminPage ? (
+            <Outlet />
+          ) : (
+            <>
+              <NotificationBanner />
+              <ProfileGuard>
+                <Header />
+                <main className="min-h-[60vh]">
+                  <Outlet />
+                </main>
+                <Footer />
+              </ProfileGuard>
+            </>
+          )}
         </CartProvider>
       </SettingsProvider>
     </AuthProvider>

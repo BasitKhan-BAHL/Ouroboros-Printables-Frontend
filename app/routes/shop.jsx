@@ -1,20 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { getCategories } from "../catalog";
+import ArrowRight from "../components/ArrowRight";
 
 export function meta() {
   return [
     { title: "All Categories – Ouroboros Printables" },
     { name: "description", content: "Browse our collection of premium digital products." },
   ];
-}
-
-function ArrowRight() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 12h14M12 5l7 7-7 7" />
-    </svg>
-  );
 }
 
 export default function Shop() {
