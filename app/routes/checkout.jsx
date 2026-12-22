@@ -209,7 +209,7 @@ export default function Checkout() {
             <LicenseCard license={user?.license} />
             <div className="mt-4 space-y-4">
               <div>
-                <label htmlFor="checkout-email" className="block font-secondary text-detail font-semibold text-primary-900">Email Address</label>
+                <label htmlFor="checkout-email" className="block font-secondary text-detail font-medium text-primary-900">Email Address</label>
                 <input
                   id="checkout-email"
                   type="email"
@@ -220,7 +220,7 @@ export default function Checkout() {
                 <p className="mt-text font-secondary text-detail text-primary-500">Your receipt will be sent here</p>
               </div>
               <div>
-                <label htmlFor="checkout-name" className="block font-secondary text-detail font-semibold text-primary-900">Full Name</label>
+                <label htmlFor="checkout-name" className="block font-secondary text-detail font-medium text-primary-900">Full Name</label>
                 <input
                   id="checkout-name"
                   type="text"
@@ -230,7 +230,7 @@ export default function Checkout() {
                 />
               </div>
               <div>
-                <label htmlFor="checkout-phone" className="block font-secondary text-detail font-semibold text-primary-900 mb-text">Phone Number (Optional)</label>
+                <label htmlFor="checkout-phone" className="block font-secondary text-detail font-medium text-primary-900 mb-text">Phone Number (Optional)</label>
                 <PhoneInput
                   id="checkout-phone"
                   international
