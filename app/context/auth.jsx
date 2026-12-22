@@ -72,11 +72,11 @@ export function AuthProvider({ children }) {
       body: JSON.stringify({ email, password }),
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Login failed");
-    // Handle unverified account edge case
+    // The email was never verified. The server answers this with an error status.
     if (data.requiresOtp) {
       return { requiresOtp: true, email: data.email };
     }
+    if (!res.ok) throw new Error(data.message || "Login failed");
     persistSession(data.token, data.user);
     return data.user;
   };
@@ -89,7 +89,11 @@ export function AuthProvider({ children }) {
       body: JSON.stringify(details),
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Registration failed");
+    if (!res.ok) {
+      const error = new Error(data.message || "Registration failed");
+      error.isEmailTaken = res.status === 409;
+      throw error;
+    }
     // Returns { requiresOtp: true, email }
     return { requiresOtp: true, email: data.email };
   };

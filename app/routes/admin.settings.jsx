@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router";
 import { getSettings, updateSettings } from "../catalog";
-import { CARD, CheckboxField, FormError, ListSkeleton, LoadError, PageHeader, PRIMARY, SECONDARY, SelectField, TextField } from "../components/admin/ui";
+import { CARD, CheckboxField, ListSkeleton, LoadError, PageHeader, PRIMARY, SECONDARY, SelectField, TextField } from "../components/admin/ui";
+import { FormError } from "../components/form";
 import { useSettings } from "../context/settings";
 
 export const meta = () => [{ title: "Settings – Admin" }];

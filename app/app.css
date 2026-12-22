@@ -213,8 +213,7 @@ body {
   }
 
   /* Text typed into fields, and their placeholder hints, is light (300).
-     In the base layer, so a weight class on a field still wins: the sign-up
-     code boxes keep their bold digits. */
+     In the base layer, so a weight class on a field still wins. */
   input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="file"]),
   select,
   textarea {
@@ -229,10 +228,9 @@ body {
 }
 
 /* iPhones zoom the whole page in when a field smaller than 16px is tapped.
-   Outside any layer, so it also wins over text-* classes on the field. The
-   sign-up code boxes (inputmode="numeric") are already larger. */
+   Outside any layer, so it also wins over text-* classes on the field. */
 @media (pointer: coarse) {
-  input:not([type="checkbox"], [type="radio"], [inputmode="numeric"]),
+  input:not([type="checkbox"], [type="radio"]),
   select,
   textarea {
     font-size: 1rem;
