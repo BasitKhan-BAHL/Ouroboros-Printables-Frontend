@@ -1,4 +1,4 @@
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { useCart } from "../context/cart";
 import { useAuth } from "../context/auth";
@@ -6,6 +6,7 @@ import { useSettings } from "../context/settings";
 import { formatPrice } from "../catalog";
 import { formatLongDate } from "../utils/formatLongDate";
 import { goToCheckout } from "../utils/goToCheckout";
+import { useIsBrowser } from "../utils/useIsBrowser";
 import { useLicenseDetails } from "../utils/useLicenseDetails";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
@@ -39,11 +40,6 @@ function Spinner() {
     </svg>
   );
 }
-
-// False while the server renders and on the first client render that has to
-// match it. The cart is only known in the browser.
-const subscribeToNothing = () => () => {};
-const useIsBrowser = () => useSyncExternalStore(subscribeToNothing, () => true, () => false);
 
 const CARD = "rounded-xl border border-primary-200 bg-white shadow-sm";
 const MAIN_BUTTON =

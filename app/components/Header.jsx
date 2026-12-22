@@ -14,6 +14,25 @@ function CartIcon() {
   );
 }
 
+/**
+ * The cart icon with the number of items on its top right corner. The bubble is
+ * placed in px because the icon's size is too, and from the left, so a longer
+ * number grows away from the cart instead of over it. The ring is the header's
+ * background color and keeps the two shapes apart.
+ */
+function CartIconWithCount({ count }) {
+  return (
+    <span className="relative block">
+      <CartIcon />
+      {count > 0 && (
+        <span className="absolute -top-[6px] left-[14px] flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-secondary-500 px-[3px] text-badge leading-none tracking-normal text-white ring-2 ring-primary-50">
+          {count > 99 ? "99+" : count}
+        </span>
+      )}
+    </span>
+  );
+}
+
 function UserIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-900">
@@ -52,6 +71,7 @@ function BackIcon() {
 
 export function Header() {
   const { totalQuantity } = useCart();
+  const cartLabel = totalQuantity > 0 ? `Cart, ${totalQuantity} ${totalQuantity === 1 ? "item" : "items"}` : "Cart";
   const { user } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -134,26 +154,16 @@ export function Header() {
             </NavLink>
           </li>
           <li>
-            <NavLink to="/cart" className="relative text-primary-900 hover:text-primary-700 transition" aria-label="Cart">
-              <CartIcon />
-              {totalQuantity > 0 && (
-                <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-badge leading-none tracking-normal text-white">
-                  {totalQuantity}
-                </span>
-              )}
+            <NavLink to="/cart" className="block text-primary-900 hover:text-primary-700 transition" aria-label={cartLabel}>
+              <CartIconWithCount count={totalQuantity} />
             </NavLink>
           </li>
         </ul>
 
         {/* Mobile controls */}
         <div className="flex md:hidden items-center gap-5">
-          <NavLink to="/cart" className="relative -m-2.5 p-2.5 text-primary-900" aria-label="Cart" onClick={closeMobileMenu}>
-            <CartIcon />
-            {totalQuantity > 0 && (
-              <span className="absolute right-0.5 top-0.5 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-secondary-500 px-1 text-badge leading-none tracking-normal text-white">
-                {totalQuantity}
-              </span>
-            )}
+          <NavLink to="/cart" className="-m-2.5 p-2.5 text-primary-900" aria-label={cartLabel} onClick={closeMobileMenu}>
+            <CartIconWithCount count={totalQuantity} />
           </NavLink>
           <button onClick={toggleMobileMenu} aria-label="Toggle Menu" aria-expanded={isMobileMenuOpen} className="-m-2.5 p-2.5">
             {isMobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
