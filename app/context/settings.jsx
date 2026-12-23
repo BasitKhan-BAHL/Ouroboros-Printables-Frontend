@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
+import { useLocation } from "react-router";
 import { getSettings } from "../catalog";
 
 const SettingsContext = createContext();
@@ -10,6 +11,7 @@ const DEFAULTS = {
 
 /** `initial`: the settings that came with the page, if any. */
 export function SettingsProvider({ initial, children }) {
+  const { pathname } = useLocation();
   const [settings, setSettings] = useState(initial || DEFAULTS);
   const [loading, setLoading] = useState(!initial);
 
@@ -26,9 +28,11 @@ export function SettingsProvider({ initial, children }) {
     }
   };
 
+  // Also when another page is opened, or a visitor who stays would keep seeing an
+  // old banner. Asks the server at most once a minute: see catalog.js.
   useEffect(() => {
     fetchSettings();
-  }, []);
+  }, [pathname]);
 
   const updateLocalSettings = (newSettings) => {
     setSettings((prev) => ({ ...prev, ...newSettings }));

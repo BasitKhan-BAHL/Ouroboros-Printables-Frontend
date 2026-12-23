@@ -18,6 +18,8 @@ export function NotificationBanner() {
     buttonLink: "/shop"
   };
 
+  const hasMessage = !!banner.description?.trim();
+
   if (!isVisible) return null;
   if (!banner.showDesktop && !banner.showMobile) return null;
 
@@ -52,12 +54,12 @@ export function NotificationBanner() {
         />
       </div>
 
-      <p className="text-center text-detail text-white flex flex-col sm:flex-row sm:items-center sm:gap-2">
+      <p className={`text-center text-detail text-white flex flex-col sm:flex-row sm:items-center sm:gap-2 ${hasMessage ? "mr-1 sm:mr-3" : ""}`}>
         <strong className="font-semibold text-secondary-100">{banner.text}</strong>
-        {banner.text && banner.description?.trim() && (
+        {banner.text && hasMessage && (
           <span className="hidden sm:inline opacity-50 text-secondary-200">&bull;</span>
         )}
-        <span className="opacity-90">{banner.description}</span>
+        {hasMessage && <span className="opacity-90">{banner.description}</span>}
       </p>
 
       <Link
