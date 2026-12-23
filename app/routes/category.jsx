@@ -1,7 +1,22 @@
-import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
+import { Link } from "../navigation";
 import { formatPrice, getCategory, getProducts } from "../catalog";
 import { useSettings } from "../context/settings";
+import LoadFailed from "../components/LoadFailed";
+import { loadInBrowser, loadOnServer, usePageData } from "../utils/pageData";
+import { pageHeaders } from "../utils/cacheHeaders";
+
+async function loadPage({ categoryId }, options) {
+  const [category, products] = await Promise.all([
+    getCategory(categoryId, options),
+    getProducts({ ...options, categoryId }),
+  ]);
+  return { category, products };
+}
+
+export const loader = ({ params }) => loadOnServer(() => loadPage(params));
+export const clientLoader = ({ params }) => loadInBrowser(() => loadPage(params, { staleOk: true }));
+export const headers = pageHeaders;
 
 export function meta() {
   return [
@@ -47,14 +62,14 @@ function CategoryMessage({ title, children }) {
   );
 }
 
-function ProductCard({ product, category, currency }) {
+function ProductCard({ product, category, currency, isFirst }) {
   return (
     <Link
       to={`/shop/category/${category._id || category.slug}/${product._id || product.id}`}
       className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-md transition hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
     >
       <div className="aspect-square overflow-hidden rounded-lg bg-primary-100">
-        <img src={product.image || category.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+        <img src={product.image || category.image} alt="" loading={isFirst ? "eager" : "lazy"} className="h-full w-full object-cover" />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h2 className="line-clamp-2 font-primary text-title-item text-primary-900 wrap-anywhere">{product.title}</h2>
@@ -78,30 +93,18 @@ function ProductCard({ product, category, currency }) {
 export default function Category() {
   const { currency } = useSettings();
   const { categoryId } = useParams();
-  const [category, setCategory] = useState(null);
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { page, failed, retry } = usePageData(() => loadPage({ categoryId }));
+  const { category, products } = page || {};
 
-  useEffect(() => {
-    async function load() {
-      try {
-        setLoading(true);
-        const [catData, prodData] = await Promise.all([
-          getCategory(categoryId),
-          getProducts({ categoryId })
-        ]);
-        setCategory(catData);
-        setProducts(prodData || []);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, [categoryId]);
+  if (failed) {
+    return (
+      <div className="mx-auto max-w-[90rem] px-6 py-8 sm:px-8">
+        <LoadFailed title="This category couldn't be loaded" onRetry={retry} />
+      </div>
+    );
+  }
 
-  if (!loading && !category) {
+  if (page && !category) {
     return (
       <div className="mx-auto max-w-[90rem] px-6 py-8 sm:px-8">
         <CategoryMessage title="Category not found">
@@ -111,7 +114,7 @@ export default function Category() {
     );
   }
 
-  const isEmpty = !loading && products.length === 0;
+  const isEmpty = products?.length === 0;
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-8 sm:px-8">
@@ -132,7 +135,7 @@ export default function Category() {
         </CategoryMessage>
       ) : (
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {loading ? (
+          {!page ? (
             // Skeleton Loaders
             Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="overflow-hidden rounded-xl bg-white shadow-md border border-slate-100">
@@ -145,8 +148,8 @@ export default function Category() {
               </div>
             ))
           ) : (
-            products.map((product) => (
-              <ProductCard key={product._id || product.id} product={product} category={category} currency={currency} />
+            products.map((product, i) => (
+              <ProductCard key={product._id || product.id} product={product} category={category} currency={currency} isFirst={i < 4} />
             ))
           )}
         </div>

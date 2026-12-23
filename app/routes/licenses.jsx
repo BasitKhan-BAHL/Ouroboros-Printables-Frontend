@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
+import { Link, useNavigate } from "../navigation";
 import BackLink from "../components/BackLink";
 import OrderSummary, { PANEL_BUTTON } from "../components/OrderSummary";
 import { useCart } from "../context/cart";
@@ -9,6 +10,14 @@ import { getLicenses, formatPrice } from "../catalog";
 import { goToCheckout } from "../utils/goToCheckout";
 import { formatLongDate } from "../utils/formatLongDate";
 import { newExpiry, periodName, purchaseBlocker } from "../utils/licenseRules";
+import { loadInBrowser, loadOnServer, usePageData } from "../utils/pageData";
+import { pageHeaders } from "../utils/cacheHeaders";
+
+const loadPage = async (_params, options) => ({ licenses: await getLicenses(options) });
+
+export const loader = ({ params }) => loadOnServer(() => loadPage(params));
+export const clientLoader = ({ params }) => loadInBrowser(() => loadPage(params, { staleOk: true }));
+export const headers = pageHeaders;
 
 export function meta() {
   return [
@@ -135,28 +144,11 @@ export default function Licenses() {
   const productIdParam = searchParams.get("productId");
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState("");
-  const [loadFailed, setLoadFailed] = useState(false);
   const [paymentNotice, setPaymentNotice] = useState("");
-  const [lemonLoaded, setLemonLoaded] = useState(false);
-  const [licenses, setLicenses] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { page, failed: loadFailed, retry } = usePageData(() => loadPage());
+  const licenses = page?.licenses ?? [];
   const [success, setSuccess] = useState(false);
   const [isActivating, setIsActivating] = useState(false);
-
-  useEffect(() => {
-    const fetchLicenses = async () => {
-      try {
-        const data = await getLicenses();
-        setLicenses(data);
-      } catch (err) {
-        console.error(err);
-        setLoadFailed(true);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchLicenses();
-  }, []);
 
   useEffect(() => {
     // Check for success query param
@@ -203,21 +195,6 @@ export default function Licenses() {
       };
     }
   }, [searchParams, refreshUser]);
-
-  useEffect(() => {
-    // Check if LemonSqueezy is already loaded (it's handled globally in root.jsx)
-    if (window.LemonSqueezy) {
-      setLemonLoaded(true);
-    } else {
-      const timer = setInterval(() => {
-        if (window.LemonSqueezy) {
-          setLemonLoaded(true);
-          clearInterval(timer);
-        }
-      }, 500);
-      return () => clearInterval(timer);
-    }
-  }, []);
 
   useEffect(() => {
     const handlePaymentSuccess = () => {
@@ -312,7 +289,7 @@ export default function Licenses() {
         <p className="mt-text max-w-prose font-secondary text-detail text-primary-600">Please wait while we confirm your payment. This usually takes a few seconds.</p>
       </div>
     );
-  } else if (isLoading) {
+  } else if (!page && !loadFailed) {
     content = <LicensesSkeleton />;
   } else if (loadFailed || !selected) {
     content = (
@@ -320,7 +297,7 @@ export default function Licenses() {
         <p className="font-primary text-title-card text-primary-900">The licenses couldn't be loaded</p>
         <button
           type="button"
-          onClick={() => window.location.reload()}
+          onClick={retry}
           className="mt-6 rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white transition-colors hover:bg-primary-800"
         >
           Try again
@@ -329,7 +306,9 @@ export default function Licenses() {
     );
   } else {
     let action;
-    if (!user && !isInitializing) {
+    if (isInitializing) {
+      action = <button type="button" disabled className={PANEL_BUTTON}>One moment…</button>;
+    } else if (!user) {
       action = (
         <Link to={`/account?redirect=${encodeURIComponent(location.pathname + location.search)}`} className={PANEL_BUTTON}>
           Sign In to Continue
@@ -368,7 +347,8 @@ export default function Licenses() {
         <OrderSummary
           rows={[
             ["License", selected.title],
-            !blocker && ["Valid until", formatLongDate(newExpiry(user, selected))],
+            // Depends on the license the visitor has, so it waits for the sign-in.
+            !blocker && ["Valid until", isInitializing ? "…" : formatLongDate(newExpiry(user, selected))],
           ].filter(Boolean)}
           total={formatPrice(selected.price, currency)}
           action={action}

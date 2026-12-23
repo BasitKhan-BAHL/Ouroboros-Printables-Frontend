@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { NavLink, useNavigate, useLocation } from "react-router";
-import logo from "../assets/logo.jpeg";
+import { useLocation } from "react-router";
+import { NavLink, useNavigate } from "../navigation";
+import logo from "../assets/logo.webp";
 import { useCart } from "../context/cart";
 import { useAuth } from "../context/auth";
 
@@ -90,7 +91,7 @@ export function Header() {
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <header className={`font-secondary sticky top-0 z-50 transition-all duration-300 ${
+    <header className={`site-header font-secondary sticky top-0 z-50 transition-all duration-300 ${
       isScrolled 
         ? "border-b border-primary-200 bg-primary-50/95 backdrop-blur-md shadow-sm" 
         : "max-md:border-none max-md:bg-transparent max-md:shadow-none border-b border-primary-200 bg-primary-50 shadow-sm"
@@ -103,7 +104,7 @@ export function Header() {
             </button>
           )}
           <NavLink to="/" className="flex items-center gap-2 font-primary text-primary-900" onClick={closeMobileMenu}>
-            <img src={logo} alt="Ouroboros Printables" className="h-10 w-10 rounded-full object-cover" />
+            <img src={logo} alt="Ouroboros Printables" width="160" height="160" className="h-10 w-10 rounded-full object-cover" />
             <span className="text-title-item hidden sm:inline-block">Ouroboros Printables</span>
           </NavLink>
         </div>

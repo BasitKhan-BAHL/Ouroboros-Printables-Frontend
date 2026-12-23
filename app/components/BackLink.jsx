@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "../navigation";
 
 /** The small link above a page's title. */
 export default function BackLink({ to, children, className = "mb-5" }) {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link } from "../navigation";
 import { getStats, formatPrice } from "../catalog";
 import { CARD, EmptyState, LoadError, PageHeader, PRIMARY, SECONDARY, TABLE, TD, TH } from "../components/admin/ui";
 import Icon from "../components/admin/Icon";

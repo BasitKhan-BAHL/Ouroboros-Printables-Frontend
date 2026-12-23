@@ -1,9 +1,27 @@
-import { useState, useEffect } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { useEffect } from "react";
+import { useParams } from "react-router";
+import { Link, useNavigate } from "../navigation";
 import { formatPrice, getCategory, getProduct } from "../catalog";
 import { useSettings } from "../context/settings";
 import { useCart } from "../context/cart";
 import { useAuth } from "../context/auth";
+import LoadFailed from "../components/LoadFailed";
+import { loadInBrowser, loadOnServer, usePageData } from "../utils/pageData";
+import { pageHeaders } from "../utils/cacheHeaders";
+
+async function loadPage({ categoryId, productId }, options) {
+  // The address already names the category, so ask for both at the same time.
+  const [product, category] = await Promise.all([
+    getProduct(productId, options),
+    getCategory(categoryId, options).catch(() => null),
+  ]);
+  if (!product || category?._id === product.categoryId) return { product, category };
+  return { product, category: await getCategory(product.categoryId, options) };
+}
+
+export const loader = ({ params }) => loadOnServer(() => loadPage(params));
+export const clientLoader = ({ params }) => loadInBrowser(() => loadPage(params, { staleOk: true }));
+export const headers = pageHeaders;
 
 export function meta() {
   return [
@@ -42,44 +60,27 @@ function CartIcon() {
 export default function Product() {
   const { currency, deliveryMethods } = useSettings();
   const { categoryId, productId } = useParams();
-  const [product, setProduct] = useState(null);
-  const [category, setCategory] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { page, failed, retry } = usePageData(() => loadPage({ categoryId, productId }));
+  const { product, category } = page || {};
   const { addItem } = useCart();
   const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
 
+  // The download button needs an up-to-date purchase history. It shows when that
+  // arrives, without holding up the page.
   useEffect(() => {
-    async function load() {
-      try {
-        setLoading(true);
-        // Refresh the user's purchase history in the background so it doesn't
-        // hold up the page; the buttons update when it arrives.
-        if (user) refreshUser().catch(() => {});
-        // The URL already names the category, so load both at the same time
-        // instead of one after the other.
-        const [prodData, catData] = await Promise.all([
-          getProduct(productId),
-          getCategory(categoryId).catch(() => null),
-        ]);
-        if (prodData) {
-          setProduct(prodData);
-          setCategory(
-            catData && (catData._id || catData.slug) === prodData.categoryId
-              ? catData
-              : await getCategory(prodData.categoryId)
-          );
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
+    if (user) refreshUser().catch(() => {});
   }, [productId]);
 
-  if (!loading && !product) {
+  if (failed) {
+    return (
+      <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
+        <LoadFailed title="This product couldn't be loaded" onRetry={retry} />
+      </div>
+    );
+  }
+
+  if (page && !product) {
     return <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8 text-center text-red-600">Product not found</div>;
   }
 
@@ -94,7 +95,7 @@ export default function Product() {
         <span className="mx-2">&gt;</span>
         <span className="text-primary-700">{product?.title || '...'}</span>
       </nav>
-      {loading ? (
+      {!page ? (
         // Skeleton Loaders
         <div className="grid gap-12 lg:grid-cols-2">
           <div className="overflow-hidden rounded-xl bg-white p-6 sm:p-12 shadow-sm border border-slate-100">
@@ -120,7 +121,7 @@ export default function Product() {
                 <img
                   src={product?.image || category?.image || '/db-images/1.jpeg'}
                   alt={product.title}
-                  loading="lazy"
+                  fetchPriority="high"
                   className="h-full w-full object-cover"
                 />
             </div>
