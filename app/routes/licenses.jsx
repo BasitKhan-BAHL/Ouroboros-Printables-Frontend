@@ -3,7 +3,6 @@ import { useLocation, useSearchParams } from "react-router";
 import { Link, useNavigate } from "../navigation";
 import BackLink from "../components/BackLink";
 import OrderSummary, { PANEL_BUTTON } from "../components/OrderSummary";
-import { useCart } from "../context/cart";
 import { useSettings } from "../context/settings";
 import { useAuth } from "../context/auth";
 import { getLicenses, formatPrice } from "../catalog";
@@ -38,7 +37,6 @@ function CheckIcon() {
 function PageBackLink({ redirect }) {
   if (redirect === "/checkout") return <BackLink to="/cart">Back to Cart</BackLink>;
   if (redirect === "/profile") return <BackLink to="/profile">Back to Profile</BackLink>;
-  if (redirect?.startsWith("/shop/")) return <BackLink to={redirect}>Back to Product</BackLink>;
   return <BackLink to="/shop">Continue Shopping</BackLink>;
 }
 
@@ -136,12 +134,9 @@ export default function Licenses() {
   // that's known only once their sign-in is restored.
   const [pickedLicense, setPickedLicense] = useState(null);
   const selectedLicense = pickedLicense || (user?.license === "enterprise" ? "enterprise" : "commercial");
-  const { addItem } = useCart();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const redirectParams = searchParams.get("redirect");
-  const actionParam = searchParams.get("action");
-  const productIdParam = searchParams.get("productId");
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState("");
   const [paymentNotice, setPaymentNotice] = useState("");
