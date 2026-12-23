@@ -4,44 +4,25 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 // ─── Shared cache for public catalogue data ──────────────────────────────────
 // Categories, products, settings and licenses change only when an admin edits
-// them, but every page used to fetch them again. Each API call costs about half
-// a second on the live servers, so responses are kept for a few minutes:
-//   - in memory, so moving between pages doesn't refetch them
-//   - in sessionStorage, so reloading a page shows them at once
+// them, and each API call costs about half a second on the live servers. So
+// responses are kept in memory for a minute, and moving between pages doesn't
+// refetch them. Only in memory: a reload has to show what an admin just changed,
+// also when that was in another tab.
 // Concurrent requests for the same data share one fetch. The admin helpers
 // further down clear the matching entries after every change, and admin pages
 // load with { fresh: true } so they always show the current data. With
 // { staleOk: true } an older response is fine too: used to show a page at once,
 // which then checks for changes (see utils/pageData.js).
-const CACHE_TTL_MS = 5 * 60 * 1000;
-const SESSION_PREFIX = "catalog-cache:";
+const CACHE_TTL_MS = 60 * 1000;
 const memoryCache = new Map();
 const inFlight = new Map();
 const isBrowser = () => typeof window !== "undefined";
 
-function readSession(key) {
-  try {
-    const raw = window.sessionStorage.getItem(SESSION_PREFIX + key);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeSession(key, entry) {
-  try {
-    window.sessionStorage.setItem(SESSION_PREFIX + key, JSON.stringify(entry));
-  } catch {
-    // Storage full or blocked: the in-memory cache still works.
-  }
-}
-
 // A cached response, or null. Only a recent one, unless an older one is fine.
 function peek(key, { staleOk = false } = {}) {
   if (!isBrowser()) return null;
-  const hit = memoryCache.get(key) || readSession(key);
+  const hit = memoryCache.get(key);
   if (!hit) return null;
-  memoryCache.set(key, hit);
   return staleOk || Date.now() - hit.at < CACHE_TTL_MS ? hit.data : null;
 }
 
@@ -68,9 +49,7 @@ async function cachedGet(key, url, { fresh = false, staleOk = false } = {}) {
     // Cache only in the browser (the server renders pages for every visitor)
     // and only if no change was made while this was loading.
     if (isBrowser() && inFlight.get(key) === request) {
-      const entry = { at: Date.now(), data };
-      memoryCache.set(key, entry);
-      writeSession(key, entry);
+      memoryCache.set(key, { at: Date.now(), data });
     }
     return data;
   });
@@ -88,15 +67,6 @@ export function clearCatalogCache(prefix = "") {
     for (const key of [...map.keys()]) {
       if (key.startsWith(prefix)) map.delete(key);
     }
-  }
-  if (!isBrowser()) return;
-  try {
-    for (let i = window.sessionStorage.length - 1; i >= 0; i--) {
-      const key = window.sessionStorage.key(i);
-      if (key?.startsWith(SESSION_PREFIX + prefix)) window.sessionStorage.removeItem(key);
-    }
-  } catch {
-    // ignore
   }
 }
 
