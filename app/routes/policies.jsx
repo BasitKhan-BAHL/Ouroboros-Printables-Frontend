@@ -164,7 +164,7 @@ const policies = [
         <p>All finished designs are the intellectual property of Ouroboros and protected by copyright. Unauthorized reproduction or digital resale is strictly prohibited.</p>
         <p>All products are test-printed, but results may vary based on your equipment. Our products are intended for <span className="font-bold">paper products only</span>.</p>
         <p className="font-bold text-primary-900 underline">Ouroboros does not use AI-generated content in its designs.</p>
-        <p>If you experience quality issues, contact us with your order number, proof of payment, and photos of the printed issue. We will respond within 1–2 business days.</p>
+        <p>If you experience quality issues, contact us with your order number, proof of payment, and photos of the printed issue. We will respond within 1-2 business days.</p>
       </div>
     ),
   },
