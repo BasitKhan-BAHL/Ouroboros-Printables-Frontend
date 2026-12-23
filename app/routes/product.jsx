@@ -63,7 +63,7 @@ export default function Product() {
   const { page, failed, retry } = usePageData(() => loadPage({ categoryId, productId }));
   const { product, category } = page || {};
   const { addItem } = useCart();
-  const { user, refreshUser } = useAuth();
+  const { user, isInitializing, refreshUser } = useAuth();
   const navigate = useNavigate();
 
   // The download button needs an up-to-date purchase history. It shows when that
@@ -143,15 +143,10 @@ export default function Product() {
               <button
                 type="button"
                 onClick={() => {
-                  const pid = product._id || product.id;
-                  if (!user) {
-                    navigate(`/account?action=add_to_cart&productId=${pid}&redirect=${window.location.pathname}`);
-                  } else if (!user.license) {
-                    navigate(`/licenses?action=add_to_cart&productId=${pid}&redirect=${window.location.pathname}`);
-                  } else {
-                    addItem(pid);
-                    navigate("/cart");
-                  }
+                  // The browser keeps the cart, so the item is still there after signing in.
+                  addItem(product._id || product.id);
+                  const signedOut = !user && !isInitializing;
+                  navigate(signedOut ? "/account?redirect=/cart" : "/cart");
                 }}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 px-6 py-3 font-secondary font-semibold text-white hover:bg-primary-800"
               >

@@ -100,10 +100,14 @@ function SubmitButton({ isBusy, busyLabel, className = "w-full", children }) {
   );
 }
 
-function GoogleSignIn() {
+// Where to go after signing in with Google. Google's way back drops it from the address.
+const GOOGLE_REDIRECT = "googleRedirect";
+
+function GoogleSignIn({ redirect }) {
   const [isLeaving, setIsLeaving] = useState(false);
   const handleClick = () => {
     setIsLeaving(true);
+    window.sessionStorage.setItem(GOOGLE_REDIRECT, redirect);
     window.location.href = `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/auth/google`;
   };
   return (
@@ -374,6 +378,12 @@ function NewPasswordStep({ email, onBack }) {
 const messageFor = (err) =>
   err instanceof TypeError ? "We can't reach the shop right now. Please try again." : err.message;
 
+function signInReason(redirect) {
+  if (redirect.startsWith("/checkout")) return "Sign in to continue to checkout.";
+  if (redirect === "/cart") return "Your item is in your cart. Sign in to continue.";
+  return "See your license, orders and downloads.";
+}
+
 function SignInStep({ details, onChange, redirect, googleError, onCreate, onForgot, onCodeSent }) {
   const { login, resendOtp } = useAuth();
   const [error, setError] = useState("");
@@ -399,11 +409,11 @@ function SignInStep({ details, onChange, redirect, googleError, onCreate, onForg
   return (
     <AccountCard
       title="Sign in"
-      description={redirect.startsWith("/checkout") ? "Sign in to continue to checkout." : "See your license, orders and downloads."}
+      description={signInReason(redirect)}
       footer={<>New here? <button type="button" onClick={onCreate} className={LINK}>Create an account</button></>}
     >
       <FormError>{googleError}</FormError>
-      <GoogleSignIn />
+      <GoogleSignIn redirect={redirect} />
       <form onSubmit={handleSubmit} className="space-y-4">
         <FormError>{error}</FormError>
         <TextField label="Email" type="email" required autoComplete="username" value={details.email} onChange={(e) => onChange({ email: e.target.value })} />
@@ -453,14 +463,14 @@ function ForgotStep({ details, onChange, onBack, onCodeSent }) {
   );
 }
 
-function CreateStep({ details, onChange, error, onSignIn, onContinue }) {
+function CreateStep({ details, onChange, redirect, error, onSignIn, onContinue }) {
   return (
     <AccountCard
       title="Create your account"
       description="Step 1 of 2: your sign-in details."
       footer={<>Already have an account? <button type="button" onClick={onSignIn} className={LINK}>Sign in</button></>}
     >
-      <GoogleSignIn />
+      <GoogleSignIn redirect={redirect} />
       <form onSubmit={(e) => { e.preventDefault(); onContinue(); }} className="space-y-4">
         <FormError>{error}</FormError>
         <TextField label="Your name" required autoComplete="name" value={details.name} onChange={(e) => onChange({ name: e.target.value })} />
@@ -548,34 +558,39 @@ export default function Account() {
   const { user, loginWithToken, isProfileComplete } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirect = searchParams.get("redirect") || "/";
+  const [googleRedirect, setGoogleRedirect] = useState("/");
+  const redirect = searchParams.get("redirect") || googleRedirect;
   const token = searchParams.get("token");
+  const googleFailed = searchParams.get("error") === "google_failed";
 
   const [step, setStep] = useState("signin"); // "signin" | "create" | "business" | "code" | "forgot" | "newPassword"
   const [details, setDetails] = useState({ name: "", email: "", password: "", ...EMPTY_BUSINESS });
   const [code, setCode] = useState(null); // { email, from }: where the code went, and the step to go back to
   const [createError, setCreateError] = useState("");
   const [googleError, setGoogleError] = useState(
-    searchParams.get("error") === "google_failed" ? "Google sign-in failed. Please try again." : ""
+    googleFailed ? "Google sign-in failed. Please try again." : ""
   );
   const [isCheckingToken, setIsCheckingToken] = useState(!!token);
 
   const needsProfile = !!user && !isProfileComplete;
   const shownStep = needsProfile ? "profile" : step;
 
-  // Google sends people back here with a token in the address.
+  // Google sends people back here with a token in the address, or an error.
   useEffect(() => {
+    if (!token && !googleFailed) return;
+    const savedRedirect = window.sessionStorage.getItem(GOOGLE_REDIRECT) || "/";
+    setGoogleRedirect(savedRedirect);
+    // The token never stays in the address. Where they were going does, for a reload.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("token");
+    url.searchParams.set("redirect", savedRedirect);
+    window.history.replaceState({}, "", url.toString());
+
     if (!token) return;
     loginWithToken(token)
       .catch((err) => setGoogleError(messageFor(err)))
-      .finally(() => {
-        // Signed in or not, the token never stays in the address.
-        const url = new URL(window.location.href);
-        url.searchParams.delete("token");
-        window.history.replaceState({}, "", url.toString());
-        setIsCheckingToken(false);
-      });
-  }, [token]);
+      .finally(() => setIsCheckingToken(false));
+  }, [token, googleFailed]);
 
   // Signed in, by any route: carry on to where they were going.
   useEffect(() => {
@@ -639,6 +654,7 @@ export default function Account() {
         <CreateStep
           details={details}
           onChange={updateDetails}
+          redirect={redirect}
           error={createError}
           onSignIn={() => goTo("signin")}
           onContinue={() => goTo("business")}
