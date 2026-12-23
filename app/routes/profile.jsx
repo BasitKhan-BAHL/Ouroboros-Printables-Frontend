@@ -14,7 +14,7 @@ export const headers = () => PRIVATE_PAGE_HEADERS;
 
 export function meta() {
   return [
-    { title: "Your Profile – Ouroboros Printables" },
+    { title: "Your Profile - Ouroboros Printables" },
     { name: "description", content: "Manage your account, licenses and order history." },
   ];
 }

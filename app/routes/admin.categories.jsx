@@ -10,7 +10,7 @@ import {
 import { compressImage, dataUrlBytes, formatBytes, MAX_IMAGE_BYTES } from "../utils/images";
 import { useAddLink } from "../utils/useAddLink";
 
-export const meta = () => [{ title: "Categories – Admin" }];
+export const meta = () => [{ title: "Categories - Admin" }];
 
 const idOf = (category) => category._id || category.slug;
 

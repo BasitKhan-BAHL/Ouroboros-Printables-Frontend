@@ -12,7 +12,7 @@ export const headers = () => PRIVATE_PAGE_HEADERS;
 
 export function meta() {
   return [
-    { title: "Your Account – Ouroboros Printables" },
+    { title: "Your Account - Ouroboros Printables" },
     { name: "description", content: "Sign in or create an account." },
   ];
 }

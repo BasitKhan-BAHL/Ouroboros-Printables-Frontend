@@ -16,7 +16,7 @@ export const headers = () => PRIVATE_PAGE_HEADERS;
 
 export function meta() {
   return [
-    { title: "Order Receipt – Ouroboros Printables" },
+    { title: "Order Receipt - Ouroboros Printables" },
     { name: "description", content: "Your order receipt and confirmation." },
   ];
 }

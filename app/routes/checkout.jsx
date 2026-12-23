@@ -20,7 +20,7 @@ export const headers = () => PRIVATE_PAGE_HEADERS;
 
 export function meta() {
   return [
-    { title: "Checkout – Ouroboros Printables" },
+    { title: "Checkout - Ouroboros Printables" },
     { name: "description", content: "Complete your purchase." },
   ];
 }

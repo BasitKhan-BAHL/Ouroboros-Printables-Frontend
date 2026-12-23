@@ -3,7 +3,7 @@ import { Link } from "../navigation";
 
 export function meta() {
   return [
-    { title: "Page Not Found – Ouroboros Printables" },
+    { title: "Page Not Found - Ouroboros Printables" },
     { name: "description", content: "The page you are looking for does not exist." },
   ];
 }

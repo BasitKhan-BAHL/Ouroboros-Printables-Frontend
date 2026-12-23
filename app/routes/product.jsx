@@ -25,7 +25,7 @@ export const headers = pageHeaders;
 
 export function meta() {
   return [
-    { title: "Product – Ouroboros Printables" },
+    { title: "Product - Ouroboros Printables" },
     { name: "description", content: "Premium digital product." },
   ];
 }

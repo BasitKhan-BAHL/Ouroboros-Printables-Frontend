@@ -20,7 +20,7 @@ export const headers = pageHeaders;
 
 export function meta() {
   return [
-    { title: "Category – Ouroboros Printables" },
+    { title: "Category - Ouroboros Printables" },
     { name: "description", content: "Digital books and guides." },
   ];
 }

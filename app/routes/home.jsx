@@ -16,7 +16,7 @@ export const clientLoader = ({ params }) => loadInBrowser(() => loadPage(params,
 export const headers = pageHeaders;
 
 export function meta() {
-  const title = "Ouroboros Printables – High-Quality Instant Product Kits";
+  const title = "Ouroboros Printables - High-Quality Instant Product Kits";
   const description = "Discover premium printable escape rooms, coloring packs, and stationary. Instant PDF downloads with commercial licensing for unlimited creative power.";
 
   return [
