@@ -5,7 +5,7 @@ import { CARD, CheckboxField, ListSkeleton, LoadError, PageHeader, PRIMARY, SECO
 import { FormError } from "../components/form";
 import { useSettings } from "../context/settings";
 
-export const meta = () => [{ title: "Settings – Admin" }];
+export const meta = () => [{ title: "Settings - Admin" }];
 
 const CURRENCIES = [
   { symbol: "€", name: "Euro" },

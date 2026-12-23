@@ -21,7 +21,7 @@ export const headers = pageHeaders;
 
 export function meta() {
   return [
-    { title: "Choose Your License – Ouroboros Printables" },
+    { title: "Choose Your License - Ouroboros Printables" },
     { name: "description", content: "Choose your license." },
   ];
 }

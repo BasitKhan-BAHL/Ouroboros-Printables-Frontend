@@ -11,7 +11,7 @@ import { useSettings } from "../context/settings";
 import { compressImage, dataUrlBytes, formatBytes, MAX_IMAGE_BYTES, readFileAsDataUrl } from "../utils/images";
 import { useAddLink } from "../utils/useAddLink";
 
-export const meta = () => [{ title: "Products – Admin" }];
+export const meta = () => [{ title: "Products - Admin" }];
 
 // Must match MAX_PRODUCT_FILE_BYTES in
 // ouroboros-printables-backend/src/utils/files.js. Files are stored inside a

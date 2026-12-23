@@ -13,7 +13,7 @@ export const headers = pageHeaders;
 
 export function meta() {
   return [
-    { title: "All Categories – Ouroboros Printables" },
+    { title: "All Categories - Ouroboros Printables" },
     { name: "description", content: "Browse our collection of premium digital products." },
   ];
 }

@@ -9,7 +9,7 @@ import { useIsBrowser } from "../utils/useIsBrowser";
 
 export function meta() {
   return [
-    { title: "Your Cart – Ouroboros Printables" },
+    { title: "Your Cart - Ouroboros Printables" },
     { name: "description", content: "Review your cart and proceed to checkout." },
   ];
 }

@@ -8,7 +8,7 @@ import {
 import { useSettings } from "../context/settings";
 import { PERIOD_NAMES, periodName } from "../utils/licenseRules";
 
-export const meta = () => [{ title: "Licenses – Admin" }];
+export const meta = () => [{ title: "Licenses - Admin" }];
 
 // The licenses customers can buy. The server refuses to sell any other id.
 const LICENSE_TYPES = { commercial: "Commercial", enterprise: "Extended commercial" };

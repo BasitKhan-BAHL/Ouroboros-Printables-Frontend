@@ -12,7 +12,7 @@ import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
 export const headers = () => PRIVATE_PAGE_HEADERS;
 
 export function meta() {
-  return [{ title: "Admin – Ouroboros Printables" }];
+  return [{ title: "Admin - Ouroboros Printables" }];
 }
 
 const PAGES = [

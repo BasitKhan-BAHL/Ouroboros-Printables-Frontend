@@ -3,7 +3,7 @@ import { useAuth } from "../context/auth";
 
 export function meta() {
   return [
-    { title: "About Us – Ouroboros Printables" },
+    { title: "About Us - Ouroboros Printables" },
     { name: "description", content: "Learn about us and get in touch." },
   ];
 }
