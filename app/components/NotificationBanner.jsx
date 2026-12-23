@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link } from "../navigation";
 import { useSettings } from "../context/settings";
 
 export function NotificationBanner() {

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
+import { Link, useNavigate } from "../navigation";
 import { useAuth } from "../context/auth";
 import { useCart } from "../context/cart";
 import { useSettings } from "../context/settings";
@@ -7,7 +8,7 @@ import { formatPrice } from "../catalog";
 import BackLink from "../components/BackLink";
 import { PANEL_BUTTON } from "../components/OrderSummary";
 import { formatLongDate } from "../utils/formatLongDate";
-import logoImage from "../assets/logo.jpeg";
+import logoImage from "../assets/logo.webp";
 import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
 
 // Never cached by Vercel's CDN: see utils/cacheHeaders.js.
@@ -78,6 +79,13 @@ function DeliveryNote({ order, methods }) {
   );
 }
 
+async function fetchOrder(orderId) {
+  const res = await fetch(`${API_BASE}/orders/${orderId}`, {
+    headers: { Authorization: `Bearer ${window.localStorage.getItem("token")}` },
+  });
+  return { res, data: await res.json() };
+}
+
 export default function Receipt() {
   const { currency: shopCurrency, deliveryMethods, loading: settingsLoading } = useSettings();
   const { user, isInitializing } = useAuth();
@@ -104,6 +112,20 @@ export default function Receipt() {
       { replace: true, preventScrollReset: true }
     );
   }, [cameFromPayment]);
+
+  // After a full page load, the order is asked for alongside the sign-in check
+  // instead of after it.
+  const firstRequest = useRef(null);
+  const requestOrder = () => {
+    if (firstRequest.current?.orderId !== orderId) {
+      firstRequest.current = { orderId, promise: fetchOrder(orderId) };
+    }
+    return firstRequest.current.promise;
+  };
+  useEffect(() => {
+    // The effect below shows the error, if it gets that far.
+    if (orderId && window.localStorage.getItem("token")) requestOrder().catch(() => {});
+  }, [orderId]);
 
   useEffect(() => {
     // After a full page load the sign-in is restored a moment later.
@@ -133,10 +155,7 @@ export default function Receipt() {
         return;
       }
       try {
-        const res = await fetch(`${API_BASE}/orders/${orderId}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        const data = await res.json();
+        const { res, data } = await requestOrder();
         if (!res.ok || !data.order) throw new Error(res.status === 404 ? "We couldn't find this order." : "Your receipt couldn't be loaded. Please try again.");
         setOrder(data.order);
 
@@ -144,10 +163,7 @@ export default function Receipt() {
         if (data.order.paymentStatus === "pending") {
           const pollInterval = setInterval(async () => {
             try {
-              const res = await fetch(`${API_BASE}/orders/${orderId}`, {
-                headers: { Authorization: `Bearer ${token}` },
-              });
-              const pollData = await res.json();
+              const { res, data: pollData } = await fetchOrder(orderId);
               if (res.ok && pollData.order.paymentStatus !== "pending") {
                 setOrder(pollData.order);
                 clearInterval(pollInterval);

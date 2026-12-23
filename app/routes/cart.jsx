@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "../navigation";
 import BackLink from "../components/BackLink";
 import OrderSummary, { PANEL_BUTTON } from "../components/OrderSummary";
 import { useCart } from "../context/cart";

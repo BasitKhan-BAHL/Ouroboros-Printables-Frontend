@@ -1,9 +1,19 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router";
-import { getCategories, getProductCount } from "../catalog";
+import { Link } from "../navigation";
+import { getCategories, getProducts } from "../catalog";
 import { useSettings } from "../context/settings";
 import { formatPrice } from "../catalog";
 import ArrowRight from "../components/ArrowRight";
+import { loadInBrowser, loadOnServer, usePageData } from "../utils/pageData";
+import { pageHeaders } from "../utils/cacheHeaders";
+
+async function loadPage(_params, options) {
+  const [categories, products] = await Promise.all([getCategories(options), getProducts(options)]);
+  return { categories: categories.slice(0, 4), productCount: products.length };
+}
+
+export const loader = ({ params }) => loadOnServer(() => loadPage(params));
+export const clientLoader = ({ params }) => loadInBrowser(() => loadPage(params, { staleOk: true }));
+export const headers = pageHeaders;
 
 export function meta() {
   const title = "Ouroboros Printables – High-Quality Instant Product Kits";
@@ -17,12 +27,12 @@ export function meta() {
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: "https://ouroborosprintables.com" },
-    { property: "og:image", content: "https://ouroborosprintables.com/favicon.svg" }, // Usually a larger hero image is better, but this is a start
+    { property: "og:image", content: "https://ouroborosprintables.com/logo-512.png" },
     
     // Twitter
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    { name: "twitter:image", content: "https://ouroborosprintables.com/favicon.svg" },
+    { name: "twitter:image", content: "https://ouroborosprintables.com/logo-512.png" },
   ];
 }
 
@@ -322,36 +332,7 @@ const whyUsFeatures = [
 
 export default function Home() {
   const { currency } = useSettings();
-  const [productCount, setProductCount] = useState("00");
-  const [categories, setCategories] = useState([]);
-  const [loadingCategories, setLoadingCategories] = useState(true);
-
-  useEffect(() => {
-    const fetchCount = async () => {
-      try {
-        const count = await getProductCount();
-        if (count) setProductCount(count.toString());
-      } catch (err) {
-        console.error("Failed to fetch product count", err);
-      }
-    };
-    
-    const loadCategories = async () => {
-      try {
-        setLoadingCategories(true);
-        const data = await getCategories();
-        // Since home page shows top 4, we slice the first 4
-        setCategories(data.slice(0, 4));
-      } catch (err) {
-        console.error("Failed to load categories", err);
-      } finally {
-        setLoadingCategories(false);
-      }
-    };
-
-    fetchCount();
-    loadCategories();
-  }, []);
+  const { page, failed } = usePageData(() => loadPage());
 
   return (
     <>
@@ -409,7 +390,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {loadingCategories ? (
+            {!page && !failed ? (
               // Skeleton Loaders
               Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="overflow-hidden rounded-xl bg-white p-6 shadow-md border border-slate-100">
@@ -421,7 +402,7 @@ export default function Home() {
                 </div>
               ))
             ) : (
-              categories.map((cat) => (
+              page?.categories.map((cat) => (
                 <Link
                   key={cat._id || cat.slug}
                   to={`/shop/category/${cat._id || cat.slug}`}
@@ -529,7 +510,7 @@ export default function Home() {
           </p>
           <div className="mx-auto mt-12 grid max-w-2xl gap-8 sm:grid-cols-2">
             <div>
-              <p className="font-primary text-home-stat text-primary-900">{productCount}</p>
+              <p className="font-primary text-home-stat text-primary-900">{page?.productCount || "00"}</p>
               <p className="mt-text font-secondary text-base text-primary-600 max-sm:text-hero-body">Digital Products</p>
             </div>
             <div>

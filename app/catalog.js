@@ -4,13 +4,15 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 // ─── Shared cache for public catalogue data ──────────────────────────────────
 // Categories, products, settings and licenses change only when an admin edits
-// them, but every page used to fetch them again. Each API call costs about a
-// second on the live servers, so responses are now kept for a few minutes:
+// them, but every page used to fetch them again. Each API call costs about half
+// a second on the live servers, so responses are kept for a few minutes:
 //   - in memory, so moving between pages doesn't refetch them
 //   - in sessionStorage, so reloading a page shows them at once
 // Concurrent requests for the same data share one fetch. The admin helpers
 // further down clear the matching entries after every change, and admin pages
-// load with { fresh: true } so they always show the current data.
+// load with { fresh: true } so they always show the current data. With
+// { staleOk: true } an older response is fine too: used to show a page at once,
+// which then checks for changes (see utils/pageData.js).
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const SESSION_PREFIX = "catalog-cache:";
 const memoryCache = new Map();
@@ -34,13 +36,13 @@ function writeSession(key, entry) {
   }
 }
 
-// A cached response that is still fresh, or null.
-function peek(key) {
+// A cached response, or null. Only a recent one, unless an older one is fine.
+function peek(key, { staleOk = false } = {}) {
   if (!isBrowser()) return null;
   const hit = memoryCache.get(key) || readSession(key);
-  if (!hit || Date.now() - hit.at >= CACHE_TTL_MS) return null;
+  if (!hit) return null;
   memoryCache.set(key, hit);
-  return hit.data;
+  return staleOk || Date.now() - hit.at < CACHE_TTL_MS ? hit.data : null;
 }
 
 async function fetchJson(url) {
@@ -53,9 +55,9 @@ async function fetchJson(url) {
   return res.json();
 }
 
-async function cachedGet(key, url, { fresh = false } = {}) {
+async function cachedGet(key, url, { fresh = false, staleOk = false } = {}) {
   if (!fresh) {
-    const cached = peek(key);
+    const cached = peek(key, { staleOk });
     if (cached !== null) return cached;
   }
   // Requests made while one is loading share it. clearCatalogCache() detaches
@@ -99,7 +101,7 @@ export function clearCatalogCache(prefix = "") {
 }
 
 export async function getCategories(options = {}) {
-  const { search, fresh } = typeof options === "string" ? { search: options } : options;
+  const { search, ...cacheOptions } = typeof options === "string" ? { search: options } : options;
   if (search) {
     const url = new URL(`${API_URL}/categories`);
     url.searchParams.append("search", search);
@@ -108,7 +110,7 @@ export async function getCategories(options = {}) {
     return (await res.json()).categories;
   }
   try {
-    return (await cachedGet("categories", `${API_URL}/categories`, { fresh })).categories;
+    return (await cachedGet("categories", `${API_URL}/categories`, cacheOptions)).categories;
   } catch {
     throw new Error("Failed to fetch categories");
   }
@@ -122,49 +124,53 @@ export async function getSettings({ fresh = false } = {}) {
   }
 }
 
-export async function getCategory(slug) {
-  // Usually already known from the category list.
-  const listed = peek("categories")?.categories?.find((c) => (c._id || c.slug) === slug);
+// One item. Usually already in the list; if not, it's new or doesn't exist.
+async function getOne(id, list, kind, field) {
+  const listed = list.find((item) => item._id === id);
   if (listed) return listed;
   try {
-    return (await cachedGet(`categories/${slug}`, `${API_URL}/categories/${encodeURIComponent(slug)}`)).category;
+    return (await cachedGet(`${kind}/${id}`, `${API_URL}/${kind}/${encodeURIComponent(id)}`))[field];
   } catch (err) {
     if (err.status === 404) return null;
+    throw err;
+  }
+}
+
+export async function getCategory(slug, options) {
+  const categories = await getCategories(options);
+  try {
+    return await getOne(slug, categories, "categories", "category");
+  } catch {
     throw new Error("Failed to fetch category");
   }
 }
 
+// All products are fetched as one list, a few hundred bytes each. It answers for
+// every category, product and cart page, so they don't each ask the server.
 export async function getProducts(options = {}) {
-  const { categoryId, search, fresh } = typeof options === "string" ? { categoryId: options } : options;
-  const url = new URL(`${API_URL}/products`);
-  if (categoryId) url.searchParams.append("category", categoryId);
+  const { categoryId, search, ...cacheOptions } = typeof options === "string" ? { categoryId: options } : options;
   if (search) {
+    const url = new URL(`${API_URL}/products`);
+    if (categoryId) url.searchParams.append("category", categoryId);
     url.searchParams.append("search", search);
     const res = await fetch(url);
     if (!res.ok) throw new Error("Failed to fetch products");
     return (await res.json()).products;
   }
   try {
-    return (await cachedGet(`products?category=${categoryId || ""}`, url.toString(), { fresh })).products;
+    const { products } = await cachedGet("products", `${API_URL}/products`, cacheOptions);
+    return categoryId ? products.filter((product) => product.categoryId === categoryId) : products;
   } catch {
     throw new Error("Failed to fetch products");
   }
 }
 
-export async function getProduct(productId) {
+export async function getProduct(productId, options) {
+  const products = await getProducts(options);
   try {
-    return (await cachedGet(`products/${productId}`, `${API_URL}/products/${encodeURIComponent(productId)}`)).product;
-  } catch (err) {
-    if (err.status === 404) return null;
-    throw new Error("Failed to fetch product");
-  }
-}
-
-export async function getProductCount() {
-  try {
-    return (await cachedGet("products/count", `${API_URL}/products/count`)).count;
+    return await getOne(productId, products, "products", "product");
   } catch {
-    throw new Error("Failed to fetch product count");
+    throw new Error("Failed to fetch product");
   }
 }
 
@@ -260,9 +266,9 @@ export async function getStats() {
   return res.json();
 }
 
-export async function getLicenses({ fresh = false } = {}) {
+export async function getLicenses(options) {
   try {
-    return await cachedGet("licenses", `${API_URL}/licenses`, { fresh });
+    return await cachedGet("licenses", `${API_URL}/licenses`, options);
   } catch {
     throw new Error("Failed to fetch licenses");
   }

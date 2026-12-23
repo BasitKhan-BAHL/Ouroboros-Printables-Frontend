@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, NavLink, Outlet } from "react-router";
-import logo from "../assets/logo.jpeg";
+import { Outlet } from "react-router";
+import { Link, NavLink } from "../navigation";
+import logo from "../assets/logo.webp";
 import Icon from "../components/admin/Icon";
 import { CARD, PRIMARY, TextField } from "../components/admin/ui";
 import { FormError } from "../components/form";

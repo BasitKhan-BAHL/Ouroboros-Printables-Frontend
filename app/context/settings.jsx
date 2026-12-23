@@ -3,12 +3,15 @@ import { getSettings } from "../catalog";
 
 const SettingsContext = createContext();
 
-export function SettingsProvider({ children }) {
-  const [settings, setSettings] = useState({
-    currency: "€",
-    delivery_methods: { email: true, directDownload: true }
-  });
-  const [loading, setLoading] = useState(true);
+const DEFAULTS = {
+  currency: "€",
+  delivery_methods: { email: true, directDownload: true },
+};
+
+/** `initial`: the settings that came with the page, if any. */
+export function SettingsProvider({ initial, children }) {
+  const [settings, setSettings] = useState(initial || DEFAULTS);
+  const [loading, setLoading] = useState(!initial);
 
   const fetchSettings = async () => {
     try {

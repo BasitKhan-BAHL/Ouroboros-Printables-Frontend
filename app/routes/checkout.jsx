@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate } from "../navigation";
 import BackLink from "../components/BackLink";
 import OrderSummary from "../components/OrderSummary";
 import { useCart } from "../context/cart";

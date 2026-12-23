@@ -1,7 +1,15 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router";
+import { Link } from "../navigation";
 import { getCategories } from "../catalog";
 import ArrowRight from "../components/ArrowRight";
+import LoadFailed from "../components/LoadFailed";
+import { loadInBrowser, loadOnServer, usePageData } from "../utils/pageData";
+import { pageHeaders } from "../utils/cacheHeaders";
+
+const loadPage = async (_params, options) => ({ categories: await getCategories(options) });
+
+export const loader = ({ params }) => loadOnServer(() => loadPage(params));
+export const clientLoader = ({ params }) => loadInBrowser(() => loadPage(params, { staleOk: true }));
+export const headers = pageHeaders;
 
 export function meta() {
   return [
@@ -10,23 +18,11 @@ export function meta() {
   ];
 }
 
-export default function Shop() {
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+// The first pictures are on screen at once, so they shouldn't wait.
+const EAGER_IMAGES = 4;
 
-  useEffect(() => {
-    async function load() {
-      try {
-        const data = await getCategories();
-        setCategories(data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, []);
+export default function Shop() {
+  const { page, failed, retry } = usePageData(() => loadPage());
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
@@ -34,8 +30,9 @@ export default function Shop() {
         <h1 className="font-primary text-title-page text-primary-900">All Categories</h1>
         <p className="mt-text font-secondary text-primary-600 max-sm:text-hero-body">Browse our collection of premium digital products</p>
       </div>
+      {failed && <LoadFailed title="The categories couldn't be loaded" onRetry={retry} />}
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {loading ? (
+        {!page && !failed ? (
           // Skeleton Loaders
           Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="overflow-hidden rounded-xl bg-white p-6 shadow-md border border-slate-100">
@@ -47,7 +44,7 @@ export default function Shop() {
             </div>
           ))
         ) : (
-          categories.map((cat) => (
+          page?.categories.map((cat, i) => (
             <Link
               key={cat.id || cat._id || cat.slug}
               to={`/shop/category/${cat.id || cat._id || cat.slug}`}
@@ -57,7 +54,7 @@ export default function Shop() {
                 <img
                   src={cat.image}
                   alt={cat.title}
-                  loading="lazy"
+                  loading={i < EAGER_IMAGES ? "eager" : "lazy"}
                   className="h-full w-full object-cover"
                 />
               </div>

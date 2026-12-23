@@ -1,7 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { formatPrice, getLicenses } from "../catalog";
 import { useSettings } from "../context/settings";
 import { periodName } from "../utils/licenseRules";
+import { loadInBrowser, loadOnServer, usePageData } from "../utils/pageData";
+import { pageHeaders } from "../utils/cacheHeaders";
+
+const loadPage = async (_params, options) => ({ licenses: await getLicenses(options) });
+
+export const loader = ({ params }) => loadOnServer(() => loadPage(params));
+export const clientLoader = ({ params }) => loadInBrowser(() => loadPage(params, { staleOk: true }));
+export const headers = pageHeaders;
 
 export function meta() {
   return [
@@ -214,17 +222,7 @@ function ChevronUp() {
 
 export default function Policies() {
   const [openId, setOpenId] = useState("privacy");
-  const [licenses, setLicenses] = useState([]);
-
-  useEffect(() => {
-    let ignore = false;
-    getLicenses()
-      .then((all) => !ignore && setLicenses(all))
-      .catch((err) => console.error(err));
-    return () => {
-      ignore = true;
-    };
-  }, []);
+  const licenses = usePageData(() => loadPage()).page?.licenses ?? [];
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8">

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate } from "../navigation";
 import { useAuth } from "../context/auth";
 import { useCart } from "../context/cart";
 import { useSettings } from "../context/settings";
@@ -314,24 +314,30 @@ function OrderRow({ order }) {
 // ─── Order History ────────────────────────────────────────────────────────────
 const ORDERS_SHOWN_FIRST = 5;
 
-function OrderHistory() {
+/** The customer's orders, or null when nobody is signed in. */
+async function fetchOrders() {
+  const token = window.localStorage.getItem("token");
+  if (!token) return null;
+  const res = await fetch(`${API_BASE}/orders/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || "Failed to load orders");
+  return data.orders;
+}
+
+/** `firstRequest`: returns the request for the orders that is already on its way. */
+function OrderHistory({ firstRequest }) {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [showAll, setShowAll] = useState(false);
 
-  const load = async () => {
-    const token = window.localStorage.getItem("token");
-    if (!token) return;
+  const load = async (request) => {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API_BASE}/orders/me`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Failed to load orders");
-      setOrders(data.orders);
+      setOrders((await request) || []);
     } catch (err) {
       console.error(err);
       setError("Your orders couldn't be loaded.");
@@ -341,7 +347,7 @@ function OrderHistory() {
   };
 
   useEffect(() => {
-    load();
+    load(firstRequest());
   }, []);
 
   const visibleOrders = showAll ? orders : orders.slice(0, ORDERS_SHOWN_FIRST);
@@ -377,7 +383,7 @@ function OrderHistory() {
             <p className="font-secondary text-detail text-red-700">{error}</p>
             <button
               type="button"
-              onClick={load}
+              onClick={() => load(fetchOrders())}
               className="rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-detail font-semibold text-primary-900 transition-colors hover:bg-primary-100"
             >
               Try again
@@ -538,6 +544,15 @@ export default function Profile() {
   const navigate = useNavigate();
   const isLoggingOut = useRef(false);
 
+  // After a full page load, the orders are asked for alongside the sign-in check
+  // instead of after it.
+  const ordersRequest = useRef(null);
+  const requestOrders = () => (ordersRequest.current ??= fetchOrders());
+  useEffect(() => {
+    // OrderHistory shows the error, if it gets that far.
+    requestOrders().catch(() => {});
+  }, []);
+
   useEffect(() => {
     if (!isInitializing && !user && !isLoggingOut.current) {
       navigate("/account?redirect=/profile", { replace: true });
@@ -578,7 +593,7 @@ export default function Profile() {
         <AccountCard user={user} onSignOut={handleLogout} />
       </div>
 
-      <OrderHistory />
+      <OrderHistory firstRequest={requestOrders} />
     </div>
   );
 }

@@ -281,3 +281,24 @@ html:has(dialog[open].admin-dialog) {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background-color: var(--color-primary-300);
 }
+
+/* ─── Page changes ───────────────────────────────────────────────────────────
+   Links and useNavigate from navigation.jsx fade the old page into the new one.
+   The header is on every page, so it stays in place instead of fading along.
+   Browsers without view transitions just change the page. */
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
