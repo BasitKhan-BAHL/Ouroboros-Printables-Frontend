@@ -92,7 +92,7 @@ export default function About() {
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8">
       <section className="mb-16">
-        <h1 className="font-primary text-title-page text-primary-900 max-sm:text-title-section">About Us</h1>
+        <h1 className="font-primary text-title-page text-primary-900">About Us</h1>
         <div className="mt-6 max-w-3xl space-y-4 font-secondary text-primary-900 max-sm:text-hero-body">
           <p>
             Inspired by the ancient concept of the Ouroboros, a symbol of infinity and continuous renewal, our digital printables are designed to offer limitless value through a single purchase. Each product you receive is not just a file, but the result of extensive creative effort, thoughtful ideation, and meticulous design execution.
