@@ -3,6 +3,7 @@ import { Link } from "../navigation";
 import { getStats, formatPrice } from "../catalog";
 import { CARD, EmptyState, LoadError, PageHeader, PRIMARY, SECONDARY, TABLE, TD, TH } from "../components/admin/ui";
 import Icon from "../components/admin/Icon";
+import SalesCharts from "../components/admin/SalesCharts";
 import { useSettings } from "../context/settings";
 
 const LINK = "text-primary-600 underline underline-offset-4 hover:text-primary-900";
@@ -111,6 +112,10 @@ function OverviewSkeleton() {
     <div role="status" className="animate-pulse space-y-6 motion-reduce:animate-none">
       <span className="sr-only">Loading</span>
       <div className="h-32 rounded-xl bg-primary-200" />
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="h-80 rounded-xl bg-primary-200 lg:col-span-2" />
+        <div className="h-80 rounded-xl bg-primary-200" />
+      </div>
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="h-80 rounded-xl bg-primary-200 xl:col-span-2" />
         <div className="h-52 rounded-xl bg-primary-200" />
@@ -151,8 +156,9 @@ export default function AdminOverview() {
           <Figure label="Products" value={stats.products}><Link to="/admin/products" className={LINK}>Manage products</Link></Figure>
           <Figure label="Categories" value={stats.categories}><Link to="/admin/categories" className={LINK}>Manage categories</Link></Figure>
         </dl>
+        {/* These two are missing only while the server is a version behind the website. */}
+        {stats.charts && <SalesCharts charts={stats.charts} currency={currency} />}
         <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
-          {/* Missing only while the server is a version behind the website. */}
           {stats.recentOrders && (
             <div className="xl:col-span-2"><RecentOrders orders={stats.recentOrders} currency={currency} /></div>
           )}

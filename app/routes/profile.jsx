@@ -5,6 +5,7 @@ import { useCart } from "../context/cart";
 import { useSettings } from "../context/settings";
 import { formatPrice } from "../catalog";
 import { formatLongDate } from "../utils/formatLongDate";
+import { fetchOrders, forgetOrders, savedOrders } from "../utils/orders";
 import { useLicenseDetails } from "../utils/useLicenseDetails";
 import { PRIVATE_PAGE_HEADERS } from "../utils/cacheHeaders";
 import ArrowRight from "../components/ArrowRight";
@@ -314,33 +315,24 @@ function OrderRow({ order }) {
 // ─── Order History ────────────────────────────────────────────────────────────
 const ORDERS_SHOWN_FIRST = 5;
 
-/** The customer's orders, or null when nobody is signed in. */
-async function fetchOrders() {
-  const token = window.localStorage.getItem("token");
-  if (!token) return null;
-  const res = await fetch(`${API_BASE}/orders/me`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || "Failed to load orders");
-  return data.orders;
-}
-
-/** `firstRequest`: returns the request for the orders that is already on its way. */
+/**
+ * Shows the orders fetched on an earlier visit at once, then the current ones.
+ * `firstRequest`: returns the request for the orders that is already on its way.
+ */
 function OrderHistory({ firstRequest }) {
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [orders, setOrders] = useState(() => savedOrders() || []);
+  const [loading, setLoading] = useState(() => !savedOrders());
   const [error, setError] = useState("");
   const [showAll, setShowAll] = useState(false);
 
   const load = async (request) => {
-    setLoading(true);
+    setLoading(!savedOrders());
     setError("");
     try {
       setOrders((await request) || []);
     } catch (err) {
       console.error(err);
-      setError("Your orders couldn't be loaded.");
+      setError(savedOrders() ? "We couldn't check for new orders." : "Your orders couldn't be loaded.");
     } finally {
       setLoading(false);
     }
@@ -351,6 +343,18 @@ function OrderHistory({ firstRequest }) {
   }, []);
 
   const visibleOrders = showAll ? orders : orders.slice(0, ORDERS_SHOWN_FIRST);
+  const errorRow = error && (
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
+      <p className="font-secondary text-detail text-red-700">{error}</p>
+      <button
+        type="button"
+        onClick={() => load(fetchOrders())}
+        className="rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-detail font-semibold text-primary-900 transition-colors hover:bg-primary-100"
+      >
+        Try again
+      </button>
+    </div>
+  );
 
   return (
     <section aria-labelledby="order-history" className="mt-12">
@@ -378,17 +382,8 @@ function OrderHistory({ firstRequest }) {
               </div>
             ))}
           </div>
-        ) : error ? (
-          <div role="alert" className="flex flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
-            <p className="font-secondary text-detail text-red-700">{error}</p>
-            <button
-              type="button"
-              onClick={() => load(fetchOrders())}
-              className="rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-detail font-semibold text-primary-900 transition-colors hover:bg-primary-100"
-            >
-              Try again
-            </button>
-          </div>
+        ) : error && !orders.length ? (
+          errorRow
         ) : !orders.length ? (
           <div className="px-6 py-12 text-center">
             <p className="font-primary text-title-item text-primary-900">No orders yet</p>
@@ -399,6 +394,7 @@ function OrderHistory({ firstRequest }) {
           </div>
         ) : (
           <>
+            {error && <div className="border-b border-primary-200">{errorRow}</div>}
             <ul className="divide-y divide-primary-200">
               {visibleOrders.map((order) => (
                 <OrderRow key={order._id} order={order} />
@@ -569,6 +565,7 @@ export default function Profile() {
     isLoggingOut.current = true;
     logout();
     clear();
+    forgetOrders();
     navigate("/");
   };
 
