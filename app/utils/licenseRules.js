@@ -19,9 +19,12 @@ function addMonths(date, months) {
   return result;
 }
 
+/** Whether paying for this license adds time to the one the user already has. */
+export const isRenewal = (user, licenseType) => !!user && user.license === licenseType;
+
 /** When this license ends if bought now. Renewing early adds to the current one. */
 export function newExpiry(user, license) {
-  const renews = user?.license === license._id && user.licenseExpiresAt;
+  const renews = isRenewal(user, license._id) && user.licenseExpiresAt;
   return addMonths(renews ? user.licenseExpiresAt : Date.now(), LICENSE_PERIODS[periodName(license)]);
 }
 

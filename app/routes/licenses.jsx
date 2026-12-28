@@ -8,7 +8,7 @@ import { useAuth } from "../context/auth";
 import { getLicenses, formatPrice } from "../catalog";
 import { goToCheckout } from "../utils/goToCheckout";
 import { formatLongDate } from "../utils/formatLongDate";
-import { newExpiry, periodName, purchaseBlocker } from "../utils/licenseRules";
+import { isRenewal, newExpiry, periodName, purchaseBlocker } from "../utils/licenseRules";
 import { loadInBrowser, loadOnServer, usePageData } from "../utils/pageData";
 import { pageHeaders } from "../utils/cacheHeaders";
 
@@ -42,7 +42,7 @@ function PageBackLink({ redirect }) {
 
 function LicenseOption({ license, currency, user, isSelected, onSelect }) {
   const id = `license-${license._id}`;
-  const isCurrent = user?.license === license._id;
+  const isCurrent = isRenewal(user, license._id);
   const blocker = purchaseBlocker(user, license._id);
   const disabled = !!blocker && !isCurrent;
 
@@ -89,7 +89,9 @@ function LicenseOption({ license, currency, user, isSelected, onSelect }) {
         {isCurrent && (
           <p className="mt-auto rounded-lg bg-green-50 px-3 py-2 font-secondary text-detail text-green-800">
             <span className="block font-semibold">Your current license</span>
-            {user.licenseExpiresAt ? `Active until ${formatLongDate(user.licenseExpiresAt)}` : "No end date"}
+            {user.licenseExpiresAt
+              ? `Active until ${formatLongDate(user.licenseExpiresAt)}. Renew it to add ${periodName(license)}.`
+              : "No end date"}
           </p>
         )}
         {disabled && <p className="mt-auto rounded-lg bg-primary-100 px-3 py-2 font-secondary text-detail text-primary-700">{blocker}</p>}
@@ -151,13 +153,17 @@ export default function Licenses() {
       setSuccess(true);
       setIsActivating(true);
       const boughtLicense = searchParams.get("license");
+      // Only for a renewal: when the license ended before it. The buyer has this
+      // license already, so the new end date is what shows the payment arrived.
+      const renewedFrom = searchParams.get("from");
       
       // Poll for user update
       const pollInterval = setInterval(async () => {
         try {
           const updatedUser = await refreshUser();
           const isActive = boughtLicense
-            ? updatedUser?.license === boughtLicense
+            ? updatedUser?.license === boughtLicense &&
+              (!renewedFrom || new Date(updatedUser.licenseExpiresAt) > new Date(renewedFrom))
             : updatedUser?.license && updatedUser.license !== "free";
           if (isActive) {
             setSuccess(false);
@@ -189,7 +195,8 @@ export default function Licenses() {
         clearTimeout(timeout);
       };
     }
-  }, [searchParams, refreshUser]);
+    // Not refreshUser: it's new after every check, which would restart the 30 seconds.
+  }, [searchParams]);
 
   useEffect(() => {
     const handlePaymentSuccess = () => {
@@ -212,6 +219,8 @@ export default function Licenses() {
     return () => window.removeEventListener("lemon-squeezy-success", handlePaymentSuccess);
   }, [selectedLicense, applyLocalLicense, refreshUser]);
 
+  const renews = isRenewal(user, selectedLicense);
+
   const handleContinue = async () => {
     try {
       setIsProcessing(true);
@@ -227,11 +236,14 @@ export default function Licenses() {
         },
         body: JSON.stringify({ 
           licenseType: selectedLicense, 
+          renew: renews,
           customerEmail: user?.email,
           redirect: redirectParams 
         }),
       });
       const data = await res.json();
+      // The license changed since this page was opened, maybe in another tab.
+      if (res.status === 409) refreshUser().catch(() => {});
       if (!res.ok) throw new Error(data.message || "Failed to start license checkout");
 
       if (data.provider === "stripe") {
@@ -280,7 +292,7 @@ export default function Licenses() {
     content = (
       <div role="status" className="flex flex-col items-center rounded-xl border border-primary-200 bg-white px-6 py-16 text-center shadow-sm">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary-200 border-t-primary-900" />
-        <p className="mt-5 font-primary text-title-card text-primary-900">Activating your license…</p>
+        <p className="mt-5 font-primary text-title-card text-primary-900">{searchParams.get("from") ? "Renewing" : "Activating"} your license…</p>
         <p className="mt-text max-w-prose font-secondary text-detail text-primary-600">Please wait while we confirm your payment. This usually takes a few seconds.</p>
       </div>
     );
@@ -314,8 +326,13 @@ export default function Licenses() {
     } else {
       action = (
         <>
+          {renews && (
+            <p className="mt-text font-secondary text-detail text-primary-300">
+              Renewing adds {periodName(selected)} to the license you have.
+            </p>
+          )}
           <button type="button" onClick={handleContinue} disabled={isProcessing} className={PANEL_BUTTON}>
-            {isProcessing ? "Opening payment…" : "Continue to Payment"}
+            {isProcessing ? "Opening payment…" : renews ? "Renew License" : "Continue to Payment"}
           </button>
           {error && <p role="alert" className="mt-3 font-secondary text-detail text-red-300">{error}</p>}
         </>
@@ -342,8 +359,9 @@ export default function Licenses() {
         <OrderSummary
           rows={[
             ["License", selected.title],
+            renews && !blocker && ["Current end date", formatLongDate(user.licenseExpiresAt)],
             // Depends on the license the visitor has, so it waits for the sign-in.
-            !blocker && ["Valid until", isInitializing ? "…" : formatLongDate(newExpiry(user, selected))],
+            !blocker && [renews ? "New end date" : "Valid until", isInitializing ? "…" : formatLongDate(newExpiry(user, selected))],
           ].filter(Boolean)}
           total={formatPrice(selected.price, currency)}
           action={action}
