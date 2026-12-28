@@ -257,7 +257,7 @@ export function ErrorBoundary({ error }) {
       <p className="mt-text font-secondary text-primary-600">{details}</p>
       <a
         href="/"
-        className="mt-6 inline-block rounded-lg bg-primary-900 px-6 py-3 font-secondary font-semibold text-white transition hover:bg-primary-800"
+        className="btn btn-dark mt-6 inline-block rounded-lg px-6 py-3 font-secondary font-semibold"
       >
         Return to Home
       </a>

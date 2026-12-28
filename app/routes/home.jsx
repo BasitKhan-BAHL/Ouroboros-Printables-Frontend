@@ -354,14 +354,14 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center justify-center xl:justify-start gap-3 sm:gap-4">
               <Link
                 to="/shop"
-                className="inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary-900 px-5 py-3 sm:flex-none sm:px-6 font-inter text-hero-button font-medium text-white transition hover:bg-primary-800"
+                className="btn btn-dark inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-3 sm:flex-none sm:px-6 font-inter text-hero-button font-medium"
               >
                 Browse Products
                 <ArrowRight />
               </Link>
               <Link
                 to="/about"
-                className="inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary-200 px-5 py-3 sm:flex-none sm:px-6 font-inter text-hero-button font-medium text-primary-900 transition hover:bg-primary-300"
+                className="btn inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary-200 px-5 py-3 sm:flex-none sm:px-6 font-inter text-hero-button font-medium text-primary-900 hover:bg-primary-300 active:bg-primary-400"
               >
                 Learn more
               </Link>
@@ -384,7 +384,7 @@ export default function Home() {
               <h2 className="font-primary text-home-heading text-primary-900">Shop by Category</h2>
               <p className="mt-text font-secondary text-base text-primary-600 max-sm:text-hero-body">Find exactly what you need</p>
             </div>
-            <Link to="/shop" className="inline-flex items-center gap-1 font-secondary text-base font-semibold text-secondary-600 hover:text-secondary-700 max-sm:text-detail">
+            <Link to="/shop" className="btn inline-flex items-center gap-1 font-secondary text-base font-semibold text-secondary-600 hover:text-secondary-800 active:text-secondary-800 max-sm:text-detail">
               View all
               <ArrowRight />
             </Link>
@@ -470,7 +470,7 @@ export default function Home() {
               <h2 className="font-primary text-home-heading text-primary-900">Featured Products</h2>
               <p className="mt-text font-secondary text-base text-primary-600 max-sm:text-hero-body">Our most popular digital goods</p>
             </div>
-            <Link to="/shop" className="inline-flex items-center gap-1 font-secondary text-base font-semibold text-secondary-600 hover:text-secondary-700 max-sm:text-detail">
+            <Link to="/shop" className="btn inline-flex items-center gap-1 font-secondary text-base font-semibold text-secondary-600 hover:text-secondary-800 active:text-secondary-800 max-sm:text-detail">
               View all products
               <ArrowRight />
             </Link>

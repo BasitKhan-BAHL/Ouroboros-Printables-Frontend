@@ -194,7 +194,7 @@ export default function Receipt() {
     return (
       <div className="mx-auto flex min-h-[50vh] max-w-xl flex-col items-center justify-center px-6 py-16 text-center">
         <h1 className="font-primary text-title-section text-primary-900">{error || "We couldn't find this order."}</h1>
-        <Link to="/profile" className="mt-6 rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white transition-colors hover:bg-primary-800">
+        <Link to="/profile" className="btn btn-dark mt-6 rounded-lg px-8 py-3 font-secondary font-semibold">
           View Your Orders
         </Link>
       </div>
@@ -246,7 +246,7 @@ export default function Receipt() {
             type="button"
             id="btn-download-receipt"
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-detail font-semibold text-primary-900 shadow-sm transition-colors hover:bg-primary-100"
+            className="btn btn-light inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-secondary text-detail font-semibold shadow-sm"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -342,7 +342,7 @@ export default function Receipt() {
         </article>
 
         <p className="no-print mt-6 text-center">
-          <Link to="/shop" className="inline-block py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 transition-colors hover:text-primary-900">
+          <Link to="/shop" className="btn inline-block py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 hover:text-primary-900 active:text-primary-900">
             Continue Shopping
           </Link>
         </p>

@@ -64,7 +64,7 @@ export function NotificationBanner() {
 
       <Link
         to={banner.buttonLink}
-        className="flex-none rounded-full bg-secondary-500 px-4 py-1.5 text-detail font-semibold text-white shadow-sm hover:bg-secondary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-900 transition-all duration-300 hover:scale-105"
+        className="btn flex-none rounded-full bg-secondary-500 px-4 py-1.5 text-detail font-semibold text-white shadow-sm hover:scale-105 hover:bg-secondary-600 active:bg-secondary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {banner.buttonText}
       </Link>
@@ -72,7 +72,7 @@ export function NotificationBanner() {
       <button
         type="button"
         onClick={() => setIsVisible(false)}
-        className="absolute right-2 top-2 sm:top-1/2 sm:-translate-y-1/2 p-2 text-white/70 hover:text-white transition-colors"
+        className="absolute right-2 top-2 sm:top-1/2 sm:-translate-y-1/2 btn rounded-full p-2 text-white/70 hover:bg-white/15 hover:text-white active:bg-white/30 active:text-white"
       >
         <span className="sr-only">Dismiss</span>
         <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

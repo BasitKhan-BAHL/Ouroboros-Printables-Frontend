@@ -197,7 +197,7 @@ export default function About() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 px-4 py-3 font-secondary font-semibold text-white hover:bg-primary-800 disabled:opacity-70 disabled:cursor-not-allowed max-sm:py-3.5 max-sm:text-detail sm:w-auto"
+                className="btn btn-dark flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 font-secondary font-semibold disabled:opacity-70 disabled:cursor-not-allowed max-sm:py-3.5 max-sm:text-detail sm:w-auto"
               >
                 {loading ? <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <SendIcon />}
                 {loading ? "Sending..." : "Send Message"}

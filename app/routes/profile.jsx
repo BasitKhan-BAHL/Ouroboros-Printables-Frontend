@@ -214,7 +214,7 @@ function OrderRow({ order }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 px-4 py-4 text-left transition-colors hover:bg-primary-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900 sm:grid-cols-[minmax(0,1fr)_auto_minmax(4.5rem,auto)_auto] sm:px-6"
+        className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 px-4 py-4 text-left transition-colors hover:bg-primary-100 active:bg-primary-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900 sm:grid-cols-[minmax(0,1fr)_auto_minmax(4.5rem,auto)_auto] sm:px-6"
       >
         <span className="min-w-0">
           <span className="line-clamp-2 font-secondary text-detail font-semibold text-primary-900 sm:line-clamp-1">
@@ -270,7 +270,7 @@ function OrderRow({ order }) {
                       onClick={() => handleDownload(item.productId, item.title, item.fileName)}
                       disabled={downloading === item.productId}
                       aria-label={`Download ${item.title}`}
-                      className="col-span-2 inline-flex min-w-32 items-center justify-center gap-1.5 rounded-lg bg-primary-900 px-4 py-2 font-secondary text-detail font-semibold text-white transition-colors hover:bg-primary-800 disabled:opacity-60 sm:col-span-1"
+                      className="btn btn-dark col-span-2 inline-flex min-w-32 items-center justify-center gap-1.5 rounded-lg px-4 py-2 font-secondary text-detail font-semibold disabled:opacity-60 sm:col-span-1"
                     >
                       <DownloadIcon />
                       {downloading === item.productId ? "Downloading…" : "Download"}
@@ -289,7 +289,7 @@ function OrderRow({ order }) {
             <div className="flex flex-col-reverse gap-4 border-t border-primary-200 pt-4 sm:flex-row sm:items-end sm:justify-between">
               <Link
                 to={`/receipt?orderId=${order._id}`}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-detail font-semibold text-primary-900 transition-colors hover:bg-primary-100"
+                className="btn btn-light inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 font-secondary text-detail font-semibold"
               >
                 <ReceiptIcon />
                 View receipt
@@ -349,7 +349,7 @@ function OrderHistory({ firstRequest }) {
       <button
         type="button"
         onClick={() => load(fetchOrders())}
-        className="rounded-lg border border-primary-200 bg-white px-4 py-2 font-secondary text-detail font-semibold text-primary-900 transition-colors hover:bg-primary-100"
+        className="btn btn-light rounded-lg px-4 py-2 font-secondary text-detail font-semibold"
       >
         Try again
       </button>
@@ -361,7 +361,7 @@ function OrderHistory({ firstRequest }) {
       <div className="mb-4 flex items-baseline justify-between gap-4">
         <h2 id="order-history" className="font-primary text-title-section text-primary-900">Order History</h2>
         {orders.length > 0 && (
-          <Link to="/shop" className="inline-flex shrink-0 items-center gap-1 py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 transition-colors hover:text-primary-900">
+          <Link to="/shop" className="btn inline-flex shrink-0 items-center gap-1 py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 hover:text-primary-900 active:text-primary-900">
             Shop more
             <ArrowRight />
           </Link>
@@ -388,7 +388,7 @@ function OrderHistory({ firstRequest }) {
           <div className="px-6 py-12 text-center">
             <p className="font-primary text-title-item text-primary-900">No orders yet</p>
             <p className="mt-text font-secondary text-detail text-primary-600">What you buy is listed here, with its receipt.</p>
-            <Link to="/shop" className="mt-5 inline-block rounded-lg bg-primary-900 px-5 py-2 font-secondary text-detail font-semibold text-white transition-colors hover:bg-primary-800">
+            <Link to="/shop" className="btn btn-dark mt-5 inline-block rounded-lg px-5 py-2 font-secondary text-detail font-semibold">
               Start Shopping
             </Link>
           </div>
@@ -404,7 +404,7 @@ function OrderHistory({ firstRequest }) {
               <button
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
-                className="w-full border-t border-primary-200 px-4 py-3 font-secondary text-detail font-semibold text-primary-900 transition-colors hover:bg-primary-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900"
+                className="w-full border-t border-primary-200 px-4 py-3 font-secondary text-detail font-semibold text-primary-900 transition-colors hover:bg-primary-100 active:bg-primary-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900"
               >
                 {showAll ? "Show fewer orders" : `Show all ${orders.length} orders`}
               </button>
@@ -433,7 +433,7 @@ function SubscriptionCard({ user }) {
         <div className="mt-auto pt-6">
           <Link
             to="/licenses?redirect=/profile"
-            className="inline-block rounded-lg bg-primary-900 px-5 py-2.5 font-secondary text-detail font-semibold text-white transition-colors hover:bg-primary-800"
+            className="btn btn-dark inline-block rounded-lg px-5 py-2.5 font-secondary text-detail font-semibold"
           >
             Choose a License
           </Link>
@@ -487,7 +487,7 @@ function SubscriptionCard({ user }) {
           </div>
           <Link
             to="/licenses?redirect=/profile"
-            className="rounded-lg bg-white px-5 py-2.5 font-secondary text-detail font-semibold text-primary-900 transition-colors hover:bg-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="btn btn-panel rounded-lg px-5 py-2.5 font-secondary text-detail font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Update License
           </Link>
@@ -523,7 +523,7 @@ function AccountCard({ user, onSignOut }) {
           id="btn-logout"
           type="button"
           onClick={onSignOut}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-primary-200 bg-white px-4 py-2.5 font-secondary text-detail font-semibold text-primary-900 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+          className="inline-flex w-full items-center justify-center gap-2 btn rounded-lg border border-primary-300 bg-white px-4 py-2.5 font-secondary text-detail font-semibold text-primary-900 hover:border-red-300 hover:bg-red-50 hover:text-red-700 active:border-red-300 active:bg-red-100 active:text-red-700"
         >
           <SignOutIcon />
           Sign Out

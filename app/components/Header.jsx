@@ -99,7 +99,7 @@ export function Header() {
       <nav className="mx-auto flex max-w-[90rem] items-center justify-between px-6 py-4 sm:px-8">
         <div className="flex items-center gap-1 sm:gap-2">
           {location.pathname !== '/' && (
-            <button onClick={() => navigate(-1)} aria-label="Go Back" className="md:hidden flex h-10 w-10 -ml-3 items-center justify-center rounded-full hover:bg-primary-100 text-primary-900">
+            <button onClick={() => navigate(-1)} aria-label="Go Back" className="btn md:hidden flex h-10 w-10 -ml-3 items-center justify-center rounded-full text-primary-900 hover:bg-primary-200 active:bg-primary-300">
               <BackIcon />
             </button>
           )}
@@ -148,14 +148,14 @@ export function Header() {
           <li>
             <NavLink
               to={user ? "/profile" : "/account"}
-              className="text-primary-900 hover:text-primary-700 transition"
+              className="btn -m-2 block rounded-full p-2 text-primary-900 hover:bg-primary-200 active:bg-primary-300"
               aria-label="Account"
             >
               <UserIcon />
             </NavLink>
           </li>
           <li>
-            <NavLink to="/cart" className="block text-primary-900 hover:text-primary-700 transition" aria-label={cartLabel}>
+            <NavLink to="/cart" className="btn -m-2 block rounded-full p-2 text-primary-900 hover:bg-primary-200 active:bg-primary-300" aria-label={cartLabel}>
               <CartIconWithCount count={totalQuantity} />
             </NavLink>
           </li>
@@ -163,10 +163,10 @@ export function Header() {
 
         {/* Mobile controls */}
         <div className="flex md:hidden items-center gap-5">
-          <NavLink to="/cart" className="-m-2.5 p-2.5 text-primary-900" aria-label={cartLabel} onClick={closeMobileMenu}>
+          <NavLink to="/cart" className="btn -m-2.5 rounded-full p-2.5 text-primary-900 hover:bg-primary-200 active:bg-primary-300" aria-label={cartLabel} onClick={closeMobileMenu}>
             <CartIconWithCount count={totalQuantity} />
           </NavLink>
-          <button onClick={toggleMobileMenu} aria-label="Toggle Menu" aria-expanded={isMobileMenuOpen} className="-m-2.5 p-2.5">
+          <button onClick={toggleMobileMenu} aria-label="Toggle Menu" aria-expanded={isMobileMenuOpen} className="btn -m-2.5 rounded-full p-2.5 hover:bg-primary-200 active:bg-primary-300">
             {isMobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>

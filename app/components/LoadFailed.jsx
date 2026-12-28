@@ -6,7 +6,7 @@ export default function LoadFailed({ title, onRetry }) {
       <button
         type="button"
         onClick={onRetry}
-        className="mt-6 rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white transition-colors hover:bg-primary-800"
+        className="btn btn-dark mt-6 rounded-lg px-8 py-3 font-secondary font-semibold"
       >
         Try again
       </button>

@@ -45,7 +45,7 @@ function Spinner() {
 
 const CARD = "rounded-xl border border-primary-200 bg-white shadow-sm";
 const MAIN_BUTTON =
-  "inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary-900 px-6 py-3 font-secondary font-semibold text-white transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto";
+  "btn btn-dark inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg px-6 py-3 font-secondary font-semibold disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto";
 
 function CardSkeleton({ lines }) {
   return (
@@ -332,7 +332,7 @@ export default function Checkout() {
               rows={[["Subtotal", subtotalFormatted]]}
               total={totalFormatted}
               headerLink={
-                <Link to="/cart" className="shrink-0 py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 transition-colors hover:text-primary-900">
+                <Link to="/cart" className="btn inline-block shrink-0 py-1 font-secondary text-detail text-primary-600 underline underline-offset-4 hover:text-primary-900 active:text-primary-900">
                   Edit cart
                 </Link>
               }

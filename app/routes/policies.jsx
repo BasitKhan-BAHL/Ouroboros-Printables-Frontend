@@ -241,7 +241,7 @@ export default function Policies() {
               <button
                 type="button"
                 onClick={() => setOpenId((current) => (current === item.id ? null : item.id))}
-                className="flex w-full items-center justify-between px-4 sm:px-6 py-4 text-left font-primary text-policy-heading text-primary-900 hover:bg-primary-50 transition"
+                className="flex w-full items-center justify-between px-4 sm:px-6 py-4 text-left font-primary text-policy-heading text-primary-900 transition-colors hover:bg-primary-100 active:bg-primary-200"
               >
                 <span>{item.title}</span>
                 <span className="text-primary-600">{isOpen ? <ChevronUp /> : <ChevronDown />}</span>
