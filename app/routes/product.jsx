@@ -98,9 +98,7 @@ export default function Product() {
       {!page ? (
         // Skeleton Loaders
         <div className="grid gap-12 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-xl bg-white p-6 sm:p-12 shadow-sm border border-slate-100">
-            <div className="aspect-square rounded-lg bg-slate-200 animate-pulse"></div>
-          </div>
+          <div className="aspect-square rounded-xl bg-slate-200 animate-pulse"></div>
           <div>
             <div className="h-10 w-3/4 rounded bg-slate-200 animate-pulse"></div>
             <div className="mt-4 h-6 w-1/4 rounded bg-slate-200 animate-pulse"></div>
@@ -116,15 +114,13 @@ export default function Product() {
         </div>
       ) : (
         <div className="grid gap-12 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-xl bg-secondary-100 p-6 sm:p-12 shadow-sm">
-            <div className="aspect-square overflow-hidden rounded-lg bg-primary-100">
-                <img
-                  src={product?.image || category?.image || '/db-images/1.jpeg'}
-                  alt={product.title}
-                  fetchPriority="high"
-                  className="h-full w-full object-cover"
-                />
-            </div>
+          <div className="aspect-square overflow-hidden rounded-xl bg-primary-100 shadow-md">
+            <img
+              src={product?.image || category?.image || '/db-images/1.jpeg'}
+              alt={product.title}
+              fetchPriority="high"
+              className="h-full w-full object-cover"
+            />
           </div>
           <div>
             <h1 className="font-primary text-title-page text-primary-900">{product.title}</h1>

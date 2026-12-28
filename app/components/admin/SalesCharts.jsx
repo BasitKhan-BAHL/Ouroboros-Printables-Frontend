@@ -50,7 +50,7 @@ function tickText(value, ticks, symbol) {
 const sum = (points, key) => points.reduce((total, point) => total + point[key], 0);
 
 /** The table version of a graph: the newest first, without the empty periods. */
-function PeriodTable({ points, series, format, unit }) {
+function PeriodTable({ points, series, format, unit, what }) {
   const rows = points.filter((point) => series.some(({ key }) => point[key] > 0)).reverse();
   return (
     <>
@@ -70,7 +70,11 @@ function PeriodTable({ points, series, format, unit }) {
           ))}
         </tbody>
       </table>
-      <p className="mt-3 text-label font-normal text-primary-600 first-letter:uppercase">{unit}s without any aren't listed.</p>
+      {rows.length < points.length && (
+        <p className="mt-3 text-label font-normal text-primary-600">
+          {unit === "day" ? "Days" : "Months"} with no {what} are left out to keep this table short.
+        </p>
+      )}
     </>
   );
 }
@@ -284,6 +288,7 @@ export default function SalesCharts({ charts, currency }) {
           title="Revenue"
           total={money(revenue)}
           note="Products and licenses, without tax"
+          what="sales"
           empty={revenue > 0 ? null : nothing("sales")}
           series={REVENUE}
           format={money}
@@ -295,6 +300,7 @@ export default function SalesCharts({ charts, currency }) {
           {...shared}
           title="Orders"
           total={orders}
+          what="orders"
           empty={orders ? null : nothing("orders")}
           series={ORDERS}
           format={String}
@@ -305,6 +311,7 @@ export default function SalesCharts({ charts, currency }) {
           {...shared}
           title="New customers"
           total={customers}
+          what="new customers"
           empty={customers ? null : nothing("new customers")}
           series={CUSTOMERS}
           format={String}
