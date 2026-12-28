@@ -1,6 +1,6 @@
 /** The main button on the dark panel. */
 export const PANEL_BUTTON =
-  "mt-4 block w-full rounded-lg bg-white px-6 py-3 text-center font-secondary font-semibold text-primary-900 transition-colors hover:bg-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60";
+  "btn btn-panel mt-4 block w-full rounded-lg px-6 py-3 text-center font-secondary font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60";
 
 /**
  * The summary card on the cart, checkout and licenses pages. `children` is an

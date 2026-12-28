@@ -19,10 +19,10 @@ export function meta() {
 
 // ─── Parts ────────────────────────────────────────────────────────────────────
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900";
-const BUTTON = `flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-4 font-secondary font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS}`;
-const PRIMARY = `${BUTTON} bg-primary-900 text-white hover:bg-primary-700`;
-const SECONDARY = `${BUTTON} border border-primary-300 bg-white text-primary-900 hover:bg-primary-100`;
-const LINK = `rounded-sm font-semibold text-primary-900 underline underline-offset-4 hover:text-primary-600 ${FOCUS}`;
+const BUTTON = `btn flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-4 font-secondary font-semibold disabled:opacity-60 ${FOCUS}`;
+const PRIMARY = `${BUTTON} btn-dark`;
+const SECONDARY = `${BUTTON} btn-light`;
+const LINK = `btn rounded-sm font-semibold text-primary-900 underline underline-offset-4 hover:text-primary-500 active:text-primary-500 ${FOCUS}`;
 const FIELD_BOX = "min-h-12 w-full rounded-lg border border-primary-300 bg-white px-3.5 text-base text-primary-900 transition-colors hover:border-primary-400";
 const INPUT = `${FIELD_BOX} block focus:border-primary-900 focus:ring-2 focus:ring-primary-200 focus:outline-none`;
 
@@ -81,7 +81,7 @@ function PasswordField({ label = "Password", hint, ...props }) {
             type="button"
             aria-label={isShown ? "Hide password" : "Show password"}
             onClick={() => setIsShown(!isShown)}
-            className="absolute inset-y-1 right-1 rounded-md px-3 text-detail font-medium text-primary-600 transition-colors hover:text-primary-900 focus-visible:outline-2 focus-visible:outline-primary-900"
+            className="btn absolute inset-y-1 right-1 rounded-md px-3 text-detail font-medium text-primary-600 hover:bg-primary-100 hover:text-primary-900 active:bg-primary-200 active:text-primary-900 focus-visible:outline-2 focus-visible:outline-primary-900"
           >
             {isShown ? "Hide" : "Show"}
           </button>
@@ -420,7 +420,7 @@ function SignInStep({ details, onChange, redirect, googleError, onCreate, onForg
         <div className="relative">
           <PasswordField autoComplete="current-password" value={details.password} onChange={(e) => onChange({ password: e.target.value })} />
           {/* On the label's line, but after the field for the Tab key. */}
-          <button type="button" onClick={onForgot} className={`absolute top-0 right-0 rounded-sm font-secondary text-detail text-primary-600 underline underline-offset-4 hover:text-primary-900 ${FOCUS}`}>
+          <button type="button" onClick={onForgot} className={`btn absolute top-0 right-0 rounded-sm font-secondary text-detail text-primary-600 underline underline-offset-4 hover:text-primary-900 active:text-primary-900 ${FOCUS}`}>
             Forgot password?
           </button>
         </div>

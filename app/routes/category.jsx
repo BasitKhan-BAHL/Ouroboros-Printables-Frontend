@@ -53,7 +53,7 @@ function CategoryMessage({ title, children }) {
       <p className="mt-text max-w-sm font-secondary text-base text-primary-600">{children}</p>
       <Link
         to="/shop"
-        className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-primary-900 px-5 py-2.5 font-secondary text-base font-semibold text-white transition hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
+        className="btn btn-dark mt-6 inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 font-secondary text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
       >
         Browse all categories
         <span aria-hidden="true">&rarr;</span>

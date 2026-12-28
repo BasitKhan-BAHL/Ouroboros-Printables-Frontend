@@ -34,7 +34,7 @@ function StepIcon({ plus }) {
 }
 
 const STEP_BUTTON =
-  "grid h-11 w-11 place-items-center text-primary-900 transition-colors hover:bg-primary-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900 disabled:cursor-not-allowed disabled:text-primary-300 disabled:hover:bg-transparent";
+  "grid h-11 w-11 place-items-center text-primary-900 transition-colors enabled:hover:bg-primary-200 enabled:active:bg-primary-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-900 disabled:text-primary-300";
 
 function CartItem({ item, currency, onIncrease, onDecrease, onRemove }) {
   const { product, quantity } = item;
@@ -69,7 +69,7 @@ function CartItem({ item, currency, onIncrease, onDecrease, onRemove }) {
             type="button"
             aria-label={`Remove ${product.title}`}
             onClick={onRemove}
-            className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-3 font-secondary text-detail text-primary-600 transition-colors hover:bg-red-50 hover:text-red-700"
+            className="btn inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-3 font-secondary text-detail text-primary-600 hover:bg-red-50 hover:text-red-700 active:bg-red-100 active:text-red-700"
           >
             <RemoveIcon />
             <span className="max-sm:hidden">Remove</span>
@@ -153,7 +153,7 @@ export default function Cart() {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-8 rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white hover:bg-primary-800 max-sm:py-3.5 max-sm:text-detail"
+          className="btn btn-dark mt-8 rounded-lg px-8 py-3 font-secondary font-semibold max-sm:py-3.5 max-sm:text-detail"
         >
           Try again
         </button>
@@ -175,7 +175,7 @@ export default function Cart() {
         <p className="mt-text font-secondary text-primary-600 max-sm:text-hero-body">Browse our collection and add some products to your cart.</p>
         <Link
           to="/shop"
-          className="mt-8 inline-block rounded-lg bg-primary-900 px-8 py-3 font-secondary font-semibold text-white hover:bg-primary-800 max-sm:py-3.5 max-sm:text-detail"
+          className="btn btn-dark mt-8 inline-block rounded-lg px-8 py-3 font-secondary font-semibold max-sm:py-3.5 max-sm:text-detail"
         >
           Start Shopping
         </Link>

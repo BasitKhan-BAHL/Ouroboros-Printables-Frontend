@@ -233,6 +233,17 @@ body {
     font-weight: 300;
   }
 
+  /* The hand on everything that can be clicked. Links have it already. */
+  button,
+  select,
+  summary,
+  input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="file"]) {
+    cursor: pointer;
+  }
+  :is(button, select, input):disabled {
+    cursor: not-allowed;
+  }
+
   /* One placeholder colour on every form. */
   input::placeholder,
   textarea::placeholder {
@@ -254,6 +265,69 @@ body {
 @supports (-webkit-touch-callout: none) {
   .small-field {
     font-size: 1rem;
+  }
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────────
+   btn        how a button moves: colors fade, it sinks in a little while pressed
+              and comes back when released
+   btn-dark   black, the main button
+   btn-light  white with a border
+   btn-panel  white on a black panel
+   Other colors: btn with hover: and active: classes. Buttons as wide as their box
+   (order rows, policies) leave btn out and only change color.
+   Hover colors are for a mouse only, or they would stay after a tap on a phone. */
+@utility btn {
+  transition: 150ms ease-out;
+  transition-property: color, background-color, border-color, box-shadow, scale;
+  -webkit-tap-highlight-color: transparent;
+  &:active:not(:disabled) {
+    scale: 0.96;
+    transition-duration: 60ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:disabled) {
+      scale: none;
+    }
+  }
+}
+@utility btn-dark {
+  background-color: var(--color-primary-900);
+  color: var(--color-white);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: var(--color-primary-700);
+    }
+  }
+  &:active:not(:disabled) {
+    background-color: var(--color-primary-600);
+  }
+}
+@utility btn-light {
+  border: 1px solid var(--color-primary-300);
+  background-color: var(--color-white);
+  color: var(--color-primary-900);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      border-color: var(--color-primary-400);
+      background-color: var(--color-primary-100);
+    }
+  }
+  &:active:not(:disabled) {
+    border-color: var(--color-primary-400);
+    background-color: var(--color-primary-200);
+  }
+}
+@utility btn-panel {
+  background-color: var(--color-white);
+  color: var(--color-primary-900);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: var(--color-primary-200);
+    }
+  }
+  &:active:not(:disabled) {
+    background-color: var(--color-primary-300);
   }
 }
 

@@ -144,7 +144,7 @@ export default function Product() {
                   const signedOut = !user && !isInitializing;
                   navigate(signedOut ? "/account?redirect=/cart" : "/cart");
                 }}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-900 px-6 py-3 font-secondary font-semibold text-white hover:bg-primary-800"
+                className="btn btn-dark inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 font-secondary font-semibold"
               >
                 <CartIcon />
                 Add to Cart
@@ -184,7 +184,7 @@ export default function Product() {
                       alert("Failed to download file: " + err.message);
                     }
                   }}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-secondary-500 bg-white px-6 py-2.5 font-secondary font-semibold text-secondary-600 hover:bg-secondary-50 transition-all shadow-sm"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg btn border-2 border-secondary-500 bg-white px-6 py-2.5 font-secondary font-semibold text-secondary-600 shadow-sm hover:border-secondary-600 hover:bg-secondary-600 hover:text-white active:border-secondary-700 active:bg-secondary-700 active:text-white"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4" />
