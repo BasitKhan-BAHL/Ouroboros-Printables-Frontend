@@ -1,6 +1,5 @@
 {
   "redirects": [
-    { "source": "/favicon.svg", "destination": "/icon-192.png", "permanent": true },
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.ouroborosprintables.com" }],
@@ -9,6 +8,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/favicon.svg", "destination": "/icon-192.png" },
     { "source": "/(.*)", "destination": "/" }
   ]
 }
